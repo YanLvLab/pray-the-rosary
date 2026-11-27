@@ -1,0 +1,92 @@
+[
+  {
+    "id": "glorious-1",
+    "order": 1,
+    "title": {
+      "en": "The Resurrection",
+      "zh-Hans": "耶稣复活",
+      "zh-Hant": "耶穌復活"
+    },
+    "scriptureReferences": [
+      "Luke 24:1-5"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gloriosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "glorious"
+  },
+  {
+    "id": "glorious-2",
+    "order": 2,
+    "title": {
+      "en": "The Ascension",
+      "zh-Hans": "耶稣升天",
+      "zh-Hant": "耶穌升天"
+    },
+    "scriptureReferences": [
+      "Mark 16:19"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gloriosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "glorious"
+  },
+  {
+    "id": "glorious-3",
+    "order": 3,
+    "title": {
+      "en": "The Descent of the Holy Spirit",
+      "zh-Hans": "圣神降临",
+      "zh-Hant": "聖神降臨"
+    },
+    "scriptureReferences": [
+      "Acts 2:1-4"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gloriosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "glorious"
+  },
+  {
+    "id": "glorious-4",
+    "order": 4,
+    "title": {
+      "en": "The Assumption of Mary",
+      "zh-Hans": "圣母蒙召升天",
+      "zh-Hant": "聖母蒙召升天"
+    },
+    "scriptureReferences": [
+      "Luke 1:48-49"
+    ],
+    "referenceType": "thematic",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gloriosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "The cited passage is a thematic meditation reference, not a direct biblical account of this event. Chinese titles await linguistic review.",
+    "groupId": "glorious"
+  },
+  {
+    "id": "glorious-5",
+    "order": 5,
+    "title": {
+      "en": "The Coronation of Mary",
+      "zh-Hans": "圣母荣获天堂之后冠冕",
+      "zh-Hant": "聖母榮獲天堂之後冠冕"
+    },
+    "scriptureReferences": [
+      "Revelation 12:1"
+    ],
+    "referenceType": "thematic",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gloriosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "The cited passage is a thematic meditation reference, not a direct biblical account of this event. Chinese titles await linguistic review.",
+    "groupId": "glorious"
+  }
+]

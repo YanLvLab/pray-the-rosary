@@ -1,0 +1,4 @@
+import type {PrayerId,PrayerTranslation} from '../../../types/content'
+const source='https://www.zhouzhidiocese.com/book/3'
+const titles:Record<PrayerId,string>={'sign-of-cross':'十字圣号','apostles-creed':'宗徒信经','our-father':'天主经','hail-mary':'圣母经','glory-be':'圣三光荣经','fatima-prayer':'法蒂玛圣母祷词','hail-holy-queen':'又圣母经','final-prayer':'结束祷文'}
+export const zhHansPrayers=Object.entries(titles).map(([id,title]):PrayerTranslation=>({id:id as PrayerId,type:'prayer',language:'zh-Hans',title,text:null,sourceUrl:source,sourceTitle:'周至教区《常用经文》',alternateSources:['https://hnojatl.org/zh/home-china/'],licenseStatus:'unknown',reviewStatus:'pending',reviewNotes:id==='final-prayer'?'Ending prayer wording and source version need manual selection.':'The diocesan index is accessible; the second source was inaccessible during review. Text and redistribution permission need human confirmation.'}))

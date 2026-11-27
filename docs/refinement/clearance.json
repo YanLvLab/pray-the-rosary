@@ -1,0 +1,28 @@
+{
+  "sha256": "c96cf7ad4843b360710ce028a19ae3c2368aabee657105332a0f6bb45a654a7e",
+  "independentBeads": 59,
+  "decodedChainTriangles": 13272,
+  "closedTorusShells": 79,
+  "triangleBeadPairs": 783048,
+  "minNormalizedChainToBeadCenter": 1.0232241155396695,
+  "nearestBead": "decade-1-our-father",
+  "eyes": {
+    "medal-right": {
+      "threadedLinks": 1,
+      "designWireClearance": 0.007842875714944002
+    },
+    "medal-left": {
+      "threadedLinks": 1,
+      "designWireClearance": 0.00754967454808588
+    },
+    "medal-bottom": {
+      "threadedLinks": 1,
+      "designWireClearance": 0.008135035099623034
+    },
+    "crucifix": {
+      "threadedLinks": 1,
+      "designWireClearance": 0.00948034155685463
+    }
+  },
+  "units": "Gem ellipsoid surface = 1. Eye clearances are scene units against the specified eye wire sweep; centerlines sampled at one degree."
+}

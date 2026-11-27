@@ -1,0 +1,92 @@
+[
+  {
+    "id": "luminous-1",
+    "order": 1,
+    "title": {
+      "en": "The Baptism in the Jordan",
+      "zh-Hans": "耶稣在约旦河受洗",
+      "zh-Hant": "耶穌在約旦河受洗"
+    },
+    "scriptureReferences": [
+      "Matthew 3:16-17"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_luminosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "luminous"
+  },
+  {
+    "id": "luminous-2",
+    "order": 2,
+    "title": {
+      "en": "The Wedding at Cana",
+      "zh-Hans": "耶稣在加纳婚宴显现第一个神迹",
+      "zh-Hant": "耶穌在加納婚宴顯現第一個神蹟"
+    },
+    "scriptureReferences": [
+      "John 2:1-5"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_luminosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "luminous"
+  },
+  {
+    "id": "luminous-3",
+    "order": 3,
+    "title": {
+      "en": "The Proclamation of the Kingdom",
+      "zh-Hans": "耶稣宣讲天国福音",
+      "zh-Hant": "耶穌宣講天國福音"
+    },
+    "scriptureReferences": [
+      "Mark 1:15"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_luminosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "luminous"
+  },
+  {
+    "id": "luminous-4",
+    "order": 4,
+    "title": {
+      "en": "The Transfiguration",
+      "zh-Hans": "耶稣显圣容",
+      "zh-Hant": "耶穌顯聖容"
+    },
+    "scriptureReferences": [
+      "Matthew 17:1-2"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_luminosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "luminous"
+  },
+  {
+    "id": "luminous-5",
+    "order": 5,
+    "title": {
+      "en": "The Institution of the Eucharist",
+      "zh-Hans": "耶稣建立圣体圣事",
+      "zh-Hant": "耶穌建立聖體聖事"
+    },
+    "scriptureReferences": [
+      "Matthew 26:26"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_luminosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "luminous"
+  }
+]

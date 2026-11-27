@@ -1,0 +1,903 @@
+{
+  "objects": [
+    {
+      "name": "decade-1-our-father",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-our-father",
+      "kind": "large",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-1",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-1",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-2",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-2",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-3",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-3",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-4",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-4",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-5",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-5",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-6",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-6",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-7",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-7",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-8",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-8",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-9",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-9",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-1-hail-10",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-1-hail-10",
+      "kind": "small",
+      "decade": 1
+    },
+    {
+      "name": "decade-2-our-father",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-our-father",
+      "kind": "large",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-1",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-1",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-2",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-2",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-3",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-3",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-4",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-4",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-5",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-5",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-6",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-6",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-7",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-7",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-8",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-8",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-9",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-9",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-2-hail-10",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-2-hail-10",
+      "kind": "small",
+      "decade": 2
+    },
+    {
+      "name": "decade-3-our-father",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-our-father",
+      "kind": "large",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-1",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-1",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-2",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-2",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-3",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-3",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-4",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-4",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-5",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-5",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-6",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-6",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-7",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-7",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-8",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-8",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-9",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-9",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-3-hail-10",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-3-hail-10",
+      "kind": "small",
+      "decade": 3
+    },
+    {
+      "name": "decade-4-our-father",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-our-father",
+      "kind": "large",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-1",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-1",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-2",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-2",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-3",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-3",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-4",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-4",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-5",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-5",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-6",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-6",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-7",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-7",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-8",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-8",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-9",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-9",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-4-hail-10",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-4-hail-10",
+      "kind": "small",
+      "decade": 4
+    },
+    {
+      "name": "decade-5-our-father",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-our-father",
+      "kind": "large",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-1",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-1",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-2",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-2",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-3",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-3",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-4",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-4",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-5",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-5",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-6",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-6",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-7",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-7",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-8",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-8",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-9",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-9",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "decade-5-hail-10",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "decade-5-hail-10",
+      "kind": "small",
+      "decade": 5
+    },
+    {
+      "name": "intro-hail-3",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "intro-hail-3",
+      "kind": "small"
+    },
+    {
+      "name": "intro-hail-2",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "intro-hail-2",
+      "kind": "small"
+    },
+    {
+      "name": "intro-hail-1",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "intro-hail-1",
+      "kind": "small"
+    },
+    {
+      "name": "intro-our-father",
+      "group": "Garnet and gold strand",
+      "triangles": 324,
+      "material": "Almandine | polished garnet with growth bands",
+      "beadId": "intro-our-father",
+      "kind": "large"
+    },
+    {
+      "name": "Stamped scallop end caps",
+      "group": "Garnet and gold strand",
+      "triangles": 44368,
+      "material": "Dark gold | chased scallop cups"
+    },
+    {
+      "name": "Scalloped rolled edges",
+      "group": "Garnet and gold strand",
+      "triangles": 47200,
+      "material": "Antique gold | polished chain and rolled rims"
+    },
+    {
+      "name": "Alternating oval links",
+      "group": "Garnet and gold strand",
+      "triangles": 13272,
+      "material": "Antique gold | polished chain and rolled rims",
+      "linkCount": 79
+    },
+    {
+      "name": "Strike / Medal • antique gilded bronze",
+      "group": "central-medal",
+      "triangles": 3552,
+      "material": "Medal • antique gilded bronze"
+    },
+    {
+      "name": "Field / Medal • oxidised recess",
+      "group": "central-medal",
+      "triangles": 3168,
+      "material": "Medal • oxidised recess"
+    },
+    {
+      "name": "Strike / Medal • burnished rim",
+      "group": "central-medal",
+      "triangles": 3168,
+      "material": "Medal • burnished rim"
+    },
+    {
+      "name": "Border chasing / Medal • burnished rim",
+      "group": "central-medal",
+      "triangles": 11424,
+      "material": "Medal • burnished rim"
+    },
+    {
+      "name": "Bails / Medal • burnished rim",
+      "group": "central-medal",
+      "triangles": 1296,
+      "material": "Medal • burnished rim"
+    },
+    {
+      "name": "Bails / Medal • antique gilded bronze",
+      "group": "central-medal",
+      "triangles": 360,
+      "material": "Medal • antique gilded bronze"
+    },
+    {
+      "name": "Nimbus / Medal • satin relief",
+      "group": "central-medal",
+      "triangles": 2256,
+      "material": "Medal • satin relief"
+    },
+    {
+      "name": "Nimbus / Medal • burnished rim",
+      "group": "central-medal",
+      "triangles": 864,
+      "material": "Medal • burnished rim"
+    },
+    {
+      "name": "Tunic / Medal • brushed mantle",
+      "group": "central-medal",
+      "triangles": 3520,
+      "material": "Medal • brushed mantle"
+    },
+    {
+      "name": "Tunic / Medal • satin relief",
+      "group": "central-medal",
+      "triangles": 576,
+      "material": "Medal • satin relief"
+    },
+    {
+      "name": "Portrait / Medal • satin relief",
+      "group": "central-medal",
+      "triangles": 6272,
+      "material": "Medal • satin relief"
+    },
+    {
+      "name": "Portrait / Medal • antique gilded bronze",
+      "group": "central-medal",
+      "triangles": 576,
+      "material": "Medal • antique gilded bronze"
+    },
+    {
+      "name": "Portrait / Medal • oxidised recess",
+      "group": "central-medal",
+      "triangles": 384,
+      "material": "Medal • oxidised recess"
+    },
+    {
+      "name": "Veil / Medal • brushed mantle",
+      "group": "central-medal",
+      "triangles": 3872,
+      "material": "Medal • brushed mantle"
+    },
+    {
+      "name": "Veil / Medal • burnished rim",
+      "group": "central-medal",
+      "triangles": 1104,
+      "material": "Medal • burnished rim"
+    },
+    {
+      "name": "Veil / Medal • antique gilded bronze",
+      "group": "central-medal",
+      "triangles": 1104,
+      "material": "Medal • antique gilded bronze"
+    },
+    {
+      "name": "Veil / Medal • satin relief",
+      "group": "central-medal",
+      "triangles": 1104,
+      "material": "Medal • satin relief"
+    },
+    {
+      "name": "Hands and sleeves / Medal • brushed mantle",
+      "group": "central-medal",
+      "triangles": 1440,
+      "material": "Medal • brushed mantle"
+    },
+    {
+      "name": "Hands and sleeves / Medal • satin relief",
+      "group": "central-medal",
+      "triangles": 2400,
+      "material": "Medal • satin relief"
+    },
+    {
+      "name": "Reverse device / Medal • antique gilded bronze",
+      "group": "central-medal",
+      "triangles": 1008,
+      "material": "Medal • antique gilded bronze"
+    },
+    {
+      "name": "Reverse device / Medal • satin relief",
+      "group": "central-medal",
+      "triangles": 4496,
+      "material": "Medal • satin relief"
+    },
+    {
+      "name": "cross / Frame · antique gold",
+      "group": "crucifix",
+      "triangles": 884,
+      "material": "Frame · antique gold"
+    },
+    {
+      "name": "cross / Engraving · burnished gold",
+      "group": "crucifix",
+      "triangles": 2060,
+      "material": "Engraving · burnished gold"
+    },
+    {
+      "name": "cross / Cross · oiled walnut",
+      "group": "crucifix",
+      "triangles": 14304,
+      "material": "Cross · oiled walnut"
+    },
+    {
+      "name": "INRI titulus / Frame · antique gold",
+      "group": "crucifix",
+      "triangles": 308,
+      "material": "Frame · antique gold"
+    },
+    {
+      "name": "INRI titulus / Fastenings · gunmetal",
+      "group": "crucifix",
+      "triangles": 664,
+      "material": "Fastenings · gunmetal"
+    },
+    {
+      "name": "Corpus thorax and abdomen / Corpus · worn silver",
+      "group": "crucifix",
+      "triangles": 16696,
+      "material": "Corpus · worn silver"
+    },
+    {
+      "name": "Corpus arms and hands / Corpus · worn silver",
+      "group": "crucifix",
+      "triangles": 1984,
+      "material": "Corpus · worn silver"
+    },
+    {
+      "name": "Corpus arms and hands / Fastenings · gunmetal",
+      "group": "crucifix",
+      "triangles": 504,
+      "material": "Fastenings · gunmetal"
+    },
+    {
+      "name": "Corpus bent legs and feet / Corpus · worn silver",
+      "group": "crucifix",
+      "triangles": 5700,
+      "material": "Corpus · worn silver"
+    },
+    {
+      "name": "Corpus bent legs and feet / Fastenings · gunmetal",
+      "group": "crucifix",
+      "triangles": 252,
+      "material": "Fastenings · gunmetal"
+    },
+    {
+      "name": "Perizoma folded wrap / Perizoma · chased silver",
+      "group": "crucifix",
+      "triangles": 5472,
+      "material": "Perizoma · chased silver"
+    },
+    {
+      "name": "Corpus bowed face / Corpus · worn silver",
+      "group": "crucifix",
+      "triangles": 9108,
+      "material": "Corpus · worn silver"
+    },
+    {
+      "name": "Corpus bowed face / Hair · oxidised silver",
+      "group": "crucifix",
+      "triangles": 576,
+      "material": "Hair · oxidised silver"
+    },
+    {
+      "name": "Corpus hair beard and crown / Hair · oxidised silver",
+      "group": "crucifix",
+      "triangles": 16284,
+      "material": "Hair · oxidised silver"
+    },
+    {
+      "name": "Corpus hair beard and crown / Fastenings · gunmetal",
+      "group": "crucifix",
+      "triangles": 2280,
+      "material": "Fastenings · gunmetal"
+    },
+    {
+      "name": "Suspension eye / Frame · antique gold",
+      "group": "crucifix",
+      "triangles": 432,
+      "material": "Frame · antique gold"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Almandine | polished garnet with growth bands",
+      "color": "#ffffff",
+      "roughness": 0.185,
+      "metalness": 0,
+      "vertexColors": true,
+      "clearcoat": 0.24
+    },
+    {
+      "name": "Dark gold | chased scallop cups",
+      "color": "#977444",
+      "roughness": 0.38,
+      "metalness": 0.91,
+      "vertexColors": false,
+      "clearcoat": 0
+    },
+    {
+      "name": "Antique gold | polished chain and rolled rims",
+      "color": "#bd985d",
+      "roughness": 0.29,
+      "metalness": 0.91,
+      "vertexColors": false,
+      "clearcoat": 0
+    },
+    {
+      "name": "Medal • antique gilded bronze",
+      "color": "#7e603f",
+      "roughness": 0.44,
+      "metalness": 0.85,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Medal • oxidised recess",
+      "color": "#514939",
+      "roughness": 0.59,
+      "metalness": 0.63,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Medal • burnished rim",
+      "color": "#c39d64",
+      "roughness": 0.33,
+      "metalness": 0.89,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Medal • satin relief",
+      "color": "#b69a70",
+      "roughness": 0.47,
+      "metalness": 0.77,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Medal • brushed mantle",
+      "color": "#a0845d",
+      "roughness": 0.49,
+      "metalness": 0.8,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Frame · antique gold",
+      "color": "#b38752",
+      "roughness": 0.33,
+      "metalness": 0.83,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Engraving · burnished gold",
+      "color": "#d9b478",
+      "roughness": 0.27,
+      "metalness": 0.86,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Cross · oiled walnut",
+      "color": "#ffffff",
+      "roughness": 0.57,
+      "metalness": 0.015,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Fastenings · gunmetal",
+      "color": "#59534c",
+      "roughness": 0.38,
+      "metalness": 0.82,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Corpus · worn silver",
+      "color": "#afa99f",
+      "roughness": 0.48,
+      "metalness": 0.79,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Perizoma · chased silver",
+      "color": "#c1b8a8",
+      "roughness": 0.55,
+      "metalness": 0.72,
+      "vertexColors": true,
+      "clearcoat": 0
+    },
+    {
+      "name": "Hair · oxidised silver",
+      "color": "#574f48",
+      "roughness": 0.52,
+      "metalness": 0.75,
+      "vertexColors": true,
+      "clearcoat": 0
+    }
+  ],
+  "triangles": 255408,
+  "bytes": 2781688,
+  "editableBytes": 7152472,
+  "maxAttributeError": {
+    "POSITION": 0.0000152587890625,
+    "NORMAL": 0.00012201070785522461,
+    "COLOR_0": 0.00006103515625,
+    "TEXCOORD_0": 0.0000303611159324646
+  }
+}

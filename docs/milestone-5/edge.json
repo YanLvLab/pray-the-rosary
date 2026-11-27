@@ -1,0 +1,96 @@
+{
+  "browser": "edge 158.0.4370.33",
+  "widths": [
+    {
+      "width": 360,
+      "overflow": false,
+      "canvas": 528
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "canvas": 528
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "canvas": 528
+    },
+    {
+      "width": 430,
+      "overflow": false,
+      "canvas": 528
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "canvas": 618
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "canvas": 688
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "canvas": 688
+    }
+  ],
+  "motion": [
+    {
+      "choice": "system",
+      "reduced": "true",
+      "frames": 0,
+      "emission": 0.52,
+      "final": 0.52
+    },
+    {
+      "choice": "normal",
+      "reduced": "false",
+      "frames": 4,
+      "emission": 0.44874645803995017,
+      "final": 0.4854914012102657
+    },
+    {
+      "choice": "reduce",
+      "reduced": "true",
+      "frames": 0,
+      "emission": 0.52,
+      "final": 0.52
+    }
+  ],
+  "memory": null,
+  "ceremony": {
+    "frameCount": 19,
+    "windowMs": 7873.899999856949,
+    "meanSubmissionsPerSecond": 2.286033604735521
+  },
+  "errors": [],
+  "firstLoad": {
+    "firstRefinedSubmitMs": 5912.5,
+    "resourceRows": [
+      {
+        "file": "index-DDtM1aet.js",
+        "ms": 10.600000143051147,
+        "bytes": 278099
+      },
+      {
+        "file": "index-DTgAgd4i.css",
+        "ms": 10.799999952316284,
+        "bytes": 12961
+      },
+      {
+        "file": "RosaryScene-DeCXMnSM.js",
+        "ms": 14.399999856948853,
+        "bytes": 998274
+      },
+      {
+        "file": "sanctum-atelier-final.glb",
+        "ms": 382,
+        "bytes": 2781688
+      }
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  }
+}

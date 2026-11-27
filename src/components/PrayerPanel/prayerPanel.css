@@ -1,0 +1,18 @@
+.session-panel{display:flex;flex-direction:column;gap:1.15rem;min-width:0}
+.session-panel h2,.session-panel h3,.session-panel p{margin:.4rem 0;overflow-wrap:anywhere}
+.session-panel h2{font-size:clamp(1.25rem,2.4vw,2rem)}
+.session-panel p{line-height:1.55;white-space:pre-wrap}
+.session-panel small{display:block;color:#c9ad90;line-height:1.45}
+.prayer-settings,.prayer-reading,.prayer-progress{display:grid;gap:.35rem}
+.prayer-settings label,.prayer-progress label{display:grid;gap:.3rem}
+.prayer-settings .fatima{display:flex;align-items:center;gap:.5rem;margin-top:.2rem}
+.session-panel select,.prayer-actions button{color:#f6e5cc;background:#2f151f;border:1px solid #886243;padding:.55rem .65rem;font:inherit;min-height:42px}
+.session-panel input,.session-panel progress{accent-color:#d0a173}
+.prayer-mystery{border-left:2px solid #765038;padding:.5rem .65rem}
+.prayer-mystery[data-focus=true]{border-color:#efc482;background:#ad784023}
+.prayer-progress span{display:flex;justify-content:space-between;gap:.5rem}
+.prayer-progress progress{width:100%;height:.55rem}
+.prayer-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.prayer-actions .primary{background:#ddba88;color:#261519}
+.prayer-actions .start,.prayer-actions .restart{grid-column:1/-1}
+.prayer-actions button:disabled{opacity:.45;cursor:not-allowed}

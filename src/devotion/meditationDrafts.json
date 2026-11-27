@@ -1,0 +1,162 @@
+{
+  "joyful-1": {
+    "text": {
+      "en": "Where is there room to listen?",
+      "zh-Hans": "哪里可以留出聆听的空间？",
+      "zh-Hant": "此刻可以在哪裡留心聆聽？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "joyful-2": {
+    "text": {
+      "en": "Who might welcome a visit?",
+      "zh-Hans": "谁可能盼望一次探访？",
+      "zh-Hant": "誰在等候一份探訪？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "joyful-3": {
+    "text": {
+      "en": "What can you receive with gratitude?",
+      "zh-Hans": "今天有哪些事值得感恩？",
+      "zh-Hant": "今天有什麼讓你心懷感謝？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "joyful-4": {
+    "text": {
+      "en": "What are you ready to offer?",
+      "zh-Hans": "你愿意献出什么？",
+      "zh-Hant": "你願意獻上什麼？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "joyful-5": {
+    "text": {
+      "en": "What are you seeking today?",
+      "zh-Hans": "今天你在寻找什么？",
+      "zh-Hant": "你此時正尋找什麼？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "luminous-1": {
+    "text": {
+      "en": "What new beginning needs attention?",
+      "zh-Hans": "什么新的开始值得留意？",
+      "zh-Hant": "有哪些新的開始值得關心？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "luminous-2": {
+    "text": {
+      "en": "Whose need could you notice?",
+      "zh-Hans": "你能留意谁的需要？",
+      "zh-Hant": "你能察覺誰的需要？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "luminous-3": {
+    "text": {
+      "en": "What change can you begin today?",
+      "zh-Hans": "今天能从哪一点开始改变？",
+      "zh-Hant": "今天可以從什麼地方開始改變？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "luminous-4": {
+    "text": {
+      "en": "When have you seen someone differently?",
+      "zh-Hans": "何时你曾重新认识一个人？",
+      "zh-Hant": "你何時曾以新的眼光看待一個人？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "luminous-5": {
+    "text": {
+      "en": "How can you make room at your table?",
+      "zh-Hans": "你能邀请谁与你同席？",
+      "zh-Hant": "你願意邀請誰同席？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "sorrowful-1": {
+    "text": {
+      "en": "What would it mean to stay present?",
+      "zh-Hans": "此刻如何安静地陪伴？",
+      "zh-Hant": "此刻能如何靜靜陪伴？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "sorrowful-2": {
+    "text": {
+      "en": "Where can you respond with gentleness?",
+      "zh-Hans": "哪里可以多一点温和？",
+      "zh-Hant": "你能在哪裡以溫柔待人？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "sorrowful-3": {
+    "text": {
+      "en": "How do you respond to ridicule?",
+      "zh-Hans": "面对嘲讽时你如何回应？",
+      "zh-Hant": "面對嘲諷時，你會如何回應？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "sorrowful-4": {
+    "text": {
+      "en": "Whose burden could you help carry?",
+      "zh-Hans": "你可以分担谁的重担？",
+      "zh-Hant": "你能陪誰分擔重擔？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "sorrowful-5": {
+    "text": {
+      "en": "For whom do you want to pray?",
+      "zh-Hans": "你想为谁祈祷？",
+      "zh-Hant": "有誰是你想為他祈禱的？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "glorious-1": {
+    "text": {
+      "en": "Where have you encountered hope?",
+      "zh-Hans": "你在哪里遇见过希望？",
+      "zh-Hant": "你曾在何處遇見希望？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "glorious-2": {
+    "text": {
+      "en": "What can you let go of in trust?",
+      "zh-Hans": "你愿意信赖地放下什么？",
+      "zh-Hant": "有什麼是你願意安心放下的？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "glorious-3": {
+    "text": {
+      "en": "What would help you listen well?",
+      "zh-Hans": "怎样才能更好地聆听？",
+      "zh-Hant": "如何讓自己更能聆聽？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "glorious-4": {
+    "text": {
+      "en": "Where do you long for hope?",
+      "zh-Hans": "你在哪里渴望希望？",
+      "zh-Hant": "你在哪些處境渴望希望？"
+    },
+    "reviewStatus": "needs-review"
+  },
+  "glorious-5": {
+    "text": {
+      "en": "What would it mean to honor someone quietly?",
+      "zh-Hans": "如何安静地表达敬意？",
+      "zh-Hant": "如何靜靜地向人表達敬意？"
+    },
+    "reviewStatus": "needs-review"
+  }
+}

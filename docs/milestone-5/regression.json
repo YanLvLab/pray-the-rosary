@@ -1,0 +1,98 @@
+{
+  "testedAt": "2026-11-27T03:11:50.134Z",
+  "browser": "158.0.8127.88",
+  "method": "Headless Chromium, local HTTP build mounted at /sanctum/, ANGLE SwiftShader; CSS viewport and touch emulation. Warm main-render intervals sampled during a real Playwright/CDP drag. Intervals include automation scheduling and renderer submission; hardware FPS was not measured.",
+  "views": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": false,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "dpr": 1,
+      "meshes": 99,
+      "tagged": 59,
+      "unique": 59,
+      "meshNames": 59,
+      "missing": [],
+      "displaced": [],
+      "largestCoordinateDelta": 0,
+      "draws": 100,
+      "triangles": 255410,
+      "assetPath": "/sanctum/models/sanctum-atelier-final.glb",
+      "assetBytes": 2781688,
+      "assetFetchMs": 1351.7999999523163,
+      "firstRefinedSubmitMs": 5773.599999904633,
+      "drawBuffer": [
+        832,
+        688
+      ],
+      "warmDrag": {
+        "intervals": 25,
+        "medianMs": 729.3,
+        "p95Ms": 1303.8
+      },
+      "controls": {
+        "rotationDistance": 5.207,
+        "zoomRadiusChange": -0.695,
+        "reset": true
+      },
+      "languageSwitches": 3,
+      "extraIdleFramesInOneSecond": 0,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "dpr": 1,
+      "meshes": 99,
+      "tagged": 59,
+      "unique": 59,
+      "meshNames": 59,
+      "missing": [],
+      "displaced": [],
+      "largestCoordinateDelta": 0,
+      "draws": 100,
+      "triangles": 255410,
+      "assetPath": "/sanctum/models/sanctum-atelier-final.glb",
+      "assetBytes": 2781688,
+      "assetFetchMs": 939.7000000476837,
+      "firstRefinedSubmitMs": 4989.799999952316,
+      "drawBuffer": [
+        390,
+        528
+      ],
+      "warmDrag": {
+        "intervals": 43,
+        "medianMs": 685.9,
+        "p95Ms": 1087.6
+      },
+      "controls": {
+        "rotationDistance": 8.569,
+        "zoomRadiusChange": -7.455,
+        "reset": true
+      },
+      "languageSwitches": 3,
+      "extraIdleFramesInOneSecond": 0,
+      "consoleErrors": [],
+      "externalRequests": []
+    }
+  },
+  "fallback": {
+    "twoGiB": {
+      "classicRendered": true,
+      "glbRequests": 0
+    },
+    "missingAsset": {
+      "classicRendered": true,
+      "glbRequests": 1
+    }
+  },
+  "errors": []
+}

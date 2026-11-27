@@ -1,0 +1,32 @@
+.site:lang(zh-Hans){font-family:"Noto Serif CJK SC","Songti SC","Microsoft YaHei",Georgia,serif}
+.site:lang(zh-Hant){font-family:"Noto Serif CJK TC","Songti TC","Microsoft JhengHei",Georgia,serif}
+.devotion-toolbar{display:flex;gap:.55rem;justify-content:flex-end;flex-wrap:wrap;margin:0 auto 1rem;padding:0 1rem;width:min(100%,1400px)}
+.devotion-button,.devotion-settings button,.completion-actions button,.completion-actions a,.silent-timer button,.review-result{border:1px solid #856b53;color:#f6e5cc;background:#2a151e;padding:.6rem .85rem;min-height:44px;font:inherit}
+.devotion-button:focus-visible,.devotion-settings :focus-visible,.completion-actions :focus-visible,.silent-timer button:focus-visible,.session-panel :focus-visible{outline:2px solid #f4cc89;outline-offset:3px}
+.devotion-settings{background:#211119;color:#f6e5cc;border:1px solid #987454;width:min(31rem,calc(100vw - 2rem));max-height:85dvh;padding:1.3rem;overflow:auto}
+.devotion-settings::backdrop{background:#0b060bd6}
+.devotion-settings label{display:grid;gap:.35rem;margin:.65rem 0}
+.devotion-settings .check{display:flex;align-items:center}
+.devotion-settings select{min-height:44px;width:100%;background:#2e171f;color:inherit;padding:.35rem;border:1px solid #987454}
+.devotion-settings form{margin-top:1rem}
+.devotion-settings input[type=checkbox]{accent-color:#d0a173;width:1.1rem;height:1.1rem}
+.devotion-checks{border-block:1px solid #806045;padding:.25rem 0;margin:.75rem 0}
+.mystery-reading{display:grid;gap:.55rem}
+.scripture-passage{display:grid;gap:.2rem}
+.scripture-passage a{color:#edcd9d;text-decoration:underline}
+.silent-timer,.completion-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.silent-timer output{font-variant-numeric:tabular-nums;min-width:3ch}
+.completion-actions a{display:inline-flex;align-items:center}
+.completion-actions button:disabled,.silent-timer button:disabled{opacity:.52}
+.site.is-focus .site-header nav,.site.is-focus .intro,.site.is-focus footer,.site.is-focus .prayer-settings{display:none}
+.site.is-focus .site-header{min-height:64px;height:auto}
+.site.is-focus main{padding-top:1rem}
+.site.is-focus .experience{margin-top:0}
+.site.is-focus .prayer-reading h2{font-size:clamp(1.6rem,3vw,2.6rem)}
+.site.is-focus .scene-shell{height:clamp(500px,76vh,740px)}
+.site .devotion-hidden{display:none}
+@media(max-width:650px){
+  .site.is-focus .scene-shell{height:clamp(350px,61dvh,560px)}
+  .prayer-actions button,.session-panel select{min-height:44px}
+  .devotion-toolbar{justify-content:space-between}
+}

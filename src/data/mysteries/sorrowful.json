@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sorrowful-1",
+    "order": 1,
+    "title": {
+      "en": "The Agony in the Garden",
+      "zh-Hans": "耶稣山园祈祷",
+      "zh-Hant": "耶穌山園祈禱"
+    },
+    "scriptureReferences": [
+      "Matthew 26:36-39"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_dolorosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "sorrowful"
+  },
+  {
+    "id": "sorrowful-2",
+    "order": 2,
+    "title": {
+      "en": "The Scourging at the Pillar",
+      "zh-Hans": "耶稣受鞭笞",
+      "zh-Hant": "耶穌受鞭笞"
+    },
+    "scriptureReferences": [
+      "Matthew 27:26"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_dolorosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "sorrowful"
+  },
+  {
+    "id": "sorrowful-3",
+    "order": 3,
+    "title": {
+      "en": "The Crowning with Thorns",
+      "zh-Hans": "耶稣受茨冠之苦",
+      "zh-Hant": "耶穌受茨冠之苦"
+    },
+    "scriptureReferences": [
+      "Matthew 27:27-29"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_dolorosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "sorrowful"
+  },
+  {
+    "id": "sorrowful-4",
+    "order": 4,
+    "title": {
+      "en": "The Carrying of the Cross",
+      "zh-Hans": "耶稣背负十字架",
+      "zh-Hant": "耶穌背負十字架"
+    },
+    "scriptureReferences": [
+      "Mark 15:21-22"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_dolorosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "sorrowful"
+  },
+  {
+    "id": "sorrowful-5",
+    "order": 5,
+    "title": {
+      "en": "The Crucifixion",
+      "zh-Hans": "耶稣被钉十字架",
+      "zh-Hant": "耶穌被釘十字架"
+    },
+    "scriptureReferences": [
+      "Luke 23:33-46"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_dolorosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "sorrowful"
+  }
+]

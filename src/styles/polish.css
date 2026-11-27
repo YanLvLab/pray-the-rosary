@@ -1,0 +1,33 @@
+:root{--paper:#f3e4d3;--muted:#c8b19f;--gold:#e1bd88;--edge:#927359;--field:#2c1721}
+html[data-reduced-motion=true]{scroll-behavior:auto}
+html[data-reduced-motion=true] *,html[data-reduced-motion=true] *::before,html[data-reduced-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.site{color:var(--paper)}
+.site:lang(en){font-family:Georgia,"Times New Roman",serif}
+.site:lang(zh-Hans){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.site:lang(zh-Hant){font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+.site h1,.site h2,.site h3{overflow-wrap:anywhere}
+.site :focus-visible{outline:2px solid #f4cc89;outline-offset:3px}
+.skip-link{position:absolute;z-index:10;top:.6rem;left:1rem;padding:.65rem 1rem;background:var(--paper);color:#241318;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+#rosary{scroll-margin-top:1rem}
+.devotion-toolbar{max-width:1420px;padding-inline:4.5%}
+.devotion-button,.session-panel select,.prayer-actions button,.devotion-settings select,.completion-actions button,.silent-timer button{min-height:44px}
+.site-header .language-control button{height:44px;min-width:34px;color:var(--muted)}
+.site-header .language-control button.active{color:var(--paper)}
+.scene-bottom button{min-height:44px;padding-inline:.6rem;margin-block:-.75rem;color:var(--gold)}
+.scene-placeholder{display:grid;place-items:center;color:var(--muted);text-align:center;padding:1rem}
+.scene-placeholder button{margin-top:.5rem}
+.session-panel{padding-block:2rem;row-gap:1rem}
+.session-panel p,.reading-body{line-height:1.75;overflow-wrap:anywhere}
+.session-panel h2{line-height:1.2}
+.session-panel a,.site footer small{color:var(--muted)}
+.session-panel select,.devotion-settings select{min-width:0;max-width:100%;background:var(--field);border-color:var(--edge)}
+.session-panel small,.scene-bottom,.scene-top,.intro-body{color:var(--muted)}
+.site button:disabled{opacity:.58}
+.site button:not(:disabled):hover{border-color:var(--gold)}
+.devotion-settings{border-color:var(--edge)}
+.devotion-settings label{line-height:1.5}
+.devotion-settings h2{margin:0 0 1rem}
+.prayer-progress progress{color:var(--gold);accent-color:var(--gold)}
+@media(max-width:850px){.session-panel{padding:1.6rem 6%}.devotion-toolbar{padding-inline:4%}}
+@media(max-width:430px){.site-header .language-control button{min-width:32px}.scene-bottom button{padding-inline:.35rem}.session-panel{padding-inline:1.35rem}}

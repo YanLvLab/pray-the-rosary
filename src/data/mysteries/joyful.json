@@ -1,0 +1,92 @@
+[
+  {
+    "id": "joyful-1",
+    "order": 1,
+    "title": {
+      "en": "The Annunciation",
+      "zh-Hans": "圣母领报",
+      "zh-Hant": "聖母領報"
+    },
+    "scriptureReferences": [
+      "Luke 1:26-27"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gaudiosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "joyful"
+  },
+  {
+    "id": "joyful-2",
+    "order": 2,
+    "title": {
+      "en": "The Visitation",
+      "zh-Hans": "圣母往见圣妇依撒伯尔",
+      "zh-Hant": "聖母往見聖婦依撒伯爾"
+    },
+    "scriptureReferences": [
+      "Luke 1:39-42"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gaudiosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "joyful"
+  },
+  {
+    "id": "joyful-3",
+    "order": 3,
+    "title": {
+      "en": "The Nativity",
+      "zh-Hans": "耶稣诞生",
+      "zh-Hant": "耶穌誕生"
+    },
+    "scriptureReferences": [
+      "Luke 2:1-7"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gaudiosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "joyful"
+  },
+  {
+    "id": "joyful-4",
+    "order": 4,
+    "title": {
+      "en": "The Presentation in the Temple",
+      "zh-Hans": "圣母献耶稣于圣殿",
+      "zh-Hant": "聖母獻耶穌於聖殿"
+    },
+    "scriptureReferences": [
+      "Luke 2:21-24"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gaudiosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "joyful"
+  },
+  {
+    "id": "joyful-5",
+    "order": 5,
+    "title": {
+      "en": "The Finding of Jesus in the Temple",
+      "zh-Hans": "圣母在圣殿寻获耶稣",
+      "zh-Hant": "聖母在聖殿尋獲耶穌"
+    },
+    "scriptureReferences": [
+      "Luke 2:41-47"
+    ],
+    "referenceType": "direct-narrative",
+    "meditationSummary": null,
+    "source": "https://www.vatican.va/special/rosary/documents/misteri_gaudiosi_en.html",
+    "reviewStatus": "needs-review",
+    "reviewNotes": "Reference checked against the Holy See mystery page; Chinese titles await linguistic review.",
+    "groupId": "joyful"
+  }
+]
