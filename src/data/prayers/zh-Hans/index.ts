@@ -111,14 +111,14 @@ export const zhHansPrayers: PrayerTranslation[] = [
     "type": "prayer",
     "language": "zh-Hans",
     "title": "玫瑰经结束祷文",
-    "text": null,
+    "text": "领：天主圣母，请为我们祈求。\n答：使我们堪当承受基督的恩许。\n\n请大家祈祷：\n\n天主，祢的唯一圣子藉着祂的生活、死亡和复活，为我们赚取了永生的赏报。我们恳求祢：使我们默想荣福童贞玛利亚至圣玫瑰经的这些奥迹时，能效法其中所蕴含的，并获得其中所应许的。因我们的主基督。阿们。\n\n上主，我们恳求祢，把祢的恩宠倾注在我们心中，使我们藉天使的传报，得知祢的圣子基督降生成人，也能藉着祂的苦难和十字架，被引领到祂复活的光荣中。因我们的主基督。阿们。",
     "sourceUrl": "https://www.wanyouzhenyuan.cn/index.php?id=prayer&item=rose-meiguijing&m=book&tm=3",
     "sourceTitle": "万有真原 · 玫瑰经念法（参考）",
     "alternateSources": [
       "https://www.wanyouzhenyuan.cn/index.php?a=content&id=38422&m=news"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "用户确认选择万有真原所载版本，依次为领答、玫瑰经结束集祷经和三钟经集祷经。公开参考页未载所选完整译文，待核对具体 App 条目及网站展示、公开仓库再分发许可。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按项目所有者提供并确认的万有真原文字录入，依次为领答、玫瑰经结束集祷经和三钟经集祷经。公开参考页未列这两段全文。项目所有者明确要求公开展示，译文分发许可仍未取得。"
   }
 ]

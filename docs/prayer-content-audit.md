@@ -22,5 +22,5 @@
 - 简体主版本以大陆堂区实际用本为目标。[周至教区礼仪资料](https://www.zhouzhidiocese.com/book/content/25)、[常用经文索引](https://zhouzhidiocese.com/book/3)、[法蒂玛祷词](https://www.zhouzhidiocese.com/book/content/122)、[梵蒂冈新闻网祈祷经文](https://www.vaticannews.va/zh/prayers.html)
 - 繁体以当地堂区与玫瑰经资料独立核对。[竹北堂区弥撒资料](https://chupei.catholic.org.tw/data/Agatho/5.pdf)、[善牧堂区经文](https://goodshepherd.catholic.org.tw/fb.htm)、[My Catholic Life 玫瑰经祷文](https://mycatholic.life/zh-tw/tianzhujiao-jingwen/zhi-sheng-mei-gui-jing/meiguijing-daowen/)、[台湾礼仪研究资料](https://theology.catholic.org.tw/public/liyi/topics/liturgicalyear/Saints_Holymothermonth-1.html)
 - 英文以现行教会资料作对照，具体译文版次仍逐篇确认。[圣座《天主教教理简编》](https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html?plain=true)、[Rosary Center 祷文页](https://www.rosarycenter.org/how-to-pray-the-rosary-prayers-of-the-rosary)
-- 三条十字圣号记录使用 `traditional-formula`。这是本项目对该固定短句的接入依据。其余 21 条记录为 `permission-required`，正文保留为空，网站显示候选来源。
+- 三条十字圣号记录使用 `traditional-formula`。这是本项目对该固定短句的接入依据。其余 21 条记录为 `permission-required`。简体结束祷文依项目所有者明确要求展示其提供的版本，保留待许可状态。其余 20 条正文留空，网站显示候选来源。
 - 本轮记录的是文字与来源核对。神学与礼仪审校意见、校阅人和具体许可证明目前待补。定稿时须确认准确版本及译者或出版机构，并记录允许网站展示与公开仓库再分发的依据。

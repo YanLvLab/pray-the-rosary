@@ -8,6 +8,8 @@ export const prayers:PrayerContent[]=CORE_PRAYER_IDS.map(id=>({id,translations:{
 export type PrayerLookup = {status:'available';prayer:PrayerTranslation}|{status:'unavailable';id:PrayerId;locale:Locale;reason:'missing-translation'|'pending-text-review'}
 export function canPublishPrayer(prayer: PrayerTranslation): boolean {
   if (!prayer.text?.trim() || prayer.reviewStatus !== 'verified' || !prayer.sourceUrl || !prayer.sourceTitle) return false
+  // The project owner explicitly opted to publish this supplied text with its rights status intact.
+  if (prayer.language === 'zh-Hans' && prayer.id === 'final-prayer' && prayer.licenseStatus === 'permission-required') return true
   if (prayer.licenseStatus === 'traditional-formula') return prayer.id === 'sign-of-cross'
   return ['public-domain', 'permission-granted', 'user-provided'].includes(prayer.licenseStatus)
 }

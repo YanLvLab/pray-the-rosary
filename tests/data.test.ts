@@ -18,7 +18,7 @@ test('four mystery groups have five ordered unique mysteries',()=>{
  assert.equal(mysteryGroups.glorious[3].referenceType,'thematic');assert.equal(mysteryGroups.glorious[4].referenceType,'thematic')
 })
 test('all language catalogs have identical eight core IDs and audit metadata',()=>{
- for(const locale of locales){const entries=prayerCatalogs[locale];assert.equal(entries.length,8);assert.deepEqual(entries.map(p=>p.id),CORE_PRAYER_IDS);assert.equal(new Set(entries.map(p=>p.id)).size,8);entries.forEach(p=>{assert.ok(p.title);assert.ok(p.sourceUrl);assert.ok(p.sourceTitle);assert.ok(p.reviewStatus);assert.ok(p.licenseStatus);assert.equal(p.text!==null,p.id==='sign-of-cross')})}
+ for(const locale of locales){const entries=prayerCatalogs[locale];assert.equal(entries.length,8);assert.deepEqual(entries.map(p=>p.id),CORE_PRAYER_IDS);assert.equal(new Set(entries.map(p=>p.id)).size,8);entries.forEach(p=>{assert.ok(p.title);assert.ok(p.sourceUrl);assert.ok(p.sourceTitle);assert.ok(p.reviewStatus);assert.ok(p.licenseStatus);assert.equal(p.text!==null,p.id==='sign-of-cross'||(locale==='zh-Hans'&&p.id==='final-prayer'))})}
 })
 test('missing or unreviewed prayer text never falls back to a different language',()=>{
  for (const locale of locales) {
@@ -32,7 +32,16 @@ test('missing or unreviewed prayer text never falls back to a different language
   assert.equal(canPublishPrayer({...sign.prayer, licenseStatus:'permission-required'}), false)
   assert.equal(canPublishPrayer({...sign.prayer, sourceUrl:null}), false)
   for (const id of CORE_PRAYER_IDS.filter(id => id !== 'sign-of-cross')) {
-   assert.deepEqual(getPrayer(id,locale),{status:'unavailable',id,locale,reason:'pending-text-review'})
+   const result = getPrayer(id,locale)
+   if (id === 'final-prayer' && locale === 'zh-Hans') {
+    assert.equal(result.status, 'available')
+    if (result.status !== 'available') throw new Error('Missing supplied closing prayer')
+    assert.equal(result.prayer.licenseStatus, 'permission-required')
+    assert.ok(result.prayer.text?.startsWith('领：'))
+    assert.equal(result.prayer.text?.match(/因我们的主基督。阿们。/g)?.length, 2)
+   } else {
+    assert.deepEqual(result,{status:'unavailable',id,locale,reason:'pending-text-review'})
+   }
   }
  }
 })
