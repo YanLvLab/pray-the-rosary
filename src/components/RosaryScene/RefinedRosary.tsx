@@ -21,7 +21,7 @@ export function preferOriginalModel() {
 }
 
 export function RefinedRosary() {
-  const {scene} = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'models/sanctum-atelier-final.glb',
+  const {scene} = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'models/sanctum-corpus-refined.glb',
     loader => loader.setMeshoptDecoder(MeshoptDecoder))
   for (const {id} of ROSARY_BEADS) {
     if (!(scene.getObjectByName(id) instanceof Mesh)) throw Error('Missing GLB bead: '+id)

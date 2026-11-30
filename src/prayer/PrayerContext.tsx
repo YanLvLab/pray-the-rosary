@@ -1,13 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
-import { locales, newSession, restoreSession, sequenceFor, sessionReducer, sessionVisuals, storageKey } from './session'
-import type { Locale } from '../types/content'
+import { newSession, restoreSession, sequenceFor, sessionReducer, sessionVisuals, storageKey } from './session'
+import {defaultLocale,languageFromPreference} from '../i18n/preference'
 
 function loadSession() {
-  const fallback=newSession('en')
+  const fallback=newSession(defaultLocale)
   try {
-    const language=localStorage.getItem('sanctum-locale') as Locale
-    if(locales.includes(language)) fallback.language=language
-    return restoreSession(localStorage.getItem(storageKey),fallback)
+    const language=languageFromPreference(localStorage.getItem('sanctum-locale'))
+    const restored=restoreSession(localStorage.getItem(storageKey),fallback)
+    return {...restored,language}
   } catch {return fallback}
 }
 function useSessionState(){

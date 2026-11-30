@@ -170,12 +170,31 @@ export function buildCrucifix(T) {
   function torsoPoint(t,a){
     const {x:width,y,z:depth}=profCurve.getPoint(t),center=centers.getPoint(t)
     const x=width*Math.cos(a), side=Math.abs(x),front=Math.max(0,Math.sin(a))**1.3
-    let relief=.011*gaussian(side,y,.038,.125,.035,.024)-.005*gaussian(side,y,.036,.100+.075*side,.038,.006)
-    relief-=.004*gaussian(x,y,0,.087,.006,.065)
-    for(const [yy,amp] of [[.071,.007],[.046,.006],[.020,.005]])relief+=amp*gaussian(side,y,.018,yy+.03*x,.015,.012)
-    relief+=.005*gaussian(side,y,.045,.026,.011,.033)-.003*gaussian(x,y,0,-.01,.004,.005)
-    relief+=.005*gaussian(side,y,.040,.157-.07*side,.037,.005)
-    for(let k=0;k<3;k++) relief+=.0035*gaussian(side,y,.052-k*.003,.088-.015*k+.3*(side-.05),.014,.004)
+    // The lifted arms stretch the thorax. Shape broad planes first, then
+    // add shallow ridges with softened edges and small left/right offsets.
+    const handed=x<0?-1:1
+    const chestBase=.103+.15*side+.002*handed
+    let relief=.024*gaussian(side,y,.036,.127+.11*side+.004*handed,.033,.024)
+    relief-=.009*gaussian(side,y,.038,chestBase,.033,.0065)
+    relief-=.005*gaussian(x,y,0,.121,.0065,.032)
+    relief+=.0027*gaussian(side,y,.040,.159-.12*side,.040,.007)
+    // Costal margin curves toward the flank rather than repeating parallel bars.
+    const costal=.057+.43*(side-.024)-3.2*(side-.044)**2
+    relief+=.010*gaussian(side,y,.043,costal,.024,.008)
+    relief-=.006*gaussian(side,y,.044,costal-.014,.023,.009)
+    for(let k=0;k<3;k++){
+      const ribY=.095-.014*k+.47*(side-.052)+.0018*handed
+      relief+=.004*gaussian(side,y,.057-k*.004,ribY,.015,.0055)
+    }
+    // A continuous rectus mass with uneven shallow divisions and oblique flanks.
+    relief+=.010*gaussian(side,y,.019,.027,.016,.056)
+    relief-=.0041*gaussian(x,y,0,.024,.0055,.049)
+    for(const [level,depth] of [[.049,.0045],[.018,.0034]]){
+      relief-=depth*gaussian(side,y,.021,level+.12*(side-.02)+.0025*handed,.018,.005)
+    }
+    relief+=.006*gaussian(side,y,.040,.014-.28*(side-.038),.014,.038)
+    relief-=.0035*gaussian(side,y,.032,.013+.25*(side-.03),.006,.041)
+    relief-=.0019*gaussian(x,y,-.0005,-.013,.0048,.0055)
     return [center.x+x,y,center.z+Math.sin(a)*depth+front*relief]
   }
   // Build one continuous torso-to-wrist surface. The shoulder sockets are
@@ -208,8 +227,15 @@ export function buildCrucifix(T) {
     const angles=boundary.map(idx=>Math.atan2((body[3*idx+2]-.094)/.027,(body[3*idx+1]-.150)/.025))
     const paths=angles.map(angle=>{
       const ca=Math.cos(angle),sa=Math.sin(angle)
-      return new T.CatmullRomCurve3(armSections.map(([x,y,z,ry,rz])=>new T.Vector3(
-        x*s,y+s*.004+ca*ry,z+sa*rz)),false,'centripetal')
+      return new T.CatmullRomCurve3(armSections.map(([x,y,z,ry,rz])=>{
+        const anterior=Math.max(0,sa)
+        const deltoid=.0064*Math.exp(-((x-.118)**2)/.00029)
+        const biceps=.0051*Math.exp(-((x-.164)**2)/.00028)
+        const tendon=.0013*Math.exp(-((x-.208)**2)/.00018)
+        const forearm=.0023*Math.exp(-((x-.243)**2)/.00050)
+        const contour=anterior**2*(deltoid*(.65+.35*ca)+biceps*(.8-.2*ca)+tendon*ca+forearm*(.7+.3*ca))
+        return new T.Vector3(x*s,y+s*.004+ca*ry,z+sa*rz+contour)
+      }),false,'centripetal')
     })
     let prev=boundary
     for(let ring=0;ring<=30;ring++){

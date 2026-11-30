@@ -1,0 +1,23 @@
+{
+  "desktop": {
+    "systemLocale": "en-US",
+    "default": "zh-Hans",
+    "persisted": [
+      "zh-Hant",
+      "en"
+    ],
+    "invalidFallback": "zh-Hans",
+    "sessionPreserved": true,
+    "guideDismissed": true,
+    "about": true,
+    "attribution": true
+  },
+  "mobile": [
+    360,
+    375,
+    390,
+    430,
+    768
+  ],
+  "errors": []
+}

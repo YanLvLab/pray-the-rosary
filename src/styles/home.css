@@ -1,0 +1,48 @@
+.home-welcome{padding:3rem 1rem 2.3rem}
+.home-welcome h1{margin:.5em 0 .3em;color:#e9c28d}
+.home-entry{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.85rem 1.25rem;margin:1.3rem auto 0}
+.home-entry a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .6rem}
+.home-entry .home-primary{background:#dfbd8d;color:#271620;padding:.5rem 1.1rem}
+.home-entry a:not(.home-primary),.home-footer a{text-decoration:underline;text-underline-offset:.22em}
+.first-guide{max-width:1290px;margin:0 auto 1.1rem;padding:.55rem 1rem;border-block:1px solid #694a3b;color:#e9cfb1}
+.first-guide>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.first-guide button{font-size:.82rem}
+.first-guide ul{display:flex;flex-wrap:wrap;gap:.3rem 1.55rem;margin:.2rem 0 .5rem;padding-inline-start:1.3rem}
+.home-footer{display:block;padding-bottom:max(2rem,env(safe-area-inset-bottom))}
+.home-footer>div{display:block}
+.home-footer h2{margin:.2rem 0;font-size:1.25rem}
+.home-footer p{line-height:1.65;max-width:44rem}
+.home-footer small{line-height:1.75}
+@media(max-width:850px){
+ .first-guide{margin-inline:4%}
+ .home-welcome{padding-block:2.1rem 1.6rem}
+ .home-welcome .intro-line{height:18px;margin-bottom:1rem}
+ .site .scene-shell,.site.is-focus .scene-shell{height:clamp(340px,60svh,520px);min-height:0}
+ .site .scene-column{margin-inline:10px}
+ .session-panel{padding-bottom:max(2rem,calc(env(safe-area-inset-bottom) + 1rem))}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .site .scene-shell,.site.is-focus .scene-shell{height:max(300px,78svh);min-height:0}
+}
+/* Keep the whole rosary visible when the prayer column is taller than the viewport. */
+@media (min-width:851px) {
+  .site.site { overflow:clip; }
+  .site .scene-column .scene-shell {
+    position:sticky;
+    top:1rem;
+    height:min(690px,calc(100dvh - 2rem));
+  }
+  .site.is-focus .scene-column .scene-shell {
+    height:min(740px,calc(100dvh - 2rem));
+  }
+}
+
+
+@media (min-width:851px) {
+  .site .experience > .session-panel {
+    align-self:start;
+    max-height:calc(100dvh - 2rem);
+    overflow-y:auto;
+    scrollbar-gutter:stable;
+  }
+}

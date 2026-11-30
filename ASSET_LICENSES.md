@@ -14,4 +14,4 @@
 
 ## Attribution
 
-SANCTUM model, Blender scene, favicon artwork and repository screenshots © 2026 YanLvLab, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/YanLvLab/pray-the-rosary. Attribute the creator, link to the license and indicate changes. The previous local GLB is excluded. The license applies only to the original listed artwork and grants no rights to third-party material.
+SANCTUM model, Blender scene, favicon artwork and repository screenshots © 2026 YanLvLab, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/YanLvLab/pray-the-rosary. Attribute the creator, link to the license and indicate changes. The previous local GLB is excluded. The license applies only to the original listed artwork and grants no rights to third-party material.The local Beta 2 candidate `public/models/sanctum-corpus-refined.glb` is an original refinement of the same model and carries the same CC BY 4.0 terms and YanLvLab credit.
