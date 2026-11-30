@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { canPublishPrayer, prayerCatalogs } from '../src/data/prayers/index.ts'
 
 const finalModel='models/sanctum-corpus-refined.glb'
 const original=readFileSync(join('public',finalModel))
@@ -28,10 +29,13 @@ for(const file of scan){
   assert.ok(!secret.test(readFileSync(file,'utf8')),'Potential secret or private path: '+file)
   scanned++
 }
-for(const lang of ['en','zh-Hans','zh-Hant']){
-  const text=readFileSync('src/data/prayers/'+lang+'/index.ts','utf8')
-  assert.match(text,/\btext:\s*null\b/)
-  assert.doesNotMatch(text,/\btext:\s*['"`]/)
+for (const entries of Object.values(prayerCatalogs)) {
+  for (const prayer of entries) {
+    assert.ok(prayer.sourceUrl && prayer.sourceTitle && prayer.reviewNotes, 'Missing prayer provenance: '+prayer.id)
+    if (prayer.text !== null) {
+      assert.ok(canPublishPrayer(prayer), 'Uncleared prayer body: '+prayer.language+'/'+prayer.id)
+    }
+  }
 }
 const passages=readFileSync('src/devotion/model.ts','utf8')
 assert.match(passages,/translation:\{\}/)
