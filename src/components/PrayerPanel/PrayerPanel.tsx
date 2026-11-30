@@ -50,7 +50,7 @@ export function PrayerPanel(){
       <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
       <small>{state.sessionStatus==='completed'?t.finished:t[state.sessionStatus]}{state.completedStepIds.includes(step.id)?' · '+t.done:''}</small>
       {step.prayerId && <><p>{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>
-        {prayer?.status!=='available' && entry?.sourceUrl && <small><a href={entry.sourceUrl} target="_blank" rel="noreferrer">{t.source} · {entry.sourceTitle}</a> · {t.review}</small>}</>}
+        {entry?.sourceUrl && <small><a href={entry.sourceUrl} target="_blank" rel="noreferrer">{t.source} · {entry.sourceTitle}</a>{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
     </div>
     {!prefs.scriptural&&reading}
     <div className={focus&&!prefs.showProgress?"prayer-progress devotion-hidden":"prayer-progress"}>

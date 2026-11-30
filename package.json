@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "audit:release": "node scripts/audit-release.mjs",
+    "audit:release": "tsx scripts/audit-release.mjs",
     "test:data": "tsx --test tests/data.test.ts tests/prayerSession.test.ts tests/devotion.test.ts tests/motion.test.ts tests/home.test.ts"
   },
   "dependencies": {

@@ -4,7 +4,7 @@ import {resolveMysterySelection} from '../src/data/mysteries/mysterySchedule'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {mysteryGroups,getMystery} from '../src/data/mysteries'
-import {CORE_PRAYER_IDS,prayerCatalogs,getPrayer} from '../src/data/prayers'
+import {CORE_PRAYER_IDS,prayerCatalogs,getPrayer,canPublishPrayer} from '../src/data/prayers'
 import {createRosarySequence,physicalBeadOrder} from '../src/data/sequence/rosarySequence'
 import {recommendMysteries,WEEKDAY_MYSTERIES} from '../src/data/mysteries/mysterySchedule'
 import {ROSARY_BEADS} from '../src/utils/rosaryGeometry'
@@ -18,10 +18,23 @@ test('four mystery groups have five ordered unique mysteries',()=>{
  assert.equal(mysteryGroups.glorious[3].referenceType,'thematic');assert.equal(mysteryGroups.glorious[4].referenceType,'thematic')
 })
 test('all language catalogs have identical eight core IDs and audit metadata',()=>{
- for(const locale of locales){const entries=prayerCatalogs[locale];assert.equal(entries.length,8);assert.deepEqual(entries.map(p=>p.id),CORE_PRAYER_IDS);assert.equal(new Set(entries.map(p=>p.id)).size,8);entries.forEach(p=>{assert.ok(p.title);assert.ok(p.sourceUrl);assert.ok(p.sourceTitle);assert.ok(p.reviewStatus);assert.ok(p.licenseStatus);assert.equal(p.text,null)})}
+ for(const locale of locales){const entries=prayerCatalogs[locale];assert.equal(entries.length,8);assert.deepEqual(entries.map(p=>p.id),CORE_PRAYER_IDS);assert.equal(new Set(entries.map(p=>p.id)).size,8);entries.forEach(p=>{assert.ok(p.title);assert.ok(p.sourceUrl);assert.ok(p.sourceTitle);assert.ok(p.reviewStatus);assert.ok(p.licenseStatus);assert.equal(p.text!==null,p.id==='sign-of-cross')})}
 })
 test('missing or unreviewed prayer text never falls back to a different language',()=>{
- for(const locale of locales)for(const id of CORE_PRAYER_IDS)assert.deepEqual(getPrayer(id,locale),{status:'unavailable',id,locale,reason:'pending-text-review'})
+ for (const locale of locales) {
+  const sign = getPrayer('sign-of-cross', locale)
+  assert.equal(sign.status, 'available')
+  if (sign.status !== 'available') throw new Error('Missing verified traditional formula')
+  assert.equal(sign.prayer.language, locale)
+  assert.ok(sign.prayer.text)
+  assert.equal(canPublishPrayer({...sign.prayer, id:'our-father'}), false)
+  assert.equal(canPublishPrayer({...sign.prayer, reviewStatus:'needs-review'}), false)
+  assert.equal(canPublishPrayer({...sign.prayer, licenseStatus:'permission-required'}), false)
+  assert.equal(canPublishPrayer({...sign.prayer, sourceUrl:null}), false)
+  for (const id of CORE_PRAYER_IDS.filter(id => id !== 'sign-of-cross')) {
+   assert.deepEqual(getPrayer(id,locale),{status:'unavailable',id,locale,reason:'pending-text-review'})
+  }
+ }
 })
 test('all 59 physical beads exist once and match six large, 53 small',()=>{
  assert.equal(ROSARY_BEADS.length,59);assert.equal(new Set(ROSARY_BEADS.map(b=>b.id)).size,59)
