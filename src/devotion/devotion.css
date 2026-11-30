@@ -13,6 +13,8 @@
 .devotion-checks{border-block:1px solid #806045;padding:.25rem 0;margin:.75rem 0}
 .mystery-reading{display:grid;gap:.55rem}
 .scripture-passage{display:grid;gap:.2rem}
+.scripture-passage summary{cursor:pointer}
+.scripture-passage .scripture-text{white-space:pre-line}
 .scripture-passage a{color:#edcd9d;text-decoration:underline}
 .silent-timer,.completion-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .silent-timer output{font-variant-numeric:tabular-nums;min-width:3ch}

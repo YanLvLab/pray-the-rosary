@@ -18,9 +18,16 @@ test('all twenty mysteries have exact sourced references and draft-only prompts'
       assert.ok(meditationPrompts[mystery.id].text[lang])
       assert.equal(visiblePrompt(meditationPrompts[mystery.id],lang),undefined)
       for(const p of passages){
-        assert.equal(scriptureText(p,lang),undefined)
+        const translation=scriptureText(p,lang)
+        if (lang==='zh-Hans') {
+          assert.equal(translation?.licenseStatus,'user-provided')
+          const numbers=translation?.text?.split('\n').map(verse=>Number(verse.split(' ')[0]))
+          assert.deepEqual(numbers,Array.from({length:p.verseEnd-p.verseStart+1},(_,index)=>p.verseStart+index))
+        } else {
+          assert.equal(translation,undefined)
+        }
         assert.match(formatReference(p,lang),/\d+:\d+/)
-        assert.match(chapterUrl(p),/^https:\/\/bible\.usccb\.org\//)
+        assert.equal(new URL(chapterUrl(p,lang)).hostname,lang==='en'?'bible.usccb.org':'sbbible.dsbiblecentre.org')
       }
     }
   }

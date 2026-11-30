@@ -37,6 +37,12 @@ for (const entries of Object.values(prayerCatalogs)) {
     }
   }
 }
-const passages=readFileSync('src/devotion/model.ts','utf8')
-assert.match(passages,/translation:\{\}/)
+const {passagesByMystery,scriptureText}=await import('../src/devotion/model.ts')
+const passages=Object.values(passagesByMystery).flat()
+assert.equal(passages.length,20)
+for(const passage of passages){
+  assert.equal(scriptureText(passage,'zh-Hans')?.licenseStatus,'user-provided')
+  assert.equal(scriptureText(passage,'zh-Hant'),undefined)
+  assert.equal(scriptureText(passage,'en'),undefined)
+}
 console.log('Release scan passed', {scannedTextFiles:scanned, modelSha256:expected, embeddedImages:0, deployedModels:1})

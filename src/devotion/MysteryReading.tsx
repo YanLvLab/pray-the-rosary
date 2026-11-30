@@ -43,8 +43,11 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
       const verified=scriptureText(p,language)
       return <div className="scripture-passage" key={p.scriptureId}>
         <strong>{formatReference(p,language)}</strong>
-        {verified&&<><p>{verified.text}</p><small><a href={verified.source}>{verified.name}</a></small></>}
-        <a href={chapterUrl(p)} target="_blank" rel="noreferrer">{t.chapter}</a>
+        {verified&&<details open={highlight||prefs.scriptural}>
+          <summary>{verified.name}</summary>
+          <p className="scripture-text">{verified.text}</p>
+        </details>}
+        <a href={chapterUrl(p,language)} target="_blank" rel="noreferrer">{t.chapter}</a>
       </div>
     })}
     {prefs.scriptural&&<>

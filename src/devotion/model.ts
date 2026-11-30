@@ -1,4 +1,5 @@
 import drafts from './meditationDrafts.json'
+import sigaoData from './scriptureSigao.json'
 import { mysteryGroups } from '../data/mysteries'
 import type { Locale, LocalizedText, LicenseStatus, ReviewStatus } from '../types/content'
 import type { PrayerSessionState } from '../prayer/session'
@@ -9,6 +10,12 @@ const books = {
   Acts:['宗徒大事录','宗徒大事錄'], Revelation:['默示录','默示錄'],
 } as const
 type Book = keyof typeof books
+const sigaoBookIds: Record<Book, number> = { Matthew:54, Mark:55, Luke:56, John:57, Acts:58, Revelation:82 }
+const sigaoPassages: Partial<Record<string,{text:string;pages:number[]}>> = sigaoData
+
+function sigaoChapterUrl(book:Book, chapter:number) {
+  return `https://sbbible.dsbiblecentre.org/part_1/${sigaoBookIds[book]}/${chapter}.html`
+}
 export interface ScripturePassage {
   scriptureId:string
   book:Book
@@ -26,11 +33,23 @@ export const passagesByMystery = Object.fromEntries(Object.values(mysteryGroups)
     if(!parts || !Object.hasOwn(books,parts[1])) throw Error('Invalid scripture reference: '+reference)
     const [,name,chapter,start,end]=parts
     const book=name as Book
+    const passage = sigaoPassages[reference]
+    const translation:ScripturePassage['translation'] = {}
+    if (passage) translation['zh-Hans'] = {
+      name:'《思高圣经》简体版 · 香港思高圣经学会',
+      text:passage.text,
+      source:sigaoChapterUrl(book,Number(chapter)),
+      licenseStatus:'user-provided',
+      reviewStatus:'verified',
+    }
     return {scriptureId:reference.toLowerCase().replace(/[^a-z0-9]+/g,'-'),book,chapter:Number(chapter),verseStart:Number(start),verseEnd:Number(end??start),
-      source:mystery.source,translation:{},licenseStatus:'unknown',reviewStatus:'verified'} satisfies ScripturePassage
+      source:mystery.source,translation,licenseStatus:'unknown',reviewStatus:'verified'} satisfies ScripturePassage
   })
 ])) as Record<string,ScripturePassage[]>
-export function chapterUrl(p:ScripturePassage){return 'https://bible.usccb.org/bible/'+p.book.toLowerCase()+'/'+p.chapter+'#'+p.verseStart}
+export function chapterUrl(p:ScripturePassage, language:Locale='en'){
+  if(language!=='en') return sigaoChapterUrl(p.book,p.chapter)
+  return 'https://bible.usccb.org/bible/'+p.book.toLowerCase()+'/'+p.chapter+'#'+p.verseStart
+}
 export function formatReference(p:ScripturePassage,language:Locale){
   const book=language==='en'?p.book:books[p.book][language==='zh-Hans'?0:1]
   return book+' '+p.chapter+':'+p.verseStart+(p.verseStart===p.verseEnd?'':'–'+p.verseEnd)
