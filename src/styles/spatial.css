@@ -1,0 +1,98 @@
+:root {
+  --sanctum-bg: #21151a;
+  --sanctum-burgundy: #6d1f32;
+  --sanctum-ivory: #f3eee4;
+  --sanctum-gold: #a88a55;
+  --sanctum-muted-gold: #c5b17f;
+  --sanctum-text-secondary: #665953;
+  --sanctum-divider: #d8cebe;
+  --sanctum-ink: #33231f;
+  --sanctum-reading: "EB Garamond", Georgia, serif;
+  --sanctum-ui: system-ui, sans-serif;
+}
+html:lang(zh-Hans) {
+  --sanctum-reading: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --sanctum-ui: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html:lang(zh-Hant) {
+  --sanctum-reading: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", PMingLiU, serif;
+  --sanctum-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+body { background:var(--sanctum-bg) }
+.site:before { content:none }
+.site-header { min-height:64px; height:auto; padding-block:.55rem; gap:.6rem }
+.wordmark { font-family:var(--sanctum-reading); margin-inline-end:auto }
+.site-header .devotion-button { border-color:transparent; background:transparent; padding:.4rem }
+.site-header .language-control { padding:0; border:0 }
+.site-header .language-control button { font-family:var(--sanctum-ui); min-width:32px }
+.experience { grid-template-columns:minmax(0,3fr) minmax(300px,2fr); min-height:0; align-items:start }
+.scene-column { align-self:stretch }
+.site .scene-column .scene-shell, .site.is-focus .scene-column .scene-shell {
+  height:clamp(490px,72dvh,760px); min-height:0;
+  background:radial-gradient(ellipse at 50% 42%,#40232d,#211319 66%,#190e14);
+  box-shadow:none;
+}
+.scene-shell:after { inset:10px; border-color:#c5b17f21 }
+.scene-top { left:23px; top:23px }
+.scene-view-controls {
+  position:absolute; z-index:2; right:17px; bottom:17px;
+  display:flex; gap:2px; background:#21151a; border:1px solid #b9a48158;
+}
+.scene-view-controls button {
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  border:0; background:transparent; color:var(--sanctum-muted-gold);
+}
+.scene-view-controls button[aria-pressed=true] { background:#504034; color:#fff0cd }
+.experience .prayer-panel {
+  background:var(--sanctum-ivory); color:var(--sanctum-ink); box-shadow:none;
+  border:0; padding:clamp(1rem,3vw,2.8rem);
+  min-width:0; font-family:var(--sanctum-ui);
+}
+@media (min-width:851px) and (min-height:521px) {
+  .experience .prayer-panel { min-height:clamp(490px,72dvh,760px) }
+  .site .experience > .session-panel:not(.completion-panel) { overflow:hidden; scrollbar-gutter:auto }
+  .prayer-scroll { overflow-y:auto; overscroll-behavior-y:contain }
+  .prayer-actions { margin-top:auto; flex:none }
+}
+.experience .prayer-panel:after { content:none }
+.experience .prayer-panel h2, .experience .prayer-panel h3 { font-family:var(--sanctum-reading) }
+.experience .prayer-panel h2 { color:var(--sanctum-burgundy); margin:.2rem 0 .35rem; font-weight:400 }
+.experience .prayer-panel small, .experience .prayer-panel .panel-kicker { color:var(--sanctum-text-secondary) }
+.experience .prayer-panel a { color:var(--sanctum-burgundy); text-decoration:underline; text-underline-offset:3px }
+.experience .prayer-panel :focus-visible { outline-color:var(--sanctum-burgundy) }
+.experience .prayer-panel select, .experience .prayer-panel button {
+  border:1px solid var(--sanctum-divider); background:transparent; color:var(--sanctum-ink);
+}
+.experience .prayer-panel button.primary {
+  background:var(--sanctum-burgundy); color:var(--sanctum-ivory); border-color:var(--sanctum-burgundy);
+}
+.experience .prayer-panel .restart { border:0; color:var(--sanctum-text-secondary) }
+.experience .prayer-reading p {
+  font-family:var(--sanctum-reading); font-size:clamp(1.075rem,1.45vw,1.25rem);
+  line-height:1.88; max-width:40rem; white-space:pre-line;
+}
+.prayer-scroll { display:grid; align-content:start; gap:1rem; min-height:0 }
+.prayer-reading { border-top:1px solid var(--sanctum-divider); padding-top:1rem; overflow-wrap:anywhere }
+.prayer-reading .step-caption { font-variant-numeric:tabular-nums }
+.prayer-text { animation:reading-enter 340ms ease-out both }
+@keyframes reading-enter { from { opacity:.65 } to { opacity:1 } }
+@media (max-width:850px) {
+  .experience { display:block }
+  .site .scene-column .scene-shell, .site.is-focus .scene-column .scene-shell { height:clamp(215px,42dvh,430px) }
+  .experience .prayer-panel { padding:1rem max(1.3rem,env(safe-area-inset-right)) 0 max(1.3rem,env(safe-area-inset-left)) }
+  .session-panel { max-height:clamp(275px,53dvh,640px); gap:0 }
+  .prayer-scroll { overflow-y:auto; overscroll-behavior-y:contain; padding-bottom:.8rem }
+  .prayer-actions {
+    flex:none; background:var(--sanctum-ivory);
+    padding:.65rem 0 max(.6rem,env(safe-area-inset-bottom)); border-top:1px solid var(--sanctum-divider);
+  }
+  .scene-view-controls { right:max(12px,env(safe-area-inset-right)); bottom:12px }
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:570px) {
+  .experience { display:grid; grid-template-columns:minmax(0,3fr) minmax(245px,2fr) }
+  .site .scene-column .scene-shell, .site.is-focus .scene-column .scene-shell { height:clamp(215px,75dvh,430px) }
+  .session-panel { max-height:clamp(215px,75dvh,430px); gap:0 }
+  .prayer-scroll { overflow-y:auto; overscroll-behavior-y:contain; padding-bottom:.8rem }
+  .experience .prayer-panel { padding:1rem 1.15rem 0 }
+  .prayer-actions { flex:none; background:var(--sanctum-ivory); padding:.6rem 0 max(.6rem,env(safe-area-inset-bottom)) }
+}
