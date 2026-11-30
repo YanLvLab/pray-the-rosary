@@ -4,16 +4,16 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const finalModel='models/sanctum-atelier-final.glb'
+const finalModel='models/sanctum-corpus-refined.glb'
 const original=readFileSync(join('public',finalModel))
 const deployed=readFileSync(join('dist',finalModel))
-const expected='c96cf7ad4843b360710ce028a19ae3c2368aabee657105332a0f6bb45a654a7e'
+const expected='4e89caf258f1eb64a62dbcf2bbbc855a01b0205168b2b99a8c43bd52ee48b18a'
 assert.equal(createHash('sha256').update(original).digest('hex'),expected)
 assert.ok(original.equals(deployed),'Production model differs from the original')
 const gltf=JSON.parse(original.toString('utf8',20,20+original.readUInt32LE(12)))
 assert.equal((gltf.images??[]).length,0,'Unexpected embedded or external image')
 assert.equal((gltf.textures??[]).length,0,'Unexpected texture')
-assert.deepEqual(readdirSync('dist/models'),['sanctum-atelier-final.glb'])
+assert.deepEqual(readdirSync('dist/models'),['sanctum-corpus-refined.glb'])
 for(const name of ['.nojekyll','favicon.svg','index.html','third-party-licenses.txt'])assert.ok(existsSync(join('dist',name)),name)
 assert.match(readFileSync('dist/index.html','utf8'),/href="\/pray-the-rosary\/favicon\.svg"/)
 

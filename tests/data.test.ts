@@ -100,7 +100,7 @@ test('locale metadata and content gates keep incomplete or unlicensed text unava
 })
 
 test('production GLB names, metadata and bead positions match the geometry and sequence', () => {
- const bytes=readFileSync(new URL('../public/models/sanctum-atelier-final.glb',import.meta.url))
+ const bytes=readFileSync(new URL('../public/models/sanctum-corpus-refined.glb',import.meta.url))
  const {nodes, scenes, scene=0}=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
  const modelBeads=new Map()
  function visit(index:number,parent:Matrix4){

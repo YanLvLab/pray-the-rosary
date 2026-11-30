@@ -1,48 +1,35 @@
 # SANCTUM — Pray the Rosary
 
-*An Interactive 3D Rosary and Digital Devotional Space.*
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md)
 
-SANCTUM is an independent website for praying the Catholic Rosary. Follow the beads of an interactive Three.js model, view each mystery and its Scripture references, and resume your prayer from the last saved step.
+沿着互动 3D 念珠逐步念玫瑰经。59 颗珠子对应祈祷步骤，可选择四组奥迹、查看圣经出处、开启专注模式或从上次的位置继续。
 
-## Features
+## 网站预览
 
-- 59 individually addressable 3D beads with prayer step synchronization and a lower-cost fallback model
-- Four sets of mysteries, Scripture references, and an optional silent reflection timer
-- Focus mode, prayer progress, and a skippable completion ceremony
-- Simplified Chinese, Traditional Chinese, and English
-- Local session recovery and reduced motion controls
+[网站预览](https://yanlvlab.github.io/pray-the-rosary/)
 
-## Preview
+![SANCTUM · 3D rosary](docs/milestone-5/screenshots/page-desktop.png)
 
-| Interactive Rosary | Scriptural Rosary |
-|---|---|
-| ![The 3D rosary and prayer sidebar](docs/milestone-5/screenshots/page-desktop.png) | ![Meditation references and the active decade](docs/milestone-4/mysteries/joyful-3.png) |
-| **Focus mode on mobile** | **Completion ceremony** |
-| ![Mobile focus mode with the rosary above the prayer](docs/milestone-5/screenshots/focus-mobile.png) | ![The completion ceremony focuses on the crucifix](docs/milestone-5/screenshots/ceremony-crucifix.png) |
+## 技术与本地运行
 
-## Run locally
-
-Use Node.js 24 and npm. Once a repository URL has been published, clone it with `git clone <repository-url> pray-the-rosary` and enter the `pray-the-rosary` directory. From an existing checkout:
+使用 React、TypeScript、Vite、Three.js、React Three Fiber、Drei 和 CSS。需要 Node.js 24。
 
 ```sh
+git clone https://github.com/YanLvLab/pray-the-rosary.git
+cd pray-the-rosary
 npm ci
 npm run dev
 npm run test:data
 npm run build
 npm run audit:release
-npm run preview
 ```
 
-The Pages artifact is built in `dist/` for the `/pray-the-rosary/` path. The project uses React, TypeScript, Vite, Three.js, React Three Fiber, Drei, and CSS.
+## 隐私与内容
 
-## Language, privacy, and content
+进度和偏好存于当前浏览器。无需账号，也没有广告、追踪或云同步。祷文与圣经译文继续遵循现有审校流程。外部章节链接由读者主动打开。
 
-Choose 简体中文, 繁體中文, or English from the header or settings. Progress and preferences are stored in browser LocalStorage. The app has no account, login, cloud database, cross-device sync, ads or analytics. External sources open only when a reader chooses to follow an attribution or Scripture link.
+## 许可与贡献
 
-Prayer translations and Scripture text await source review and permission. The app displays the pending notice and makes references available while text is under review. This independent project does not represent the Holy See, a diocese, a parish, or any other Church authority.
+源代码采用 MIT。原创模型、Blender 工程、站点标识与原创截图采用 CC BY 4.0，署名 YanLvLab。第三方祷文、圣经译文和依赖按各自权利处理。欢迎通过 Issue 或 Pull Request 提交反馈和改进。
 
-## Licenses and release status
-
-Original code and software documentation are covered by [MIT](LICENSE). Model files, Blender output, artwork, and screenshots are documented separately in [ASSET_LICENSES.md](ASSET_LICENSES.md); original project artwork is available under CC BY 4.0 with credit to YanLvLab. Fonts are system fallbacks and are not distributed. Dependencies and devotional sources are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CONTENT_SOURCES.md](CONTENT_SOURCES.md).
-
-See the [Beta notes](docs/release-notes-v1.0.0-beta.1.md), [contribution guide](CONTRIBUTING.md), [changelog](CHANGELOG.md), and [release status](docs/milestone-6/README.md).
+[MIT](LICENSE) · [Assets](ASSET_LICENSES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Content sources](CONTENT_SOURCES.md) · [Contributing](CONTRIBUTING.md)
