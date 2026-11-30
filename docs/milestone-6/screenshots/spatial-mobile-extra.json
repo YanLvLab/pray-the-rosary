@@ -1,0 +1,26 @@
+{
+  "width": 360,
+  "height": 800,
+  "focus": true,
+  "resumed": true,
+  "locales": [
+    {
+      "locale": "zh-Hant",
+      "overflow": false,
+      "headerFits": true,
+      "step": "opening-apostles-creed"
+    },
+    {
+      "locale": "en",
+      "overflow": false,
+      "headerFits": true,
+      "step": "opening-apostles-creed"
+    },
+    {
+      "locale": "zh-Hans",
+      "overflow": false,
+      "headerFits": true,
+      "step": "opening-apostles-creed"
+    }
+  ]
+}

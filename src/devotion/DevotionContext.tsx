@@ -3,13 +3,13 @@ import {createContext,useContext,useEffect,useMemo,useRef,useState,type ReactNod
 import {usePrayerSession} from '../prayer/PrayerContext'
 import {ceremonyPhase,eligibleForCeremony,focusMs,illuminationMs,type CompletionPhase} from './model'
 
-type Preferences={scriptural:boolean;seconds:0|30|60|120;focusDefault:boolean;showMystery:boolean;showProgress:boolean;animate:boolean;motion:MotionPreference}
-const defaults:Preferences={scriptural:false,seconds:0,focusDefault:false,showMystery:true,showProgress:true,animate:true,motion:'system'}
+type Preferences={scriptural:boolean;seconds:0|30|60|120;focusDefault:boolean;showMystery:boolean;animate:boolean;motion:MotionPreference}
+const defaults:Preferences={scriptural:false,seconds:0,focusDefault:false,showMystery:true,animate:true,motion:'system'}
 function load(){
   try{
     const saved=JSON.parse(localStorage.getItem('sanctum-devotion-v1')??'null')
     const settings={...defaults}
-    for(const key of ['scriptural','focusDefault','showMystery','showProgress','animate'] as const)
+    for(const key of ['scriptural','focusDefault','showMystery','animate'] as const)
       if(typeof saved?.[key]==='boolean')settings[key]=saved[key]
     if([0,30,60,120].includes(saved?.seconds)) settings.seconds=saved.seconds
     settings.motion=parseMotionPreference(saved?.motion,saved?.reduce)

@@ -28,6 +28,5 @@ html[data-reduced-motion=true] *,html[data-reduced-motion=true] *::before,html[d
 .devotion-settings{border-color:var(--edge)}
 .devotion-settings label{line-height:1.5}
 .devotion-settings h2{margin:0 0 1rem}
-.prayer-progress progress{color:var(--gold);accent-color:var(--gold)}
 @media(max-width:850px){.session-panel{padding:1.6rem 6%}.devotion-toolbar{padding-inline:4%}}
 @media(max-width:430px){.site-header .language-control button{min-width:32px}.scene-bottom button{padding-inline:.35rem}.session-panel{padding-inline:1.35rem}}
