@@ -21,90 +21,90 @@ export const zhHansPrayers: PrayerTranslation[] = [
     "type": "prayer",
     "language": "zh-Hans",
     "title": "宗徒信经",
-    "text": null,
+    "text": "我信全能的天主父，天地万物的创造者。\n我信父的唯一子，我們的主耶穌基督，衪因聖神降孕，由童貞瑪利亞誕生；祂在比拉多執政時蒙難，被釘在十字架上，死而安葬，祂下降陰府，第三日從死者中復活；祂升了天，坐在全能天主父的右邊，祂要從天降來，審判生者死者。\n\n我信圣神。我信圣而公教会，诸圣的相通。罪过的赦免。肉身的复活。永恒的生命。阿們。",
     "sourceUrl": "https://www.vaticannews.va/zh/prayers/the-apostles_-creed.html",
     "sourceTitle": "梵蒂冈新闻网 · 宗徒信经",
     "alternateSources": [
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "梵蒂冈新闻网可作教会用语对照。须以大陆堂区现代用本核对下降阴府及诸圣相通。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按用户提供并确认的正文录入，保留字形与标点。链接供版本对照，译文再分发许可仍未确认。"
   },
   {
     "id": "our-father",
     "type": "prayer",
     "language": "zh-Hans",
     "title": "天主经",
-    "text": null,
+    "text": "我们的天父，\n愿祢的名受显扬；\n愿祢的国来临；\n愿祢的旨意奉行在人间，\n如同在天上。\n求祢今天赏给我们日用的食粮；\n求祢宽恕我们的罪过，\n如同我们宽恕别人一样；\n不要让我们陷于诱惑；\n但救我们免于凶恶。",
     "sourceUrl": "https://www.vaticannews.va/zh/prayers/our-father.html",
     "sourceTitle": "梵蒂冈新闻网 · 天主经",
     "alternateSources": [
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "对照大陆堂区实际用本，核查饮食、宽恕和试探用语，并确认结束语。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按用户提供并确认的正文录入，保留字形与标点。链接供版本对照，译文再分发许可仍未确认。"
   },
   {
     "id": "hail-mary",
     "type": "prayer",
     "language": "zh-Hans",
     "title": "圣母经",
-    "text": null,
+    "text": "万福玛利亚，妳充满圣宠，\n主与妳同在，\n妳在妇女中受赞颂，\n妳的亲子耶稣同受赞颂。\n\n天主圣母玛利亚，\n求妳现在和我们临终时，\n为我们罪人祈求天主。\n阿们。",
     "sourceUrl": "https://www.vaticannews.va/zh/prayers/the-hail-mary.html",
     "sourceTitle": "梵蒂冈新闻网 · 圣母经",
     "alternateSources": [
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "须核对现代堂区用本的圣宠措辞、称谓及代祷结尾。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按用户提供并确认的正文录入，保留字形与标点。链接供版本对照，译文再分发许可仍未确认。"
   },
   {
     "id": "glory-be",
     "type": "prayer",
     "language": "zh-Hans",
     "title": "圣三光荣颂",
-    "text": null,
+    "text": "愿光荣归于父、及子、及圣神；\n起初如何，\n今日亦然，\n直到永远。\n阿们。",
     "sourceUrl": "https://www.vaticannews.va/zh/prayers/glory-be-to-the-father.html",
     "sourceTitle": "梵蒂冈新闻网 · 圣三光荣颂",
     "alternateSources": [
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "核对三位称谓和结尾。不同材料可能称光荣颂或光荣经。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按用户提供并确认的正文录入，保留字形与标点。链接供版本对照，译文再分发许可仍未确认。"
   },
   {
     "id": "fatima-prayer",
     "type": "prayer",
     "language": "zh-Hans",
     "title": "法蒂玛圣母祷词",
-    "text": null,
+    "text": "吾主耶稣，请宽赦我们的罪过，助我们免地狱永火。求你把众人的灵魂，特别是那些需要你怜悯的灵魂，领到天国里去。",
     "sourceUrl": "https://www.zhouzhidiocese.com/book/content/122",
-    "sourceTitle": "周至教区 · 法蒂玛圣母祷词",
+    "sourceTitle": "周至教区 · 法蒂玛圣母祷词（参考）",
     "alternateSources": [
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "来源作「宽赦」，无阿们。须确认目标堂区口诵版本及结尾。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按用户提供并确认的正文录入，保留字形与标点。链接供版本对照，译文再分发许可仍未确认。"
   },
   {
     "id": "hail-holy-queen",
     "type": "prayer",
     "language": "zh-Hans",
-    "title": "又圣母经",
-    "text": null,
+    "title": "又圣母经（母后万福诵）",
+    "text": "母后万福！仁慈的母亲，我们的生命，我们的甘饴，我们的希望。厄娃子孙，在此尘世，向妳哀呼。在这涕泣之谷，向妳叹息哭求。我们的主保，求妳回顾，怜视我们。一旦流亡期满，使我们得见妳的圣子、万民称颂的耶稣。童贞玛利亚，妳是宽仁的、慈悲的、甘饴的。天主圣母，请为我们祈求，使我们堪受基督的恩许。阿们。",
     "sourceUrl": "https://www.vaticannews.va/zh/prayers/hail-holy-queen.html",
     "sourceTitle": "梵蒂冈新闻网 · 又圣母经",
     "alternateSources": [
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
-    "reviewStatus": "needs-review",
-    "reviewNotes": "来源兼列母后万福诵之名。核对厄娃子孙和涕泣之谷的措辞。"
+    "reviewStatus": "verified",
+    "reviewNotes": "按用户提供并确认的正文录入，保留字形与标点。链接供版本对照，译文再分发许可仍未确认。"
   },
   {
     "id": "final-prayer",
