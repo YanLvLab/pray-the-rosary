@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import hongKongReadings from '../src/devotion/rosaryHongKong.json'
+
+test('the Traditional Chinese booklet has one source-marked reading per mystery',()=>{
+  assert.deepEqual(Object.keys(hongKongReadings).sort(),Object.values(mysteryGroups).flat().map(m=>m.id).sort())
+  assert.deepEqual(Object.values(hongKongReadings).map(p=>p.page),Array.from({length:20},(_,i)=>i+6))
+  for(const p of Object.values(hongKongReadings)){
+    assert.match(p.reference,/^[路若谷瑪依宗詠]\d+:/)
+    assert.match(p.text,/^「.+」$/u)
+  }
+})
 import {mysteryGroups} from '../src/data/mysteries'
 import {physicalBeadOrder} from '../src/data/rosary/beadMapping'
 import {prayerCopy} from '../src/i18n/prayer'

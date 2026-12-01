@@ -21,64 +21,64 @@ export const zhHantPrayers: PrayerTranslation[] = [
     "type": "prayer",
     "language": "zh-Hant",
     "title": "宗徒信經",
-    "text": "我信全能的天主父，天地萬物的創造者。\n我信父的唯一子，我們的主耶穌基督，衪因聖神降孕，由童貞瑪利亞誕生；祂在比拉多執政時蒙難，被釘在十字架上，死而安葬，祂下降陰府，第三日從死者中復活；祂升了天，坐在全能天主父的右邊，祂要從天降來，審判生者死者。\n\n我信聖神。我信聖而公教會，諸聖的相通。罪過的赦免。肉身的復活。永恆的生命。阿們。",
-    "sourceUrl": "https://github.com/YanLvLab/pray-the-rosary/blob/b71982351ee3e407eedf3226f415d6dc8e6db7f7/src/data/prayers/zh-Hans/index.ts",
-    "sourceTitle": "依本站簡體版轉寫",
+    "text": "我信全能的天主父，天地萬物的創造者。我信父的唯一子、我們的主耶穌基督。他因聖神降孕，由童貞瑪利亞誕生。他在比拉多執政時蒙難，被釘在十字架上，死而安葬。他下降陰府，第三日從死者中復活。他升了天，坐在全能天主父的右邊。他要從天降來，審判生者死者。我信聖神，我信聖而公教會，諸聖的相通，罪過的赦免，肉身的復活，永恆的生命。亞孟。",
+    "sourceUrl": "https://catholic-dlc.org.hk/",
+    "sourceTitle": "香港教區禮儀委員會玫瑰經小冊 · 第 3 頁",
     "alternateSources": [
       "https://www.vaticannews.va/zh/prayers/the-apostles_-creed.html",
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
     "reviewStatus": "verified",
-    "reviewNotes": "按本站已上線的簡體版轉寫為繁體字，保留措辭、標點與分段。沿用底本的再分發許可狀態。"
+    "reviewNotes": "採用使用者提供的香港教區禮儀委員會玫瑰經小冊原文。移除 PDF 排版換行。原書再分發許可尚未確認。"
   },
   {
     "id": "our-father",
     "type": "prayer",
     "language": "zh-Hant",
     "title": "天主經",
-    "text": "我們的天父，\n願祢的名受顯揚；\n願祢的國來臨；\n願祢的旨意奉行在人間，\n如同在天上。\n求祢今天賞給我們日用的食糧；\n求祢寬恕我們的罪過，\n如同我們寬恕別人一樣；\n不要讓我們陷於誘惑；\n但救我們免於凶惡。",
-    "sourceUrl": "https://github.com/YanLvLab/pray-the-rosary/blob/b71982351ee3e407eedf3226f415d6dc8e6db7f7/src/data/prayers/zh-Hans/index.ts",
-    "sourceTitle": "依本站簡體版轉寫",
+    "text": "我們的天父，願你的名受顯揚，願你的國來臨，願你的旨意奉行在人間，如同在天上。求你今天賞給我們日用的食糧，求你寬恕我們的罪過，如同我們寬恕別人一樣，不要讓我們陷於誘惑，但救我們免於凶惡。亞孟。",
+    "sourceUrl": "https://catholic-dlc.org.hk/",
+    "sourceTitle": "香港教區禮儀委員會玫瑰經小冊 · 第 4 頁",
     "alternateSources": [
       "https://www.vaticannews.va/zh/prayers/our-father.html",
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
     "reviewStatus": "verified",
-    "reviewNotes": "按本站已上線的簡體版轉寫為繁體字，保留措辭、標點與分段。沿用底本的再分發許可狀態。"
+    "reviewNotes": "採用使用者提供的香港教區禮儀委員會玫瑰經小冊原文。移除 PDF 排版換行。原書再分發許可尚未確認。"
   },
   {
     "id": "hail-mary",
     "type": "prayer",
     "language": "zh-Hant",
     "title": "聖母經",
-    "text": "萬福瑪利亞，妳充滿聖寵，\n主與妳同在，\n妳在婦女中受讚頌，\n妳的親子耶穌同受讚頌。\n\n天主聖母瑪利亞，\n求妳現在和我們臨終時，\n為我們罪人祈求天主。\n阿們。",
-    "sourceUrl": "https://github.com/YanLvLab/pray-the-rosary/blob/b71982351ee3e407eedf3226f415d6dc8e6db7f7/src/data/prayers/zh-Hans/index.ts",
-    "sourceTitle": "依本站簡體版轉寫",
+    "text": "萬福瑪利亞，你充滿聖寵，主與你同在，你在婦女中受讚頌，你的親子耶穌同受讚頌。天主聖母瑪利亞，求你現在，和我們臨終時，為我們罪人祈求天主。亞孟。",
+    "sourceUrl": "https://catholic-dlc.org.hk/",
+    "sourceTitle": "香港教區禮儀委員會玫瑰經小冊 · 第 4 頁",
     "alternateSources": [
       "https://www.vaticannews.va/zh/prayers/the-hail-mary.html",
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
     "reviewStatus": "verified",
-    "reviewNotes": "按本站已上線的簡體版轉寫為繁體字，保留措辭、標點與分段。沿用底本的再分發許可狀態。"
+    "reviewNotes": "採用使用者提供的香港教區禮儀委員會玫瑰經小冊原文。移除 PDF 排版換行。原書再分發許可尚未確認。"
   },
   {
     "id": "glory-be",
     "type": "prayer",
     "language": "zh-Hant",
-    "title": "聖三光榮頌",
-    "text": "願光榮歸於父、及子、及聖神；\n起初如何，\n今日亦然，\n直到永遠。\n阿們。",
-    "sourceUrl": "https://github.com/YanLvLab/pray-the-rosary/blob/b71982351ee3e407eedf3226f415d6dc8e6db7f7/src/data/prayers/zh-Hans/index.ts",
-    "sourceTitle": "依本站簡體版轉寫",
+    "title": "聖三光榮經",
+    "text": "願光榮歸於父、及子、及聖神。起初如何，今日亦然，直到永遠。亞孟。",
+    "sourceUrl": "https://catholic-dlc.org.hk/",
+    "sourceTitle": "香港教區禮儀委員會玫瑰經小冊 · 第 4 頁",
     "alternateSources": [
       "https://www.vaticannews.va/zh/prayers/glory-be-to-the-father.html",
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
     "reviewStatus": "verified",
-    "reviewNotes": "按本站已上線的簡體版轉寫為繁體字，保留措辭、標點與分段。沿用底本的再分發許可狀態。"
+    "reviewNotes": "採用使用者提供的香港教區禮儀委員會玫瑰經小冊原文。移除 PDF 排版換行。原書再分發許可尚未確認。"
   },
   {
     "id": "fatima-prayer",
@@ -100,17 +100,17 @@ export const zhHantPrayers: PrayerTranslation[] = [
     "id": "hail-holy-queen",
     "type": "prayer",
     "language": "zh-Hant",
-    "title": "又聖母經（母后萬福誦）",
-    "text": "母后萬福！仁慈的母親，我們的生命，我們的甘飴，我們的希望。厄娃子孫，在此塵世，向妳哀呼。在這涕泣之谷，向妳嘆息哭求。我們的主保，求妳回顧，憐視我們。一旦流亡期滿，使我們得見妳的聖子、萬民稱頌的耶穌。童貞瑪利亞，妳是寬仁的、慈悲的、甘飴的。天主聖母，請為我們祈求，使我們堪受基督的恩許。阿們。",
-    "sourceUrl": "https://github.com/YanLvLab/pray-the-rosary/blob/b71982351ee3e407eedf3226f415d6dc8e6db7f7/src/data/prayers/zh-Hans/index.ts",
-    "sourceTitle": "依本站簡體版轉寫",
+    "title": "又聖母經",
+    "text": "萬福母后！仁慈的母親，我們的生命，我們的甘飴，我們的希望。厄娃子孫，在此塵世，向你哀呼；在這涕泣之谷，向你嘆息哭求。\n我們的主保，求你回顧，憐視我們，一旦流亡期滿，使我們得見你的聖子、萬民稱頌的耶穌。\n童貞瑪利亞，你是寬仁的、慈悲的、甘飴的！\n天主聖母，請為我們祈求，使我們堪受基督的恩許。亞孟。",
+    "sourceUrl": "https://catholic-dlc.org.hk/",
+    "sourceTitle": "香港教區禮儀委員會玫瑰經小冊 · 第 5 頁",
     "alternateSources": [
       "https://www.vaticannews.va/zh/prayers/hail-holy-queen.html",
       "https://zhouzhidiocese.com/book/3"
     ],
     "licenseStatus": "permission-required",
     "reviewStatus": "verified",
-    "reviewNotes": "按本站已上線的簡體版轉寫為繁體字，保留措辭、標點與分段。沿用底本的再分發許可狀態。"
+    "reviewNotes": "採用使用者提供的香港教區禮儀委員會玫瑰經小冊原文。移除 PDF 排版換行。原書再分發許可尚未確認。"
   },
   {
     "id": "final-prayer",

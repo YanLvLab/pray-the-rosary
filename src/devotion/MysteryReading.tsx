@@ -5,6 +5,9 @@ import {prayerCopy} from '../i18n/prayer'
 import {chapterUrl,formatReference,meditationPrompts,passagesByMystery,scriptureText,timerRemaining,timerToggle,visiblePrompt} from './model'
 import {useDevotion} from './DevotionContext'
 import backgrounds from './backgrounds.json'
+import hongKongReadings from './rosaryHongKong.json'
+
+const traditionalReadings: Partial<Record<string,{text:string;reference:string;page:number}>> = hongKongReadings
 
 function SilentTimer({seconds,language}:{seconds:number;language:Locale}){
   const t=devotionCopy[language]
@@ -34,12 +37,19 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
   const t=devotionCopy[language], prayer=prayerCopy[language]
   const decade=prayer.decade.includes('{n}')?prayer.decade.replace('{n}',String(mystery.order)):prayer.decade+' '+mystery.order
   const prompt=visiblePrompt(meditationPrompts[mystery.id],language)
+  const booklet=language==='zh-Hant'?traditionalReadings[mystery.id]:undefined
   return <section className="prayer-mystery mystery-reading" data-focus={highlight} data-mystery={mystery.id} aria-label={t.reading}>
     <small>{prayer.groups[mystery.groupId]} · {decade}</small>
     <h3>{mystery.title[language]}</h3>
     {prefs.scriptural&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
     <small>{mystery.referenceType==='thematic'?t.thematic:t.context}</small>
-    {passagesByMystery[mystery.id].map(p=>{
+    {booklet ? <div className="scripture-passage">
+      <strong>{booklet.reference}</strong>
+      <details open={highlight||prefs.scriptural}>
+        <summary>香港教區玫瑰經小冊 · 第 {booklet.page} 頁</summary>
+        <p className="scripture-text">{booklet.text}</p>
+      </details>
+    </div> : passagesByMystery[mystery.id].map(p=>{
       const verified=scriptureText(p,language)
       return <div className="scripture-passage" key={p.scriptureId}>
         <strong>{formatReference(p,language)}</strong>
