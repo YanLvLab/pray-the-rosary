@@ -1,5 +1,6 @@
 import drafts from './meditationDrafts.json'
 import sigaoData from './scriptureSigao.json'
+import suppliedReadings from './rosarySimplified.json'
 import { mysteryGroups } from '../data/mysteries'
 import type { Locale, LocalizedText, LicenseStatus, ReviewStatus } from '../types/content'
 import type { PrayerSessionState } from '../prayer/session'
@@ -10,6 +11,7 @@ const books = {
   Acts:['宗徒大事录','宗徒大事錄'], Revelation:['默示录','默示錄'],
 } as const
 type Book = keyof typeof books
+export const simplifiedMysteryReadings: Partial<Record<string,{title:string;reference:string;text:string;meditation:string;article:number}>> = suppliedReadings
 const sigaoBookIds: Record<Book, number> = { Matthew:54, Mark:55, Luke:56, John:57, Acts:58, Revelation:82 }
 const sigaoPassages: Partial<Record<string,{text:string;pages:number[]}>> = sigaoData
 

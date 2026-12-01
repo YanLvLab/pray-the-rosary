@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import hongKongReadings from '../src/devotion/rosaryHongKong.json'
+import suppliedReadings from '../src/devotion/rosarySimplified.json'
+
+test('Simplified Chinese readings cover each mystery with the supplied scripture and catechism excerpts',()=>{
+  assert.deepEqual(Object.keys(suppliedReadings).sort(),Object.values(mysteryGroups).flat().map(m=>m.id).sort())
+  assert.equal(suppliedReadings['sorrowful-2'].reference,'若19:1-3')
+  assert.equal(suppliedReadings['glorious-1'].reference,'路24:1-6')
+  for(const reading of Object.values(suppliedReadings)){
+    assert.ok(reading.title && reading.text && reading.meditation && reading.article > 0)
+    assert.match(reading.reference,/^[路若谷瑪玛宗默]\d+:/)
+  }
+})
 
 test('the Traditional Chinese booklet has one source-marked reading per mystery',()=>{
   assert.deepEqual(Object.keys(hongKongReadings).sort(),Object.values(mysteryGroups).flat().map(m=>m.id).sort())

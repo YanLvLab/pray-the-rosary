@@ -41,7 +41,7 @@ export function DevotionSettings(){
       <label className="check"><input type="checkbox" checked={state.fatimaPrayerEnabled} onChange={e=>configure(selection,e.target.checked)}/>{prayer.fatima}</label>
       <label><span lang={state.language}>{polish.language}</span>
         <select value={state.language} onChange={e=>dispatch({type:'language',language:e.target.value as Locale})}>
-          <option value="en" lang="en">English</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option>
         </select>
       </label>
       <div className="devotion-checks">{(['showMystery','focusDefault','animate'] as const).map(key=>

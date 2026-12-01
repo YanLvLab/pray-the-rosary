@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react'
 import type {Locale,MysteryContent} from '../types/content'
 import {devotionCopy} from '../i18n/devotion'
 import {prayerCopy} from '../i18n/prayer'
-import {formatReference,meditationPrompts,passagesByMystery,scriptureText,timerRemaining,timerToggle,visiblePrompt} from './model'
+import {formatReference,meditationPrompts,passagesByMystery,scriptureText,simplifiedMysteryReadings,timerRemaining,timerToggle,visiblePrompt} from './model'
 import {useDevotion} from './DevotionContext'
 import backgrounds from './backgrounds.json'
 import hongKongReadings from './rosaryHongKong.json'
@@ -38,12 +38,20 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
   const decade=prayer.decade.includes('{n}')?prayer.decade.replace('{n}',String(mystery.order)):prayer.decade+' '+mystery.order
   const prompt=visiblePrompt(meditationPrompts[mystery.id],language)
   const booklet=language==='zh-Hant'?traditionalReadings[mystery.id]:undefined
+  const simplified=language==='zh-Hans'?simplifiedMysteryReadings[mystery.id]:undefined
+  const curated=booklet||simplified
   return <section className="prayer-mystery mystery-reading" data-focus={highlight} data-mystery={mystery.id} aria-label={t.reading}>
     <small>{prayer.groups[mystery.groupId]} · {decade}</small>
-    <h3>{mystery.title[language]}</h3>
-    {prefs.scriptural&&!booklet&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
+    <h3>{simplified?.title??mystery.title[language]}</h3>
+    {prefs.scriptural&&!curated&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
     <small>{mystery.referenceType==='thematic'?t.thematic:t.context}</small>
-    {booklet ? <div className="scripture-passage">
+    {simplified ? <div className="scripture-passage">
+      <strong>{simplified.reference}</strong>
+      <p className="scripture-text">{simplified.text}</p>
+      <p className="mystery-meditation">{simplified.meditation}</p>
+      <small>经文 · {simplified.reference}</small>
+      <small>默想 · 《天主教教理》（1992）第 {simplified.article} 条</small>
+    </div> : booklet ? <div className="scripture-passage">
       <strong>{booklet.reference}</strong>
       <p className="scripture-text">{booklet.text}</p>
       <p className="mystery-meditation">{booklet.meditation}</p>
@@ -60,7 +68,7 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
       </div>
     })}
     {prefs.scriptural&&<>
-      {!booklet && <small>{prompt??t.pending}</small>}
+      {!curated && <small>{prompt??t.pending}</small>}
       <label><input type="checkbox" checked={read} onChange={e=>setRead(e.target.checked)}/>{read?t.read:t.mark}</label>
       {prefs.seconds>0&&<SilentTimer key={prefs.seconds} seconds={prefs.seconds} language={language}/>}
     </>}

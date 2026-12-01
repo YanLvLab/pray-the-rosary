@@ -1,5 +1,6 @@
 import {useDevotion} from '../../devotion/DevotionContext'
 import {MysteryReading} from '../../devotion/MysteryReading'
+import {simplifiedMysteryReadings} from '../../devotion/model'
 import {devotionCopy} from '../../i18n/devotion'
 import { getMystery } from '../../data/mysteries'
 import { recommendMysteries } from '../../data/mysteries/mysterySchedule'
@@ -37,7 +38,7 @@ export function PrayerPanel(){
       {prefs.scriptural&&reading}
       <div className="prayer-reading" aria-live="polite">
         <small>{t.groups[state.selectedMysteryId]} · {step.decadeNumber ? cameraCopy[state.language].decade(step.decadeNumber) : t[step.phase]}</small>
-        {mystery && <small>{mystery.title[state.language]}</small>}
+        {mystery && <small>{(state.language==='zh-Hans'&&simplifiedMysteryReadings[mystery.id]?.title)||mystery.title[state.language]}</small>}
         <small className="step-caption">{t.step} {step.index+1} / {steps.length}</small>
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         <small>{state.sessionStatus==='completed'?t.finished:t[state.sessionStatus]}{state.completedStepIds.includes(step.id)?' · '+t.done:''}</small>

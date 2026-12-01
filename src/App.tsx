@@ -13,7 +13,7 @@ import { dictionaries } from './i18n/dictionaries'
 import { lazy, memo, Suspense } from 'react'
 const StableScene = memo(lazy(()=>import('./components/RosaryScene/RosaryScene').then(module=>({default:module.RosaryScene}))))
 import type {Locale} from './types/content'
-const languages:{code:Locale;label:string}[]=[{code:'zh-Hans',label:'简'},{code:'zh-Hant',label:'繁'},{code:'en',label:'EN'}]
+const languages:{code:Locale;label:string}[]=[{code:'zh-Hans',label:'简'},{code:'zh-Hant',label:'繁'}]
 export default function App(){return <PrayerProvider><DevotionProvider><Site/></DevotionProvider></PrayerProvider>}
 function Site(){const {state,dispatch}=usePrayerSession();const {focus,showResult}=useDevotion();const locale=state.language;const t=dictionaries[locale];return <div className={focus?"site is-focus":"site"}>
   <a className="skip-link" href="#rosary">{polishCopy[locale].skip}</a>
