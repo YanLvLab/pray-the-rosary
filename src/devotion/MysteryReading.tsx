@@ -2,12 +2,12 @@ import {useEffect,useState} from 'react'
 import type {Locale,MysteryContent} from '../types/content'
 import {devotionCopy} from '../i18n/devotion'
 import {prayerCopy} from '../i18n/prayer'
-import {chapterUrl,formatReference,meditationPrompts,passagesByMystery,scriptureText,timerRemaining,timerToggle,visiblePrompt} from './model'
+import {formatReference,meditationPrompts,passagesByMystery,scriptureText,timerRemaining,timerToggle,visiblePrompt} from './model'
 import {useDevotion} from './DevotionContext'
 import backgrounds from './backgrounds.json'
 import hongKongReadings from './rosaryHongKong.json'
 
-const traditionalReadings: Partial<Record<string,{text:string;reference:string;page:number}>> = hongKongReadings
+const traditionalReadings: Partial<Record<string,{text:string;reference:string;page:number;meditation:string}>> = hongKongReadings
 
 function SilentTimer({seconds,language}:{seconds:number;language:Locale}){
   const t=devotionCopy[language]
@@ -41,14 +41,13 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
   return <section className="prayer-mystery mystery-reading" data-focus={highlight} data-mystery={mystery.id} aria-label={t.reading}>
     <small>{prayer.groups[mystery.groupId]} · {decade}</small>
     <h3>{mystery.title[language]}</h3>
-    {prefs.scriptural&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
+    {prefs.scriptural&&!booklet&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
     <small>{mystery.referenceType==='thematic'?t.thematic:t.context}</small>
     {booklet ? <div className="scripture-passage">
       <strong>{booklet.reference}</strong>
-      <details open={highlight||prefs.scriptural}>
-        <summary>香港教區玫瑰經小冊 · 第 {booklet.page} 頁</summary>
-        <p className="scripture-text">{booklet.text}</p>
-      </details>
+      <p className="scripture-text">{booklet.text}</p>
+      <p className="mystery-meditation">{booklet.meditation}</p>
+      <small>來源 · 香港教區玫瑰經小冊 · 第 {booklet.page} 頁</small>
     </div> : passagesByMystery[mystery.id].map(p=>{
       const verified=scriptureText(p,language)
       return <div className="scripture-passage" key={p.scriptureId}>
@@ -57,11 +56,11 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
           <summary>{verified.name}</summary>
           <p className="scripture-text">{verified.text}</p>
         </details>}
-        <a href={chapterUrl(p,language)} target="_blank" rel="noreferrer">{t.chapter}</a>
+        {!verified && <small>{t.chapter}</small>}
       </div>
     })}
     {prefs.scriptural&&<>
-      <small>{prompt??t.pending}</small>
+      {!booklet && <small>{prompt??t.pending}</small>}
       <label><input type="checkbox" checked={read} onChange={e=>setRead(e.target.checked)}/>{read?t.read:t.mark}</label>
       {prefs.seconds>0&&<SilentTimer key={prefs.seconds} seconds={prefs.seconds} language={language}/>}
     </>}

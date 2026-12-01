@@ -42,7 +42,7 @@ export function PrayerPanel(){
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         <small>{state.sessionStatus==='completed'?t.finished:t[state.sessionStatus]}{state.completedStepIds.includes(step.id)?' · '+t.done:''}</small>
         {step.prayerId && <><p key={step.id} className="prayer-text">{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>
-          {entry?.sourceUrl && <small><a href={entry.sourceUrl} target="_blank" rel="noreferrer">{t.source} · {entry.sourceTitle}</a>{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
+          {entry?.sourceUrl && <small>{t.source} · {entry.sourceTitle}{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
       </div>
       {!prefs.scriptural&&reading}
       {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}

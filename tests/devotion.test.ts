@@ -8,6 +8,7 @@ test('the Traditional Chinese booklet has one source-marked reading per mystery'
   for(const p of Object.values(hongKongReadings)){
     assert.match(p.reference,/^[路若谷瑪依宗詠]\d+:/)
     assert.match(p.text,/^「.+」$/u)
+    assert.ok(p.meditation.trim().length > 30)
   }
 })
 import {mysteryGroups} from '../src/data/mysteries'
