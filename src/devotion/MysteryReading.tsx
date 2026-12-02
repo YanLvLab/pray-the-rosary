@@ -40,17 +40,17 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
   const booklet=language==='zh-Hant'?traditionalReadings[mystery.id]:undefined
   const simplified=language==='zh-Hans'?simplifiedMysteryReadings[mystery.id]:undefined
   const curated=booklet||simplified
+  const extra=mystery.additionalMeditation?.[language]?.trim()
   return <section className="prayer-mystery mystery-reading" data-focus={highlight} data-mystery={mystery.id} aria-label={t.reading}>
     <small>{prayer.groups[mystery.groupId]} · {decade}</small>
     <h3>{simplified?.title??mystery.title[language]}</h3>
     {prefs.scriptural&&!curated&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
     <small>{mystery.referenceType==='thematic'?t.thematic:t.context}</small>
     {simplified ? <div className="scripture-passage">
-      <strong>{simplified.reference}</strong>
+      <small className="reading-label">圣经经文 · {simplified.reference}</small>
       <p className="scripture-text">{simplified.text}</p>
       <p className="mystery-meditation">{simplified.meditation}</p>
-      <small>经文 · {simplified.reference}</small>
-      <small>默想 · 《天主教教理》（1992）第 {simplified.article} 条</small>
+      <small>教理默想 · 《天主教教理》（1992）第 {simplified.article} 条</small>
     </div> : booklet ? <div className="scripture-passage">
       <strong>{booklet.reference}</strong>
       <p className="scripture-text">{booklet.text}</p>
@@ -67,6 +67,7 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
         {!verified && <small>{t.chapter}</small>}
       </div>
     })}
+    {extra&&<section aria-label="延伸默想"><h4>延伸默想</h4><p>{extra}</p></section>}
     {prefs.scriptural&&<>
       {!curated && <small>{prompt??t.pending}</small>}
       <label><input type="checkbox" checked={read} onChange={e=>setRead(e.target.checked)}/>{read?t.read:t.mark}</label>

@@ -1,0 +1,156 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "height": 900,
+      "canvasTop": 68,
+      "canvasBottom": 876,
+      "panelTop": 68,
+      "panelBottom": 876,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "canvasTop": 68,
+      "canvasBottom": 744,
+      "panelTop": 68,
+      "panelBottom": 744,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "canvasTop": 68,
+      "canvasBottom": 876,
+      "panelTop": 68,
+      "panelBottom": 876,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "canvasTop": 68,
+      "canvasBottom": 744,
+      "panelTop": 68,
+      "panelBottom": 744,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "canvasTop": 62.59375,
+      "canvasBottom": 502.59375,
+      "panelTop": 502.59375,
+      "panelBottom": 765.75,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "canvasTop": 62.59375,
+      "canvasBottom": 472.671875,
+      "panelTop": 472.671875,
+      "panelBottom": 735.828125,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "canvasTop": 62.59375,
+      "canvasBottom": 433.953125,
+      "panelTop": 433.953125,
+      "panelBottom": 697.109375,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "canvasTop": 62.59375,
+      "canvasBottom": 419.859375,
+      "panelTop": 419.859375,
+      "panelBottom": 683.015625,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "canvasTop": 62.59375,
+      "canvasBottom": 414.59375,
+      "panelTop": 414.59375,
+      "panelBottom": 677.75,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "canvasTop": 62.59375,
+      "canvasBottom": 378.59375,
+      "panelTop": 62.59375,
+      "panelBottom": 378.59375,
+      "overflow": false,
+      "limit": 0.895891734954926,
+      "beads": 59
+    }
+  ],
+  "errors": [],
+  "resources": [
+    {
+      "file": "index-BQEoBqJt.js",
+      "ms": 21.899999999441206,
+      "bytes": 330069
+    },
+    {
+      "file": "RosaryScene-CpqRR4_P.js",
+      "ms": 55,
+      "bytes": 1005638
+    },
+    {
+      "file": "sanctum-corpus-refined.glb",
+      "ms": 96.3999999994412,
+      "bytes": 2923728
+    }
+  ],
+  "paint": [
+    {
+      "name": "first-paint",
+      "ms": 500
+    },
+    {
+      "name": "first-contentful-paint",
+      "ms": 664
+    }
+  ],
+  "controls": {
+    "mouseDrag": true,
+    "mouseWheel": true,
+    "full": true,
+    "clickBead": true,
+    "focus": true,
+    "reload": true,
+    "touchDrag": true,
+    "pinch": true
+  },
+  "frameSample": {
+    "count": 10,
+    "fps": 7.3958418933355246
+  }
+}

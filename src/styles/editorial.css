@@ -1,0 +1,70 @@
+.site-header {
+  min-height:68px;
+  padding-inline: max(clamp(1rem,4vw,4.25rem),env(safe-area-inset-left));
+}
+.site-header .wordmark small { font:400 .69rem var(--sanctum-ui); letter-spacing:.1em; margin-top:.45rem }
+.site-header .language-control button { min-width:44px }
+.site .experience {
+  max-width:1560px;
+  margin:0 auto;
+  padding:0 clamp(1rem,4vw,4.25rem);
+  --workspace-height:clamp(440px,calc(100dvh - 92px),880px);
+}
+.site.is-focus main { padding-top:0 }
+.site .scene-column .scene-shell, .site.is-focus .scene-column .scene-shell {
+  height:var(--workspace-height);
+  position:relative;
+  top:auto;
+  background:radial-gradient(ellipse at 49% 46%,#3d2029,#26161d 65%,#1c1117);
+}
+.site .experience > .session-panel {
+  height:var(--workspace-height);
+  min-height:0;
+  max-height:none;
+  padding:clamp(1.1rem,3.4vw,3.15rem);
+}
+.site .experience > .session-panel:not(.completion-panel) { overflow:hidden }
+.experience .prayer-scroll { overflow-y:auto; overscroll-behavior-y:contain; scrollbar-width:thin }
+.experience .prayer-reading { border:0; padding-top:0; gap:.55rem }
+.experience .prayer-reading h2 { font-size:clamp(1.85rem,3vw,2.8rem); margin:.5rem 0 .25rem }
+.experience .prayer-reading p,
+.experience .mystery-reading p {
+  font:400 clamp(1.075rem,1.45vw,1.25rem)/1.88 var(--sanctum-reading);
+  max-width:36em;
+}
+.experience .prayer-text { margin:.35rem 0 .55rem; white-space:pre-wrap }
+.experience .prayer-actions { flex:none; margin-top:auto }
+.experience .prayer-actions button { min-height:48px }
+.experience .prayer-actions .start { min-height:52px }
+.experience .mystery-reading {
+  border:0; border-top:1px solid var(--sanctum-divider); padding:1rem 0 .5rem; background:transparent;
+}
+.mystery-reading[data-focus=true] { animation:reading-enter 340ms ease-out both }
+.mystery-reading .mystery-meditation {
+  border-top:1px solid var(--sanctum-divider); padding-top:.75rem; margin-top:.8rem;
+}
+.mystery-reading .reading-label { letter-spacing:.1em; color:var(--sanctum-burgundy) }
+.guide-section { width:min(88%,1150px); margin:1rem auto 0 }
+.rosary-knowledge {
+  max-width:860px; margin:0 auto;
+  padding:clamp(3rem,8vw,6.5rem) clamp(1.25rem,6vw,4rem);
+  color:var(--sanctum-ivory); font-family:var(--sanctum-reading);
+}
+.rosary-knowledge h2 { font-size:clamp(1.8rem,4vw,3.1rem); font-weight:400; margin:0 0 1.3rem }
+.rosary-knowledge p { line-height:1.85; max-width:39em; color:#e1d4c8 }
+.rosary-knowledge details { border-bottom:1px solid #c5b17f46; padding:.8rem 0; font-size:1.05rem }
+.rosary-knowledge summary { cursor:pointer; min-height:44px; align-content:center }
+.rosary-knowledge .knowledge-credits { color:var(--sanctum-muted-gold); font:400 .85rem var(--sanctum-ui) }
+.knowledge-credits ul { display:flex; flex-wrap:wrap; gap:.8rem; margin:1rem 0; padding:0; list-style:none }
+.knowledge-credits a { text-decoration:underline; text-underline-offset:.2em }
+@media (max-width:850px) {
+  .site-header { min-height:62px }
+  .site .experience { padding-inline:clamp(.55rem,2.4vw,1.25rem); --workspace-height:clamp(215px,44svh,440px) }
+  .site .scene-column { margin:0 }
+  .site .experience > .session-panel { height:auto; max-height:clamp(295px,52dvh,520px); padding:1.15rem max(1.2rem,env(safe-area-inset-right)) 0 max(1.2rem,env(safe-area-inset-left)) }
+  .experience .prayer-actions { padding-bottom:max(.7rem,env(safe-area-inset-bottom)) }
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:570px) {
+  .site .experience { --workspace-height:clamp(215px,calc(100dvh - 74px),440px) }
+  .site .experience > .session-panel { height:var(--workspace-height); max-height:none; padding:.75rem 1.1rem 0 }
+}

@@ -1,0 +1,31 @@
+{
+  "resources": [
+    {
+      "file": "index-C-Mlvl-f.js",
+      "ms": 591.5,
+      "bytes": 327210
+    },
+    {
+      "file": "RosaryScene-BcGODCYx.js",
+      "ms": 1319.9000000003725,
+      "bytes": 1005638
+    },
+    {
+      "file": "sanctum-corpus-refined.glb",
+      "ms": 21077.89999999944,
+      "bytes": 2923728
+    }
+  ],
+  "paint": [
+    {
+      "name": "first-paint",
+      "ms": 1112
+    },
+    {
+      "name": "first-contentful-paint",
+      "ms": 1560
+    }
+  ],
+  "heroHeight": 321.953125,
+  "workspaceTop": 385.953125
+}

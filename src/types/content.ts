@@ -7,5 +7,5 @@ export interface PrayerTranslation { id:PrayerId; type:'prayer'; language:Locale
 export interface PrayerContent { id:PrayerId; translations:Record<Locale,PrayerTranslation> }
 export type MysteryGroup = 'joyful' | 'luminous' | 'sorrowful' | 'glorious'
 export type ReferenceType = 'direct-narrative' | 'thematic'
-export interface MysteryContent { id:string; groupId:MysteryGroup; order:number; title:LocalizedText; scriptureReferences:string[]; referenceType:ReferenceType; meditationSummary:LocalizedText|null; source:string; reviewStatus:ReviewStatus; reviewNotes:string }
+export interface MysteryContent { id:string; groupId:MysteryGroup; order:number; title:LocalizedText; scriptureReferences:string[]; referenceType:ReferenceType; meditationSummary:LocalizedText|null; additionalMeditation?:Partial<LocalizedText>|null; source:string; reviewStatus:ReviewStatus; reviewNotes:string }
 export interface ScriptureContent { id:string; reference:LocalizedText; text:LocalizedText|null; source?:string; verified:boolean }

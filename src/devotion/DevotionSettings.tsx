@@ -51,7 +51,7 @@ export function DevotionSettings(){
         {(['system','reduce','normal'] as const).map(choice=><option key={choice} value={choice}>{polish[choice]}</option>)}
       </select></label>
       {restoring&&<button type="button" onClick={()=>{resume();dialog.current?.close()}}>{t.restore}</button>}
-      <button type="button" onClick={()=>configure(selection,state.fatimaPrayerEnabled,true)}>{t.clear}</button>
+      <button type="button" onClick={()=>configure(selection,state.fatimaPrayerEnabled,true)}>{prayer.restart}</button>
       <form method="dialog"><button type="submit">{polish.close}</button></form>
     </dialog>
   </>
