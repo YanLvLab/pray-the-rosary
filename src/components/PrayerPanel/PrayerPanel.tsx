@@ -26,10 +26,12 @@ export function PrayerPanel(){
   const reading=mystery && (!focus||prefs.showMystery) && <MysteryReading key={mystery.id} mystery={mystery} language={state.language} highlight={visuals.focus?.kind==='mystery-panel'}/>
   return <aside className="prayer-panel session-panel" aria-label={t.current}>
     <div className="prayer-scroll" ref={scroll} tabIndex={0} role="region" aria-label={t.current}>
-      <div className="prayer-reading" aria-live="polite">
-        <small className="panel-kicker">{t.groups[state.selectedMysteryId]} · {waiting ? (prefs.scriptural?d.scriptural:d.normal) : step.decadeNumber ? cameraCopy[state.language].decade(step.decadeNumber) : t[step.phase]}</small>
+      <div className="prayer-reading prayer-page" aria-live="polite" key={step.id+'-'+state.selectedMysteryId}>
+        <div className="prayer-folio">
+          <small className="panel-kicker">{t.groups[state.selectedMysteryId]} · {waiting ? (prefs.scriptural?d.scriptural:d.normal) : step.decadeNumber ? cameraCopy[state.language].decade(step.decadeNumber) : t[step.phase]}</small>
+          {!waiting&&<small className="step-caption">{t.step} {step.index+1} / {steps.length}</small>}
+        </div>
         {mystery && <small>{(state.language==='zh-Hans'&&simplifiedMysteryReadings[mystery.id]?.title)||mystery.title[state.language]}</small>}
-        {!waiting&&<small className="step-caption">{t.step} {step.index+1} / {steps.length}</small>}
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         {state.sessionStatus==='completed'&&<small>{t.finished}</small>}
         {step.prayerId && <><p key={step.id} className="prayer-text">{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>

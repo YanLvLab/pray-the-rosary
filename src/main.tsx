@@ -4,4 +4,5 @@ import App from './App'
 import './styles/main.css'
 import './styles/spatial.css'
 import './styles/editorial.css'
+import './styles/living.css'
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)

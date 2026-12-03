@@ -83,7 +83,9 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
         object.updateWorldMatrix(true, true)
         const world = object instanceof Mesh ? object.getWorldPosition(new Vector3()) : new Box3().setFromObject(object).getCenter(new Vector3())
         const radius = object instanceof Mesh && visuals.focus?.kind === 'bead' ? .19 : 0
-        const offset = cameraOffset(camera, world, mode === 'focus' && requested, radius)
+        const explicit=mode==='focus'&&requested
+        if(!explicit&&visuals.focus?.kind!=='bead')return
+        const offset = cameraOffset(camera, world, explicit, radius)
         if (!offset) return
         to = { position: camera.position.clone().add(offset), target: controls.target.clone().add(offset) }
       }

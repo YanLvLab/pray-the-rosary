@@ -5,21 +5,23 @@ import { Group, Mesh, MeshStandardMaterial, Raycaster, Vector2 } from 'three'
 import { ROSARY_BEADS } from '../../utils/rosaryGeometry'
 import { usePrayerSession } from '../../prayer/PrayerContext'
 import type { BeadVisualState } from '../../prayer/session'
+import {useDevotion} from '../../devotion/DevotionContext'
+import {beadGlowColor,completedDecades,decadeGlowMs,fadeMs,glowLevel,lightLevel} from './lightPath'
 
-type Lighting = {base:MeshStandardMaterial; lit:MeshStandardMaterial; state:Exclude<BeadVisualState,'inactive'>}
-function staticIntensity(status:Lighting['state']){
-  return status==='completed'?.23:status==='active-completed'?.44:.52
-}
+type Lighting = {base:MeshStandardMaterial; lit:MeshStandardMaterial; state:Exclude<BeadVisualState,'inactive'>; from:number; start:number}
+const beadDecades=new Map(ROSARY_BEADS.map(bead=>[bead.id,bead.decade]))
 export function PrayerVisuals({children}:{children:ReactNode}){
   const root=useRef<Group>(null)
-  const {state,visuals,dispatch,restoring,resume}=usePrayerSession()
+  const {state,steps,visuals,dispatch,restoring,resume}=usePrayerSession()
+  const {startedAt}=useDevotion()
   const session=useRef({restoring,resume})
   useLayoutEffect(()=>{session.current={restoring,resume}},[restoring,resume])
   const {gl,camera,invalidate}=useThree()
   const beads=useRef(new Map<string,Mesh>())
   const focusMeshes=useRef(new Map<string,Mesh[]>())
   const lighting=useRef(new Map<Mesh,Lighting>())
-  const animated=useRef<Lighting[]>([])
+  const previous=useRef<{id:string;group:string;decades:Set<number>}|null>(null)
+  const decadePulse=useRef(new Map<number,number>())
   const reduced=useReducedMotion()
   useLayoutEffect(()=>{invalidate()},[reduced,invalidate])
   useLayoutEffect(()=>{
@@ -41,10 +43,23 @@ export function PrayerVisuals({children}:{children:ReactNode}){
     return ()=>{
       for(const [mesh,item] of installed){mesh.material=item.base;item.lit.dispose()}
       installed.clear()
-      animated.current=[]
+      previous.current=null
+      decadePulse.current.clear()
     }
   },[])
   useLayoutEffect(()=>{
+    if(startedAt!==null)return
+    const now=performance.now()
+    const decades=completedDecades(steps,state.completedStepIds)
+    const prior=previous.current
+    if(prior?.id!==state.sessionId||prior.group!==state.selectedMysteryId||reduced||restoring){
+      decadePulse.current.clear()
+    }else{
+      for(const decade of decades){
+        if(!prior.decades.has(decade))decadePulse.current.set(decade,now)
+      }
+    }
+    previous.current={id:state.sessionId,group:state.selectedMysteryId,decades}
     const desired=new Map<Mesh,Exclude<BeadVisualState,'inactive'>>()
     for(const [id,status] of visuals.beadStates){
       const mesh=beads.current.get(id)
@@ -55,32 +70,42 @@ export function PrayerVisuals({children}:{children:ReactNode}){
     for(const [mesh,item] of lighting.current){
       if(!desired.has(mesh)){mesh.material=item.base;item.lit.dispose();lighting.current.delete(mesh)}
     }
-    animated.current=[]
     for(const [mesh,status] of desired){
       let item=lighting.current.get(mesh)
       if(!item){
         if(!(mesh.material instanceof MeshStandardMaterial)) continue
         const clone=mesh.material.clone()
-        clone.emissive.set('#ffb266')
-        clone.emissiveIntensity=staticIntensity(status)
-        item={base:mesh.material,lit:clone,state:status}
+        clone.emissive.set(beadGlowColor)
+        const from=reduced||status==='completed'?glowLevel[status]:0
+        clone.emissiveIntensity=from
+        item={base:mesh.material,lit:clone,state:status,from,start:now}
         lighting.current.set(mesh,item)
         mesh.material=clone
       }else if(item.state!==status){
+        item.from=item.lit.emissiveIntensity
+        item.start=now
         item.state=status
-        item.lit.emissiveIntensity=staticIntensity(status)
       }
-      if(status!=='completed') animated.current.push(item)
+      if(reduced)item.lit.emissiveIntensity=glowLevel[status]
     }
     invalidate()
-  },[visuals,state.sessionStatus,invalidate])
-  useFrame(({clock})=>{
-    if(!animated.current.length) return
-    for(const item of animated.current){
-      const pulse=reduced?0:.13*Math.sin(clock.elapsedTime*1.65)
-      item.lit.emissiveIntensity=staticIntensity(item.state)+pulse
+  },[visuals,steps,state.sessionId,state.selectedMysteryId,state.completedStepIds,state.sessionStatus,startedAt,restoring,reduced,invalidate])
+  useFrame(()=>{
+    if(reduced||startedAt!==null)return
+    const now=performance.now()
+    for(const [decade,start] of decadePulse.current){
+      if(now-start>=decadeGlowMs)decadePulse.current.delete(decade)
     }
-    if(!reduced) invalidate()
+    let moving=false
+    for(const [mesh,item] of lighting.current){
+      const start=decadePulse.current.get(beadDecades.get(mesh.name)??0)
+      const elapsed=now-item.start
+      const breathe=item.state!=='completed'
+      const level=lightLevel(item.from,glowLevel[item.state],elapsed,breathe,start===undefined?-1:now-start)
+      if(item.lit.emissiveIntensity!==level)item.lit.emissiveIntensity=level
+      moving ||= breathe||elapsed<fadeMs||start!==undefined
+    }
+    if(moving)invalidate()
   })
   useEffect(()=>{
     const canvas=gl.domElement

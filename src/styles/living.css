@@ -1,0 +1,35 @@
+.site {overflow:clip}
+.site .experience[hidden] {display:none}
+.site-header {position:sticky;top:0;z-index:5;background:var(--sanctum-bg)}
+.site-header .living-nav {display:flex;gap:.4rem;margin:0 auto 0 0}
+.living-nav button {
+  min-height:44px;padding:.5rem .8rem;background:transparent;color:var(--sanctum-ivory);
+  border:0;border-bottom:1px solid transparent;font:400 .9rem var(--sanctum-ui);
+}
+.living-nav button[aria-current] {color:var(--sanctum-muted-gold);border-color:currentColor}
+.site .experience > .session-panel {
+  background:var(--sanctum-ivory);
+  border-inline-start:1px solid var(--sanctum-divider);
+}
+.experience .prayer-page {animation:book-appear 300ms ease-out both}
+.experience .prayer-folio {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1rem;
+  padding-bottom:.8rem;margin-bottom:.6rem;border-bottom:1px solid var(--sanctum-divider);
+}
+.experience .prayer-folio .panel-kicker {letter-spacing:.08em}
+.experience .prayer-reading h2 {font-size:clamp(1.6rem,2.8vw,2.55rem);line-height:1.33}
+.experience .prayer-actions {border-top:1px solid var(--sanctum-divider);padding-top:1rem}
+@keyframes book-appear {from {opacity:.72;transform:translateY(3px)} to {opacity:1;transform:none}}
+@media(max-width:850px) {
+  .site-header {flex-wrap:wrap}
+  .site-header .living-nav {order:3;flex-basis:100%;margin:0}
+  .site-header .living-nav button {min-height:40px}
+  .site .experience > .session-panel:not(.completion-panel) {height:auto;max-height:none;overflow:visible}
+  .experience .prayer-scroll {overflow:visible;overscroll-behavior:auto}
+  .experience .prayer-actions {padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:570px) {
+  .site-header .living-nav {order:0;flex-basis:auto}
+  .site .experience > .session-panel:not(.completion-panel) {height:var(--workspace-height);overflow:hidden}
+  .experience .prayer-scroll {overflow-y:auto;overscroll-behavior-y:contain}
+}

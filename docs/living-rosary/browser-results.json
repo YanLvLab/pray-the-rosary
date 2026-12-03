@@ -1,0 +1,140 @@
+{
+  "views": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 69,
+      "canvasBottom": 875,
+      "actionsBottom": 827.046875
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 69,
+      "canvasBottom": 743,
+      "actionsBottom": 697.5625
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 113.1875,
+      "canvasBottom": 551.1875,
+      "actionsBottom": 840.71875
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 113.1875,
+      "canvasBottom": 521.265625,
+      "actionsBottom": 810.796875
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 113.1875,
+      "canvasBottom": 482.546875,
+      "actionsBottom": 772.078125
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 113.1875,
+      "canvasBottom": 468.453125,
+      "actionsBottom": 757.984375
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 113.1875,
+      "canvasBottom": 463.1875,
+      "actionsBottom": 752.71875
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "projection": 0.895891734954926,
+      "count": 59,
+      "overflow": false,
+      "canvasTop": 63.59375,
+      "canvasBottom": 377.59375,
+      "actionsBottom": 378.59375
+    }
+  ],
+  "errors": [],
+  "light": {
+    "reduced": {
+      "active": 0.38,
+      "completed": 0.115,
+      "inactive": 1
+    },
+    "decade": {
+      "sample": 0.15759807564339828,
+      "rest": 0.115
+    },
+    "breath": {
+      "a": 0.40379836825506626,
+      "c": 0.4149913159229377
+    }
+  },
+  "resources": [
+    {
+      "file": "index-BDaIHB7H.js",
+      "ms": 45,
+      "bytes": 330691
+    },
+    {
+      "file": "RosaryScene-Dva6Ul6c.js",
+      "ms": 98,
+      "bytes": 1006793
+    },
+    {
+      "file": "sanctum-corpus-refined.glb",
+      "ms": 619.7999999970198,
+      "bytes": 2923728
+    }
+  ],
+  "timerContinuesBetweenViews": true,
+  "touch": {
+    "drag": true,
+    "pinch": true,
+    "naturalReading": true
+  },
+  "ceremony": true
+}

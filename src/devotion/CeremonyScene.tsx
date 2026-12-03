@@ -4,6 +4,7 @@ import {Mesh,MeshStandardMaterial,PointLight,Vector3} from 'three'
 import {beadMapping} from '../data/rosary/beadMapping'
 import {useDevotion} from './DevotionContext'
 import {cueStrength,illuminationMs} from './model'
+import {beadGlowColor} from '../components/RosaryScene/lightPath'
 
 type CameraControls={enabled:boolean;target:Vector3;update():unknown}
 type AnimatedBead={mesh:Mesh;base:MeshStandardMaterial;glow:MeshStandardMaterial}
@@ -28,7 +29,7 @@ export function CeremonyScene({controlsRef}:{controlsRef:RefObject<CameraControl
     const animation={beads,from:camera.position.clone(),target:controls.target.clone(),controls,enabled:controls.enabled}
     const crossMaterials=new Map<MeshStandardMaterial,number>()
     scene.getObjectByName('crucifix')?.traverse(object=>{
-      if(object instanceof Mesh && object.material instanceof MeshStandardMaterial && object.material.emissiveIntensity===.23)
+      if(object instanceof Mesh && object.material instanceof MeshStandardMaterial && object.material.emissive.getHexString()===beadGlowColor.slice(1))
         crossMaterials.set(object.material,object.material.emissiveIntensity)
     })
     for(const material of crossMaterials.keys())material.emissiveIntensity=.07
