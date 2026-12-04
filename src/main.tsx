@@ -7,4 +7,5 @@ import './styles/editorial.css'
 import './styles/living.css'
 import './styles/cathedral.css'
 import './styles/sanctuary.css'
+import './styles/appearance.css'
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)

@@ -12,17 +12,19 @@ import './styles/polish.css'
 import { PrayerProvider,usePrayerSession } from './prayer/PrayerContext'
 import { PrayerPanel } from './components/PrayerPanel/PrayerPanel'
 import { dictionaries } from './i18n/dictionaries'
+import {AppearanceProvider,useAppearance} from './appearance/Appearance'
 import { lazy,memo,Suspense,useState } from 'react'
 
 const StableScene=memo(lazy(()=>import('./components/RosaryScene/RosaryScene').then(module=>({default:module.RosaryScene}))))
 const languages=[{code:'zh-Hans',label:'简'},{code:'zh-Hant',label:'繁'}] as const
 
 export default function App(){
-  return <PrayerProvider><DevotionProvider><Site/></DevotionProvider></PrayerProvider>
+  return <PrayerProvider><DevotionProvider><AppearanceProvider><Site/></AppearanceProvider></DevotionProvider></PrayerProvider>
 }
 
 function Site(){
   const {state,dispatch}=usePrayerSession()
+  const {light,theme}=useAppearance()
   const {focus,showResult,setFocus}=useDevotion()
   const [view,setView]=useState<'prayer'|'knowledge'>('prayer')
   const locale=state.language
@@ -33,7 +35,7 @@ function Site(){
     setView(next)
     window.scrollTo({top:0,behavior:'instant'})
   }
-  return <div className={focus?'site is-focus':'site'}>
+  return <div className={focus?'site is-focus':'site'} data-light={light} data-theme={theme}>
     <a className="skip-link" href={reading?'#rosary':'#about'}>{polishCopy[locale].skip}</a>
     <header className="site-header">
       <a className="wordmark" href="#top" onClick={()=>open('prayer')} aria-label={t.homeLabel}>

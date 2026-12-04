@@ -46,7 +46,9 @@ export function RosaryScene({t}: {t: Dictionary}) {
   const [view, setView] = useState<{mode:ViewMode; command:number}>({mode:'smart',command:0})
   const fallback = <OriginalDisplay/>
   return <div className="scene-shell">
-    <div className="cathedral-atmosphere" aria-hidden="true" />
+    <div className="cathedral-atmosphere" aria-hidden="true">
+      <span className="cathedral-light"/><span className="altar-candlelight"/>
+    </div>
     {available ? <Canvas frameloop="demand"
       camera={initialCamera}
       dpr={[1, classic ? 1 : window.innerWidth <= 520 ? 1.5 : 1.75]} gl={{antialias:true,powerPreference:'high-performance'}}

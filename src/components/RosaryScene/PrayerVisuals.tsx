@@ -1,3 +1,4 @@
+import {glow,useAppearance} from '../../appearance/Appearance'
 import {useReducedMotion} from '../../devotion/motion'
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
@@ -7,11 +8,12 @@ import { usePrayerSession } from '../../prayer/PrayerContext'
 import type { BeadVisualState } from '../../prayer/session'
 import {useDevotion} from '../../devotion/DevotionContext'
 import {interruptPilgrim} from '../../devotion/pilgrimTiming'
-import {beadGlowColor,completedDecades,decadeGlowMs,fadeMs,glowLevel,lightLevel} from './lightPath'
+import {completedDecades,decadeGlowMs,fadeMs,glowLevel,lightLevel} from './lightPath'
 
 type Lighting = {base:MeshStandardMaterial; lit:MeshStandardMaterial; state:Exclude<BeadVisualState,'inactive'>; from:number; start:number}
 const beadDecades=new Map(ROSARY_BEADS.map(bead=>[bead.id,bead.decade]))
 export function PrayerVisuals({children}:{children:ReactNode}){
+  const {theme}=useAppearance()
   const root=useRef<Group>(null)
   const {state,steps,visuals,dispatch,restoring,resume}=usePrayerSession()
   const {startedAt}=useDevotion()
@@ -76,7 +78,7 @@ export function PrayerVisuals({children}:{children:ReactNode}){
       if(!item){
         if(!(mesh.material instanceof MeshStandardMaterial)) continue
         const clone=mesh.material.clone()
-        clone.emissive.set(beadGlowColor)
+        clone.emissive.set(glow[theme])
         const from=reduced||status==='completed'?glowLevel[status]:0
         clone.emissiveIntensity=from
         item={base:mesh.material,lit:clone,state:status,from,start:now}
@@ -87,10 +89,11 @@ export function PrayerVisuals({children}:{children:ReactNode}){
         item.start=now
         item.state=status
       }
+      item.lit.emissive.set(glow[theme])
       if(reduced)item.lit.emissiveIntensity=glowLevel[status]
     }
     invalidate()
-  },[visuals,steps,state.sessionId,state.selectedMysteryId,state.completedStepIds,state.sessionStatus,startedAt,restoring,reduced,invalidate])
+  },[visuals,steps,state.sessionId,state.selectedMysteryId,state.completedStepIds,state.sessionStatus,startedAt,restoring,reduced,theme,invalidate])
   useFrame(()=>{
     if(reduced||startedAt!==null)return
     const now=performance.now()

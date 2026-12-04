@@ -1,3 +1,4 @@
+import {sceneLights,useAppearance} from '../../appearance/Appearance'
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
 import { ContactShadows } from '@react-three/drei'
@@ -47,6 +48,8 @@ function createReflectionCards() {
 }
 
 export function JewelryStudio() {
+  const {light}=useAppearance()
+  const lighting=sceneLights[light]
   const { scene, gl, invalidate } = useThree()
   useLayoutEffect(() => {
     const generator = new PMREMGenerator(gl)
@@ -61,9 +64,9 @@ export function JewelryStudio() {
   }, [scene, gl, invalidate])
   return <>
     <hemisphereLight args={['#d8d6df', '#50303c', .54]} />
-    <directionalLight position={[-3.4, 4.8, 5]} color="#ffdfbf" intensity={1.8} />
-    <directionalLight position={[3.8, 1.2, -2.8]} color="#eed1a3" intensity={1.32} />
-    <directionalLight position={[1, -2, 3]} color="#c6d5ef" intensity={.56} />
+    <directionalLight position={[-3.4, 4.8, 5]} color={lighting.key} intensity={lighting.intensity} />
+    <directionalLight position={[3.8, 1.2, -2.8]} color="#eed1a3" intensity={lighting.rim} />
+    <directionalLight position={[1, -2, 3]} color={lighting.fill} intensity={light==='night'?.28:.56} />
     <pointLight position={[.05, -.65, 1.35]} color="#f5c995" intensity={.48} distance={3.7} decay={2} />
     <ContactShadows rotation={[Math.PI, 0, 0]} position={[.035, -.05, -.24]} scale={10.6}
       frames={1} resolution={256} opacity={.39} blur={1.25} far={.65} color="#1a0c11" />

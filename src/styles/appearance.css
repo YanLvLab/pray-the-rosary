@@ -1,0 +1,40 @@
+.site {
+  --liturgical-button:#752739;
+  --liturgical-ink:#772a3a;
+  --liturgical-line:#b190704f;
+  --liturgical-light:#ba805426;
+}
+.site[data-theme="white"] {--liturgical-button:#635035;--liturgical-ink:#705539;--liturgical-line:#ae91668f;--liturgical-light:#ffe1a82e}
+.site[data-theme="red"] {--liturgical-button:#782f36;--liturgical-ink:#823b42;--liturgical-line:#9d5b6266;--liturgical-light:#d8786028}
+.site[data-theme="green"] {--liturgical-button:#405136;--liturgical-ink:#475c3a;--liturgical-line:#7b896168;--liturgical-light:#adb47524}
+.site[data-theme="violet"] {--liturgical-button:#584360;--liturgical-ink:#644b70;--liturgical-line:#947ca470;--liturgical-light:#a77ec02b}
+.site[data-theme="rose"] {--liturgical-button:#794b5c;--liturgical-ink:#815064;--liturgical-line:#ad788d70;--liturgical-light:#d98ba933}
+
+.site .experience .prayer-panel button.primary {background:var(--liturgical-button);color:#fffbf2}
+.site .experience .prayer-panel button.primary:hover:not(:disabled) {filter:brightness(1.12)}
+.site .experience .prayer-panel button:not(.primary) {border-color:var(--liturgical-line)}
+.site .experience .book-heading h2 {color:var(--liturgical-ink)}
+.site .experience .prayer-folio {border-color:var(--liturgical-line)}
+.site .living-nav button[aria-current] {background:var(--liturgical-button);color:#fff3df}
+.site .language-control button.active {border-color:var(--liturgical-line)}
+
+.cathedral-light,.altar-candlelight {position:absolute;inset:0;pointer-events:none}
+.cathedral-light {
+  background:radial-gradient(ellipse 31% 26% at 50% 68%,var(--liturgical-light),transparent 100%),
+    radial-gradient(ellipse 67% 69% at 50% 37%,var(--window-light),var(--chapel-edge) 100%);
+  transition:background-color .7s;
+}
+.site[data-light="dawn"] {--window-light:#9dafdd42;--chapel-edge:#10183271;--candle-level:.21}
+.site[data-light="day"] {--window-light:#ffdba863;--chapel-edge:#22172114;--candle-level:.12}
+.site[data-light="dusk"] {--window-light:#bc74402c;--chapel-edge:#28121b52;--candle-level:.45}
+.site[data-light="night"] {--window-light:#11132681;--chapel-edge:#090712de;--candle-level:.96}
+.altar-candlelight {
+  opacity:var(--candle-level);
+  background:radial-gradient(ellipse 16% 12% at 50% 71%,#ffb45a5c,transparent 100%),
+    radial-gradient(ellipse 7% 6% at 50% 72%,#f6b37048,transparent 100%);
+}
+.site[data-light="night"] .altar-candlelight {animation:altar-light 5.6s ease-in-out infinite alternate}
+@keyframes altar-light {0%,100% {opacity:.89} 41% {opacity:.72} 74% {opacity:1}}
+@media(prefers-reduced-motion:reduce) {
+  .site[data-light="night"] .altar-candlelight {animation:none}
+}

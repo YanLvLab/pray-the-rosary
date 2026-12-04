@@ -44,7 +44,7 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
     </header>
     <PrayerPageTransition scroll={scroll} stepId={step.id} index={step.index}
       sessionId={state.sessionId} edition={state.language + state.selectedMysteryId}
-      active={active && visible} reduced={reduced}>
+      active={active && visible} automatic={auto.status==='running'} reduced={reduced}>
       <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
         onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
         <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={step.id+state.selectedMysteryId}>

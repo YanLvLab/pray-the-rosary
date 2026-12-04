@@ -83,16 +83,35 @@
 .prayer-turn .mystery-reading[data-focus=true] {animation:none}
 .prayer-turn-leaf {
   position:absolute;
-  z-index:1;
+  z-index:2;
   top:0;
   left:0;
-  overflow:hidden;
   pointer-events:none;
-  background:linear-gradient(90deg,#f5eddf,#fcf6eb 72%,#e4d4bc);
-  box-shadow:inset -2px 0 #e0ceb0, 7px 0 16px #63442c45;
+  backface-visibility:visible;
 }
-.prayer-turn[data-turn="previous"] .prayer-turn-leaf {
-  background:linear-gradient(270deg,#f5eddf,#fcf6eb 72%,#e4d4bc);
-  box-shadow:inset 2px 0 #e0ceb0, -7px 0 16px #63442c45;
+.prayer-turn-front,.prayer-turn-back {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  backface-visibility:hidden;
+  background:linear-gradient(90deg,#f3e6d2,#faf1e3 17%,#fcf6eb 86%,#e3d1b6);
+  box-shadow:inset -2px 0 #d8c09c, 4px 1px 13px #71533545;
 }
-.prayer-turn[data-motion="fade"] .prayer-turn-leaf {background:#f8f0e3;box-shadow:none}
+.prayer-turn-back {
+  transform:rotateY(180deg);
+  background:linear-gradient(270deg,#d9bf98,#f4e6cf 22%,#fcf4e5);
+}
+.prayer-turn[data-turn="previous"] .prayer-turn-front {
+  background:linear-gradient(270deg,#f3e6d2,#faf1e3 17%,#fcf6eb 86%,#e3d1b6);
+  box-shadow:inset 2px 0 #d8c09c,-4px 1px 13px #71533545;
+}
+.prayer-turn-shadow {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#64452b64,transparent 58%);
+}
+.prayer-turn[data-turn="previous"] .prayer-turn-shadow {transform:scaleX(-1)}
+.prayer-turn[data-motion="fade"] .prayer-turn-leaf {transform-style:flat}

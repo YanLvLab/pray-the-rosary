@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "audit:release": "tsx scripts/audit-release.mjs",
-    "test:data": "tsx --test tests/data.test.ts tests/prayerSession.test.ts tests/devotion.test.ts tests/motion.test.ts tests/home.test.ts tests/cameraTracking.test.ts"
+    "test:data": "tsx --test tests/data.test.ts tests/prayerSession.test.ts tests/devotion.test.ts tests/motion.test.ts tests/home.test.ts tests/cameraTracking.test.ts tests/appearance.test.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

@@ -1,0 +1,234 @@
+{
+  "widths": [
+    {
+      "width": 360,
+      "height": 800,
+      "readerHeight": 330.9375,
+      "stable": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "readerHeight": 340.046875,
+      "stable": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "readerHeight": 364.375,
+      "stable": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "readerHeight": 431.25,
+      "stable": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "readerHeight": 490.9375,
+      "stable": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "readerHeight": 384.59375,
+      "stable": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "readerHeight": 476.171875,
+      "stable": true
+    }
+  ],
+  "frames": {
+    "next": {
+      "old": "因父、及子、及圣神之名。 阿们。\n\n来源 · 周至教区 · 礼仪经文",
+      "current": "我信全能的天主父，天地万物的创造者。\n我信父的唯一子，我們的主耶穌基督，衪因聖神",
+      "frames": [
+        [
+          {
+            "time": 0,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 0,
+            "transform": "matrix(1, 0, 0, 1, 10.5953, 0)",
+            "opacity": "0.82",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 105,
+            "transform": "matrix3d(0.943831, 0, 0.330428, 0, 0, 1, 0, 0, -0.330428, 0, 0.943831, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 105,
+            "transform": "matrix(1, 0, 0, 1, 8.37059, 0)",
+            "opacity": "0.857795",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 210,
+            "transform": "matrix3d(0.100197, 0, 0.994968, 0, 0, 1, 0, 0, -0.994968, 0, 0.100197, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 210,
+            "transform": "matrix(1, 0, 0, 1, 3.87289, 0)",
+            "opacity": "0.934205",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 325,
+            "transform": "matrix3d(-0.687577, 0, 0.726111, 0, 0, 1, 0, 0, -0.726111, 0, -0.687577, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 325,
+            "transform": "matrix(1, 0, 0, 1, 1.02337, 0)",
+            "opacity": "0.982614",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 465,
+            "transform": "matrix3d(-0.871967, 0, 0.489565, 0, 0, 1, 0, 0, -0.489565, 0, -0.871967, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 465,
+            "transform": "matrix(1, 0, 0, 1, 0.0181801, 0)",
+            "opacity": "0.999691",
+            "duration": 490
+          }
+        ]
+      ]
+    },
+    "previous": {
+      "old": "我信全能的天主父，天地万物的创造者。\n我信父的唯一子，我們的主耶穌基督，衪因聖神",
+      "current": "因父、及子、及圣神之名。 阿们。\n\n来源 · 周至教区 · 礼仪经文",
+      "frames": [
+        [
+          {
+            "time": 0,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 0,
+            "transform": "matrix(1, 0, 0, 1, -10.5953, 0)",
+            "opacity": "0.82",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 105,
+            "transform": "matrix3d(0.943831, 0, -0.330428, 0, 0, 1, 0, 0, 0.330428, 0, 0.943831, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 105,
+            "transform": "matrix(1, 0, 0, 1, -8.37059, 0)",
+            "opacity": "0.857795",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 210,
+            "transform": "matrix3d(0.100197, 0, -0.994968, 0, 0, 1, 0, 0, 0.994968, 0, 0.100197, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 210,
+            "transform": "matrix(1, 0, 0, 1, -3.87289, 0)",
+            "opacity": "0.934205",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 325,
+            "transform": "matrix3d(-0.687577, 0, -0.726111, 0, 0, 1, 0, 0, 0.726111, 0, -0.687577, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 325,
+            "transform": "matrix(1, 0, 0, 1, -1.02337, 0)",
+            "opacity": "0.982614",
+            "duration": 490
+          }
+        ],
+        [
+          {
+            "time": 465,
+            "transform": "matrix3d(-0.871967, 0, -0.489565, 0, 0, 1, 0, 0, 0.489565, 0, -0.871967, 0, 0, 0, 0, 1)",
+            "opacity": "1",
+            "duration": 490
+          },
+          {
+            "time": 465,
+            "transform": "matrix(1, 0, 0, 1, -0.0181801, 0)",
+            "opacity": "0.999691",
+            "duration": 490
+          }
+        ]
+      ]
+    }
+  },
+  "errors": [],
+  "resources": [
+    {
+      "bytes": 212364,
+      "milliseconds": 5.9000000059604645
+    },
+    {
+      "bytes": 2923728,
+      "milliseconds": 919.8000000119209
+    }
+  ],
+  "orbitZoomAndBead": true,
+  "automaticPauseResumeTakeover": true,
+  "reduced": {
+    "fadeOnly": true,
+    "keyframes": [
+      {
+        "offset": null,
+        "easing": "linear",
+        "composite": "auto",
+        "transformOrigin": "7px center",
+        "opacity": "0.45",
+        "computedOffset": 0
+      },
+      {
+        "offset": null,
+        "easing": "linear",
+        "composite": "auto",
+        "transformOrigin": "7px center",
+        "opacity": "1",
+        "computedOffset": 1
+      }
+    ]
+  }
+}

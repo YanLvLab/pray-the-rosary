@@ -1,0 +1,46 @@
+{
+  "timeModes": [
+    [
+      "dawn",
+      6
+    ],
+    [
+      "day",
+      12
+    ],
+    [
+      "dusk",
+      18
+    ],
+    [
+      "night",
+      22
+    ]
+  ],
+  "dateColors": [
+    [
+      "white",
+      "2026-12-25"
+    ],
+    [
+      "red",
+      "2026-04-03"
+    ],
+    [
+      "green",
+      "2026-07-07"
+    ],
+    [
+      "violet",
+      "2026-12-04"
+    ],
+    [
+      "rose",
+      "2026-12-13"
+    ]
+  ],
+  "persisted": true,
+  "manual": true,
+  "candleAndReducedMotion": true,
+  "errors": []
+}

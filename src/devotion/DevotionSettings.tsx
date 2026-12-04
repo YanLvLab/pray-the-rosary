@@ -10,6 +10,8 @@ import {recommendMysteries} from '../data/mysteries/mysterySchedule'
 import {useDevotion} from './DevotionContext'
 import {interruptPilgrim} from './pilgrimTiming'
 
+import {AppearanceSettings} from '../appearance/AppearanceSettings'
+
 export function DevotionSettings(){
   const dialog=useRef<HTMLDialogElement>(null)
   const {state,dispatch,resume,restoring}=usePrayerSession()
@@ -51,6 +53,7 @@ export function DevotionSettings(){
       <label>{polish.motion}<select value={prefs.motion} onChange={e=>setPrefs({...prefs,motion:e.target.value as MotionPreference})}>
         {(['system','reduce','normal'] as const).map(choice=><option key={choice} value={choice}>{polish[choice]}</option>)}
       </select></label>
+      <AppearanceSettings traditional={state.language==='zh-Hant'}/>
       {restoring&&<button type="button" onClick={()=>{resume();dialog.current?.close()}}>{t.restore}</button>}
       <button type="button" onClick={()=>configure(selection,state.fatimaPrayerEnabled,true)}>{prayer.restart}</button>
       <form method="dialog"><button type="submit">{polish.close}</button></form>
