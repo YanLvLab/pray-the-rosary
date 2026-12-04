@@ -1,0 +1,16 @@
+.page-flip-lab {min-height:100dvh;padding:1rem 0 2rem}
+.lab-tools {
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  max-width:850px;margin:0 auto 1rem;padding:0 1rem;
+  font:.86rem var(--sanctum-ui);
+}
+.lab-tools h1 {font:1.2rem var(--sanctum-reading);flex-basis:100%;margin:.35rem 0}
+.lab-tools :is(select,button) {padding:.4rem;background:#373029;color:#f8efe2;border:1px solid #7a6b59;border-radius:.25rem}
+.page-flip-lab .lab-layout {display:block;max-width:710px}
+.page-flip-lab .lab-book {height:clamp(480px,78dvh,730px)!important;margin:0!important}
+.lab-book .prayer-actions {display:flex;flex-wrap:wrap}
+.lab-book .prayer-actions button {flex:1 0 auto}
+.lab-engine {position:absolute;inset:0;z-index:2;pointer-events:none;visibility:hidden}
+.lab-engine[data-turn] {visibility:visible}
+.lab-engine .lab-paper {overflow:hidden;background:#f8efdf;color:#33241e;box-shadow:inset 0 0 0 1px #cbb89c;padding:.45rem .6rem .85rem .15rem}
+.lab-paper .prayer-page {display:flow-root}

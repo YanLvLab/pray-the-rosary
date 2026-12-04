@@ -1,0 +1,32 @@
+{
+  "engines": [
+    {
+      "engine": "css",
+      "forward": true,
+      "backward": true,
+      "rapid": true,
+      "longReading": true,
+      "autoScroll": true,
+      "autoAdvance": true,
+      "traditional": true,
+      "reduced": true
+    },
+    {
+      "engine": "soft",
+      "forward": true,
+      "softFrame": {
+        "clip": "polygon(0px 0px, 48.4369px 2.13163e-14px, -2.13163e-14px 86.4418px)",
+        "transform": "translate3d(500.8px, 41.017px, 0px) rotate(-1.00996rad)"
+      },
+      "backward": true,
+      "rapid": true,
+      "longReading": true,
+      "autoScroll": true,
+      "autoAdvance": true,
+      "traditional": true,
+      "reduced": true
+    }
+  ],
+  "errors": [],
+  "mobileTouch": true
+}
