@@ -8,7 +8,7 @@ import {newSession} from '../../prayer/session'
 import {getMystery} from '../../data/mysteries'
 import {getPrayer} from '../../data/prayers'
 import {MysteryReading} from '../../devotion/MysteryReading'
-import {EngineSurface} from './EngineSurface'
+import {SoftPageFlip} from '../../components/PrayerPanel/SoftPageFlip'
 import './lab.css'
 
 export default function PageFlipLab() {
@@ -73,7 +73,7 @@ function Comparison() {
           <div className="prayer-folio"><small className="step-caption">{step.index+1} / {steps.length}</small></div>
           <h2>{content?.title??(traditional?'宣告奧跡':'宣告奥迹')}</h2>
         </header>
-        {engine==='soft'?<EngineSurface {...props}>{reading}</EngineSurface>:
+        {engine==='soft'?<SoftPageFlip {...props}>{reading}</SoftPageFlip>:
           <PrayerPageTransition {...props} sessionId={state.sessionId} automatic={auto.status==='running'}>{reading}</PrayerPageTransition>}
         <div className="book-controls prayer-actions">
           <button disabled={!active||step.index===0} onClick={()=>{auto.pause();dispatch({type:'previous'})}}>{previous}</button>

@@ -21,7 +21,7 @@ const evidence = {engines:[],errors:[]}
       await page.goto(url+engine)
       const video=page.video()
       await page.getByRole('button',{name:'新测试会话'}).click()
-      const overlay = page.locator(engine==='soft'?'.lab-engine':'.prayer-turn')
+      const overlay = page.locator(engine==='soft'?'.soft-page-overlay':'.prayer-turn')
       if(engine==='soft'){
         await overlay.evaluate(host=>{
           const sample=()=>{
@@ -36,10 +36,10 @@ const evidence = {engines:[],errors:[]}
       assert.match(await step(page),/^2\s*\//)
       const result={engine,forward:true}
       if(engine==='soft'){
-        await page.waitForFunction(()=>document.querySelector('.lab-engine').dataset.orientation==='portrait')
-        const density=await overlay.locator('.lab-paper').evaluateAll(nodes=>nodes.map(node=>node.dataset.density))
+        await page.waitForFunction(()=>document.querySelector('.soft-page-overlay').dataset.orientation==='portrait')
+        const density=await overlay.locator('.soft-page-paper').evaluateAll(nodes=>nodes.map(node=>node.dataset.density))
         assert.ok(density.length>=2&&density.every(value=>value==='soft'))
-        await page.waitForFunction(()=>document.querySelector('.lab-engine').dataset.frame)
+        await page.waitForFunction(()=>document.querySelector('.soft-page-overlay').dataset.frame)
         result.softFrame=JSON.parse(await overlay.getAttribute('data-frame'))
       }
       await page.waitForTimeout(800)
@@ -87,14 +87,14 @@ const evidence = {engines:[],errors:[]}
     const p=await mobile.newPage()
     await p.goto(url+'soft')
     await p.getByRole('button',{name:'新测试会话'}).tap()
-    await p.locator('.lab-engine').evaluate(el=>{
+    await p.locator('.soft-page-overlay').evaluate(el=>{
       new MutationObserver(records=>{
         if(el.dataset.turn==='next'||records.some(record=>record.oldValue==='next'))el.dataset.sawTurn='next'
       }).observe(el,{attributes:true,attributeFilter:['data-turn'],attributeOldValue:true})
     })
     await next(p).tap()
     assert.match(await step(p),/^2\s*\//)
-    assert.equal(await p.locator('.lab-engine').getAttribute('data-saw-turn'),'next')
+    assert.equal(await p.locator('.soft-page-overlay').getAttribute('data-saw-turn'),'next')
     await p.waitForTimeout(750)
     await p.getByLabel('试阅').selectOption('7')
     const rect=await scroller(p).boundingBox()

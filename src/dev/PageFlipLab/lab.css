@@ -10,7 +10,3 @@
 .page-flip-lab .lab-book {height:clamp(480px,78dvh,730px)!important;margin:0!important}
 .lab-book .prayer-actions {display:flex;flex-wrap:wrap}
 .lab-book .prayer-actions button {flex:1 0 auto}
-.lab-engine {position:absolute;inset:0;z-index:2;pointer-events:none;visibility:hidden}
-.lab-engine[data-turn] {visibility:visible}
-.lab-engine .lab-paper {overflow:hidden;background:#f8efdf;color:#33241e;box-shadow:inset 0 0 0 1px #cbb89c;padding:.45rem .6rem .85rem .15rem}
-.lab-paper .prayer-page {display:flow-root}

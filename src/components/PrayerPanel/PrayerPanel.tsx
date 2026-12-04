@@ -10,7 +10,7 @@ import { getPrayer, prayerCatalogs } from '../../data/prayers'
 import { prayerCopy } from '../../i18n/prayer'
 import { cameraCopy } from '../../i18n/camera'
 import { usePrayerSession } from '../../prayer/PrayerContext'
-import { PrayerPageTransition } from './PrayerPageTransition'
+import { SoftPageFlip } from './SoftPageFlip'
 import './prayerPanel.css'
 
 export function PrayerPanel({visible=true}:{visible?:boolean}){
@@ -45,9 +45,9 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         {state.sessionStatus==='completed'&&<small>{t.finished}</small>}
     </header>
-    <PrayerPageTransition scroll={scroll} contentKey={contentKey} index={step.index}
-      sessionId={state.sessionId} edition={state.language + state.selectedMysteryId}
-      active={active && visible} automatic={auto.status==='running'} reduced={reduced}>
+    <SoftPageFlip scroll={scroll} contentKey={contentKey} index={step.index}
+      edition={state.sessionId + state.language + state.selectedMysteryId}
+      active={active && visible} reduced={reduced}>
       <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
         onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
         <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={contentKey}>
@@ -57,7 +57,7 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
           {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}
         </div>
       </div>
-    </PrayerPageTransition>
+    </SoftPageFlip>
     <div className="book-controls">
       <div className="prayer-actions">
         {waiting ? <button type="button" className="primary start" onClick={()=>{resume();dispatch({type:'start'})}}>{restoring?t.resume:t.start}</button> : <>

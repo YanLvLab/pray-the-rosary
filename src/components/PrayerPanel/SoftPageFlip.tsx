@@ -1,5 +1,6 @@
 import {Component, createRef, type ReactNode, type RefObject} from 'react'
 import {PageFlip} from 'page-flip/dist/js/page-flip.module.js'
+import './softPageFlip.css'
 
 type Props = {
   children:ReactNode
@@ -14,7 +15,7 @@ type Outgoing = {page:HTMLElement; forward:boolean}
 
 function copyPage(scroller: HTMLElement, offset = scroller.scrollTop) {
   const page = document.createElement('div')
-  page.className = 'lab-paper'
+  page.className = 'soft-page-paper'
   page.dataset.density = 'soft'
   const text = scroller.firstElementChild?.cloneNode(true) as HTMLElement|undefined
   if (text) {
@@ -25,16 +26,18 @@ function copyPage(scroller: HTMLElement, offset = scroller.scrollTop) {
   return page
 }
 
-export class EngineSurface extends Component<Props> {
+export class SoftPageFlip extends Component<Props> {
   private overlay = createRef<HTMLDivElement>()
   private engine?: PageFlip
   private size = ''
   private turning = false
   private busy = false
+  private fade?: Animation
+  private timer?: number
 
   getSnapshotBeforeUpdate(old:Props):Outgoing|null {
-    const {scroll,index,edition,contentKey,reduced,active} = this.props
-    if (!scroll.current || !active || !old.active || reduced ||
+    const {scroll,index,edition,contentKey,active} = this.props
+    if (!scroll.current || !active || !old.active ||
         old.edition !== edition || old.index === index || old.contentKey === contentKey) return null
     return {page:copyPage(scroll.current),forward:index>old.index}
   }
@@ -43,7 +46,14 @@ export class EngineSurface extends Component<Props> {
     const {scroll,index,reduced,edition} = this.props
     const overlay = this.overlay.current
     if (!scroll.current || !overlay) return
-    if (reduced || edition!==old.edition || (index!==old.index && (this.turning || this.busy))) {
+    if (index!==old.index || reduced!==old.reduced || edition!==old.edition) this.fade?.cancel()
+    if (reduced) {
+      this.reset()
+      const page = scroll.current.firstElementChild
+      if(outgoing && page instanceof HTMLElement) this.fade = page.animate([{opacity:.68},{opacity:1}],{duration:115,easing:'ease-out'})
+      return
+    }
+    if (!this.props.active || edition!==old.edition || (index!==old.index && (this.turning || this.busy))) {
       this.reset()
       return
     }
@@ -64,6 +74,7 @@ export class EngineSurface extends Component<Props> {
     }
     this.turning = true
     overlay.dataset.turn = outgoing.forward?'next':'previous'
+    this.timer = window.setTimeout(()=>this.reset(),750)
     if (this.engine) {
       this.engine.updateFromHtml(pages)
       show()
@@ -87,6 +98,7 @@ export class EngineSurface extends Component<Props> {
 
   private reset() {
     this.turning = false
+    window.clearTimeout(this.timer)
     this.overlay.current?.removeAttribute('data-turn')
   }
 
@@ -95,9 +107,13 @@ export class EngineSurface extends Component<Props> {
     this.engine = undefined
   }
 
-  componentWillUnmount() {this.dispose()}
+  componentWillUnmount() {
+    this.reset()
+    this.fade?.cancel()
+    this.dispose()
+  }
 
   render() {
-    return <div className="prayer-turn lab-reader">{this.props.children}<div ref={this.overlay} className="lab-engine" aria-hidden="true" inert /></div>
+    return <div className="prayer-turn">{this.props.children}<div ref={this.overlay} className="soft-page-overlay" aria-hidden="true" inert /></div>
   }
 }
