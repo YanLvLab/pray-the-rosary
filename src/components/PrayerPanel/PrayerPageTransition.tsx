@@ -3,7 +3,7 @@ import { Component, createRef, type ReactNode, type RefObject } from 'react'
 type Props = {
   children: ReactNode
   scroll: RefObject<HTMLDivElement | null>
-  stepId: string
+  contentKey: string
   index: number
   sessionId: string
   edition: string
@@ -16,7 +16,7 @@ type Snapshot = { leaf: HTMLElement; direction: 1 | -1 }
 
 const duration = 580
 const easing = 'cubic-bezier(.38,.07,.28,1)'
-const stripCount = 12
+const stripCount = 20
 
 // Integrate the tangent across the sheet so each strip begins at its neighbor's edge.
 function bendPaper(leaf: HTMLElement, direction: 1 | -1, width: number, options: KeyframeAnimationOptions) {
@@ -49,12 +49,15 @@ function bendPaper(leaf: HTMLElement, direction: 1 | -1, width: number, options:
   const frames = strips.map(():Keyframe[]=>[])
   for (let sample = 0; sample <= 24; sample++) {
     const t = sample / 24
-    const spine = Math.PI * .83 * t ** 1.65
-    const curl = 1.35 * Math.sin(Math.PI * t) ** 1.25
+    const spine = Math.PI * .81 * t ** 2.15
+    const curl = 1.62 * Math.sin(Math.PI * t) ** 1.14
+    const curlFront = 1 - 1.38 * t
     let x = 0, z = 0
     for (let i = 0; i < strips.length; i++) {
-      const angle = spine + curl * ((i + .5) / stripCount) ** 1.45
-      const edgeLift = Math.sin(Math.PI * t) * (i + 1) / stripCount
+      const position = (i + .5) / stripCount
+      const bend = Math.min(1, Math.max(0, (position - curlFront) / .42))
+      const angle = spine + curl * bend * bend * (3 - 2 * bend)
+      const edgeLift = Math.sin(Math.PI * t) * bend
       const vertical = (1 - z / 1150) * (1 - .055 * edgeLift)
       frames[i].push({
         offset:t,
@@ -73,9 +76,9 @@ export class PrayerPageTransition extends Component<Props> {
   private lastTurn = -Infinity
 
   getSnapshotBeforeUpdate(previous: Props): Snapshot | null {
-    const { active, index, sessionId, edition, stepId, scroll } = this.props
+    const { active, index, sessionId, edition, contentKey, scroll } = this.props
     if (!active || !previous.active || sessionId !== previous.sessionId ||
-        edition !== previous.edition || index === previous.index || stepId === previous.stepId) return null
+        edition !== previous.edition || index === previous.index || contentKey === previous.contentKey) return null
 
     const viewport = scroll.current
     const page = viewport?.firstElementChild
@@ -104,7 +107,7 @@ export class PrayerPageTransition extends Component<Props> {
   componentDidUpdate(previous: Props, _state: unknown, snapshot: Snapshot | null) {
     if (!snapshot) {
       if (previous.reduced !== this.props.reduced || previous.sessionId !== this.props.sessionId ||
-          previous.edition !== this.props.edition || !this.props.active) this.clear()
+          previous.edition !== this.props.edition || previous.index !== this.props.index || !this.props.active) this.clear()
       return
     }
 

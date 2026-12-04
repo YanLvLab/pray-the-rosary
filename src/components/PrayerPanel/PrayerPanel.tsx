@@ -31,7 +31,10 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
     ? {auto:'自動祈禱',pause:'暫停',resume:'繼續自動',manual:'手動接管',pace:'自動設定',mode:'節奏',standard:'標準',slow:'慢速',silent:'自動＋靜默',scroll:'只捲動正文',autoScroll:'自動捲動正文',decade:'每端完成時暫停',running:'自動祈禱中',paused:'自動祈禱已暫停'}
     : {auto:'自动祈祷',pause:'暂停',resume:'继续自动',manual:'手动接管',pace:'自动设置',mode:'节奏',standard:'标准',slow:'慢速',silent:'自动＋静默',scroll:'只滚动正文',autoScroll:'自动滚动正文',decade:'每端完成时暂停',running:'自动祈祷中',paused:'自动祈祷已暂停'}
   useLayoutEffect(()=>{if(scroll.current)scroll.current.scrollTop=0},[step.id,state.selectedMysteryId])
-  const reading=mystery && (!focus||prefs.showMystery) && <MysteryReading key={mystery.id} mystery={mystery} language={state.language} highlight={visuals.focus?.kind==='mystery-panel'}/>
+  const visibleMystery=(!focus||prefs.showMystery)?mystery:undefined
+  const prayerText=step.prayerId?(prayer?.status==='available'?prayer.prayer.text:t.pending):''
+  const contentKey=JSON.stringify([prayerText,visibleMystery?.id])
+  const reading=visibleMystery && <MysteryReading key={visibleMystery.id} mystery={visibleMystery} language={state.language} highlight={visuals.focus?.kind==='mystery-panel'}/>
   return <aside className="prayer-panel session-panel" aria-label={t.current}>
     <header className="prayer-reading book-heading" key={step.id+state.selectedMysteryId}>
         <div className="prayer-folio">
@@ -42,13 +45,13 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         {state.sessionStatus==='completed'&&<small>{t.finished}</small>}
     </header>
-    <PrayerPageTransition scroll={scroll} stepId={step.id} index={step.index}
+    <PrayerPageTransition scroll={scroll} contentKey={contentKey} index={step.index}
       sessionId={state.sessionId} edition={state.language + state.selectedMysteryId}
       active={active && visible} automatic={auto.status==='running'} reduced={reduced}>
       <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
         onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
-        <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={step.id+state.selectedMysteryId}>
-          {step.prayerId && <><p key={step.id} className="prayer-text">{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>
+        <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={contentKey}>
+          {step.prayerId && <><p className="prayer-text">{prayerText}</p>
             {entry?.sourceUrl && <small>{t.source} · {entry.sourceTitle}{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
           {reading}
           {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}

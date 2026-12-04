@@ -57,11 +57,11 @@ async function record(p, direction) {
     await p.screenshot({ path: path.join(out, 'animation-recordings', direction + '-' + time + 'ms.png'), clip })
   }
   if (curled) {
-    assert.equal(await leaf(p).locator('.paper-segment').count(),12)
+    assert.equal(await leaf(p).locator('.paper-segment').count(),20)
     const section = frame => frame.filter(part=>part.layer==='paper-segment')
     assert.match(section(frames[2])[0].transform, /matrix3d/)
-    assert.notEqual(section(frames[2])[0].transform, section(frames[2])[11].transform)
-    assert.notEqual(section(frames[1])[11].transform, section(frames[2])[11].transform)
+    assert.notEqual(section(frames[2])[0].transform, section(frames[2]).at(-1).transform)
+    assert.notEqual(section(frames[1]).at(-1).transform, section(frames[2]).at(-1).transform)
   } else {
     assert.match(frames[2][0].transform, /matrix3d/)
     assert.notEqual(frames[1][0].transform, frames[2][0].transform)
@@ -144,13 +144,15 @@ function track(p) {
     for (let i = 2; i <= 5; i++) {
       await next(p).click()
       assert.equal(await step(p), i)
-      assert.equal(await turn(p).getAttribute('data-turn'), 'next')
+      if(i>=4) assert.equal(await leaf(p).count(),0)
+      else assert.equal(await turn(p).getAttribute('data-turn'), 'next')
       await settled(p)
     }
     for (let i = 4; i >= 0; i--) {
       await previous(p).click()
       assert.equal(await step(p), i)
-      assert.equal(await turn(p).getAttribute('data-turn'), 'previous')
+      if(i>=3) assert.equal(await leaf(p).count(),0)
+      else assert.equal(await turn(p).getAttribute('data-turn'), 'previous')
       if (i === 0) await record(p, 'previous')
       else await settled(p)
     }
@@ -162,7 +164,7 @@ function track(p) {
       for (let i = 0; i < 7; i++) {
         button.click()
         await new Promise(requestAnimationFrame)
-        if (document.querySelectorAll('.prayer-turn-leaf').length !== 1) throw Error('Expected one exiting leaf')
+        if (document.querySelectorAll('.prayer-turn-leaf').length > 1) throw Error('Expected at most one exiting leaf')
       }
     })
     assert.equal(await step(p), 7)
