@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
@@ -39,4 +40,8 @@ function releaseAssets():Plugin {
     },
   }
 }
-export default defineConfig({base:'/pray-the-rosary/',build:{copyPublicDir:false},plugins:[react(),releaseAssets()]})
+const modelRevision = createHash('sha256')
+  .update(readFileSync(resolve('public/models/sanctum-corpus-refined.glb')))
+  .digest('hex').slice(0,16)
+
+export default defineConfig({define:{__ROSARY_MODEL_REVISION__:JSON.stringify(modelRevision)},base:'/pray-the-rosary/',build:{copyPublicDir:false},plugins:[react(),releaseAssets()]})

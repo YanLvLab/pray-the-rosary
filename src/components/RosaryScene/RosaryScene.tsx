@@ -1,12 +1,11 @@
+import {polishCopy} from '../../i18n/polish'
 import {useReducedMotion} from '../../devotion/motion'
 import { CeremonyScene } from '../../devotion/CeremonyScene'
-import { PrayerVisuals } from './PrayerVisuals'
 import { Suspense, useRef, useState, type ComponentRef } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { Html, OrbitControls } from '@react-three/drei'
 import { ACESFilmicToneMapping, SRGBColorSpace } from 'three'
-import { RosaryModel } from '../RosaryModel/RosaryModel'
-import { AssetBoundary, preferOriginalModel, RefinedRosary } from './RefinedRosary'
+import { AssetBoundary, RefinedRosary } from './RefinedRosary'
 import type { Dictionary } from '../../i18n/dictionaries'
 import { cameraCopy } from '../../i18n/camera'
 import { usePrayerSession } from '../../prayer/PrayerContext'
@@ -25,37 +24,31 @@ function webglAvailable() {
   } catch { return false }
 }
 
-function OriginalDisplay() {
-  return <>
-    <ambientLight intensity={1.45} color="#e7c7a0"/>
-    <directionalLight position={[-3,5,7]} intensity={3.3} color="#ffd6a0"/>
-    <pointLight position={[3,-2,4]} intensity={32} distance={13} color="#b56240"/>
-    <PrayerVisuals><RosaryModel/></PrayerVisuals>
-  </>
-}
-
 export function RosaryScene({t}: {t: Dictionary}) {
   const reduced=useReducedMotion()
   const [available] = useState(webglAvailable)
-  const [classic] = useState(preferOriginalModel)
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null)
   const [initialCamera] = useState(() => ({position:[0,-.1,14] as [number,number,number],fov:40,near:.025,far:100}))
   const {state, visuals, restoring} = usePrayerSession()
   const {startedAt} = useDevotion()
   const copy = cameraCopy[state.language]
   const [view, setView] = useState<{mode:ViewMode; command:number}>({mode:'smart',command:0})
-  const fallback = <OriginalDisplay/>
+  const status = polishCopy[state.language]
   return <div className="scene-shell">
     <div className="cathedral-atmosphere" aria-hidden="true">
       <span className="cathedral-light"/><span className="stained-rays"><i/><i/><i/></span><span className="altar-candlelight"/>
     </div>
     {available ? <Canvas frameloop="demand"
       camera={initialCamera}
-      dpr={[1, classic ? 1 : window.innerWidth <= 520 ? 1.5 : 1.75]} gl={{antialias:true,powerPreference:'high-performance'}}
+      dpr={[1, window.innerWidth <= 520 ? 1.5 : 1.75]} gl={{antialias:true,powerPreference:'high-performance'}}
       onCreated={({gl})=>{ gl.setClearColor('#160b12',0); gl.outputColorSpace=SRGBColorSpace; gl.toneMapping=ACESFilmicToneMapping }}>
-      {classic ? fallback : <AssetBoundary fallback={fallback}>
-        <Suspense fallback={fallback}><RefinedRosary/></Suspense>
-      </AssetBoundary>}
+      <AssetBoundary fallback={<Html center><div role="alert" className="scene-model-status">
+        {status.sceneError}<button type="button" className="devotion-button" onClick={()=>location.reload()}>{status.retry}</button>
+      </div></Html>}>
+        <Suspense fallback={<Html center><div role="status" className="scene-model-status">{status.loading}</div></Html>}>
+          <RefinedRosary/>
+        </Suspense>
+      </AssetBoundary>
       <OrbitControls ref={controlsRef} enablePan={false} enableDamping={!reduced} dampingFactor={.08} minDistance={1} maxDistance={19}
         minPolarAngle={.22} maxPolarAngle={Math.PI-.22} target={initialTarget} zoomToCursor autoRotate={false}/>
       <RosaryCameraController controlsRef={controlsRef} {...view}/>

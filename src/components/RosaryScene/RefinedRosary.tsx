@@ -13,15 +13,10 @@ export class AssetBoundary extends Component<{children: ReactNode; fallback: Rea
   render() { return this.state.failed ? this.props.fallback : this.props.children }
 }
 
-export function preferOriginalModel() {
-  const override = new URLSearchParams(window.location.search).get('model')
-  if (override === 'classic') return true
-  const device = navigator as Navigator & {deviceMemory?: number; connection?: {saveData?: boolean}}
-  return override !== 'refined' && (device.connection?.saveData === true || (device.deviceMemory ?? 8) <= 2)
-}
+declare const __ROSARY_MODEL_REVISION__: string
 
 export function RefinedRosary() {
-  const {scene} = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'models/sanctum-corpus-refined.glb',
+  const {scene} = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'models/sanctum-corpus-refined.glb?v=' + __ROSARY_MODEL_REVISION__,
     loader => loader.setMeshoptDecoder(MeshoptDecoder))
   for (const {id} of ROSARY_BEADS) {
     if (!(scene.getObjectByName(id) instanceof Mesh)) throw Error('Missing GLB bead: '+id)

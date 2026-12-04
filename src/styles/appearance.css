@@ -126,3 +126,15 @@
   .pilgrim-settings[open] {max-height:5rem;overflow-y:auto}
   .site .scene-column .scene-shell canvas {touch-action:none}
 }
+
+.scene-model-status {
+  display:grid;
+  gap:.65rem;
+  width:min(15rem,72vw);
+  padding:1rem;
+  border:1px solid var(--sanctum-divider);
+  border-radius:.5rem;
+  background:var(--sanctuary-stone);
+  color:var(--parchment-ivory);
+  text-align:center;
+}
