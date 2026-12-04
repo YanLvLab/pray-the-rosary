@@ -138,3 +138,40 @@
   color:var(--parchment-ivory);
   text-align:center;
 }
+
+/* In portrait, the book and rosary share the usable viewport. */
+@media (max-width:600px) and (orientation:portrait) {
+  .site:has(.experience:not([hidden]) > .prayer-panel:not(.completion-panel)) {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    height:max(610px,100dvh);
+  }
+  .site:has(.experience:not([hidden]) > .prayer-panel:not(.completion-panel)) main {min-height:0}
+  .site .experience:not([hidden]):has(> .prayer-panel:not(.completion-panel)) {
+    --workspace-height:clamp(150px,24dvh,245px);
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:var(--workspace-height) minmax(0,1fr);
+    height:100%;
+    gap:.4rem;
+    padding-bottom:max(.4rem,env(safe-area-inset-bottom));
+  }
+  .site .experience > .prayer-panel.session-panel:not(.completion-panel) {
+    align-self:stretch;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:.55rem .8rem;
+    gap:.25rem;
+  }
+  .site-header {padding-block:.25rem;gap:.15rem .4rem}
+  .site-header .living-nav button {min-height:36px}
+  .experience .prayer-folio {padding-bottom:.28rem;margin-bottom:.16rem}
+  .experience .book-heading h2 {font-size:1.4rem}
+  .experience .book-controls .prayer-actions {padding:.28rem 0 0;gap:.25rem}
+  .experience .prayer-actions button {min-height:44px;padding:.25rem}
+  .experience .prayer-actions:has(.restart):not(:has(.start)) {grid-template-columns:1fr 1fr 1fr}
+  .experience .prayer-actions:has(.restart) :is(.restart,.start) {grid-column:auto}
+  .book-controls .pilgrim-controls {margin-top:.25rem;gap:.25rem}
+  .pilgrim-settings[open] {max-height:4rem;overflow-y:auto}
+}
