@@ -28,3 +28,15 @@ test('universal calendar prioritizes major celebrations and observes both rose S
     assert.deepEqual(liturgyAt(new Date(2026,month-1,date,12)),{season,color},`${month}/${date}`)
   assert.equal(liturgyAt(new Date(2024,3,8,12)).color,'white')
 })
+
+test('selected time zone governs daylight, date rollover and daylight saving time',()=>{
+  const christmasEve = new Date('2026-12-24T23:30:00Z')
+  assert.equal(lightAt(christmasEve,'Asia/Shanghai'),'dawn')
+  assert.equal(lightAt(christmasEve,'America/New_York'),'dusk')
+  assert.equal(liturgyAt(christmasEve,'Asia/Shanghai').color,'white')
+  assert.equal(liturgyAt(christmasEve,'America/New_York').color,'violet')
+  assert.equal(lightAt(new Date('2026-07-07T12:00:00Z'),'America/New_York'),'day')
+  assert.equal(lightAt(new Date('2026-01-07T12:00:00Z'),'America/New_York'),'dawn')
+  assert.equal(lightAt(christmasEve,'device'),lightAt(christmasEve))
+  assert.deepEqual(liturgyAt(christmasEve,'Invalid/Zone'),liturgyAt(christmasEve))
+})

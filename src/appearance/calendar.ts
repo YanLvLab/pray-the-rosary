@@ -1,11 +1,13 @@
+import {civilTime} from './timeZone'
+
 export const lightModes = ['dawn', 'day', 'dusk', 'night'] as const
 export type LightMode = typeof lightModes[number]
 export const liturgicalColors = ['white', 'red', 'green', 'violet', 'rose'] as const
 export type LiturgicalColor = typeof liturgicalColors[number]
 export type Season = 'advent' | 'christmas' | 'ordinary' | 'lent' | 'triduum' | 'easter'
 
-export function lightAt(date: Date): LightMode {
-  const hour = date.getHours()
+export function lightAt(date: Date, zone?: string): LightMode {
+  const {hour} = civilTime(date,zone)
   if (!Number.isFinite(hour)) return 'day'
   if (hour >= 20 || hour < 5) return 'night'
   if (hour < 8) return 'dawn'
@@ -37,10 +39,10 @@ const fixedFeasts: readonly [number, number, LiturgicalColor][] = [
   [12,26,'red'], [12,27,'white'], [12,28,'red'],
 ]
 
-export function liturgyAt(date: Date): {season: Season; color: LiturgicalColor} {
-  const year = date.getFullYear()
+export function liturgyAt(date: Date, zone?: string): {season: Season; color: LiturgicalColor} {
+  const {year,month,date:dayOfMonth} = civilTime(date,zone)
   if (!Number.isFinite(year)) return {season:'ordinary', color:'green'}
-  const t = civil(year, date.getMonth() + 1, date.getDate())
+  const t = civil(year,month,dayOfMonth)
   const fixed = (month: number, date: number) => civil(year, month, date)
   const easter = easterDay(year)
   const fromEaster = (t - easter) / day

@@ -1,13 +1,16 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { lightAt, lightModes, liturgyAt, liturgicalColors, type LightMode, type LiturgicalColor } from './calendar'
 
-type Preferences = { light: 'auto' | LightMode; theme: 'auto' | 'classic' | LiturgicalColor }
+import {savedTimeZone} from './timeZone'
+
+type Preferences = { timeZone: string; light: 'auto' | LightMode; theme: 'auto' | 'classic' | LiturgicalColor }
 const key = 'sanctum-appearance'
-const defaults: Preferences = { light:'auto', theme:'auto' }
+const defaults: Preferences = { timeZone:'device', light:'auto', theme:'auto' }
 function load(): Preferences {
   try {
     const value = JSON.parse(localStorage.getItem(key) ?? '{}')
     return {
+      timeZone:savedTimeZone(value?.timeZone),
       light: lightModes.includes(value?.light) ? value.light : 'auto',
       theme: value?.theme === 'classic' || liturgicalColors.includes(value?.theme) ? value.theme : 'auto',
     }
@@ -46,8 +49,8 @@ export function AppearanceProvider({children}:{children:ReactNode}) {
     set(value)
     try { localStorage.setItem(key,JSON.stringify(value)) } catch { /* Session-only preferences. */ }
   }
-  const today = liturgyAt(now)
-  const light = prefs.light === 'auto' ? lightAt(now) : prefs.light
+  const today = liturgyAt(now,prefs.timeZone)
+  const light = prefs.light === 'auto' ? lightAt(now,prefs.timeZone) : prefs.light
   const theme = prefs.theme === 'auto' ? today.color : prefs.theme
   return <Context.Provider value={{prefs,setPrefs,today,light,theme}}>{children}</Context.Provider>
 }
