@@ -8,7 +8,7 @@ const fs=require('node:fs')
  const errors=[]
  page.on('pageerror', e=>errors.push(e.message))
  await page.clock.setFixedTime(new Date('2026-12-03T22:00:00Z'))
- await page.goto('http://localhost:5185/pray-the-rosary/?model=refined')
+ await page.goto((process.env.SANCTUM_PREVIEW || 'http://localhost:5185/pray-the-rosary/')+'?model=refined')
  await page.locator('canvas').waitFor({state:'visible',timeout:45000})
  await page.locator('.cathedral-light').waitFor({state:'attached'})
  const root=page.locator('.site')

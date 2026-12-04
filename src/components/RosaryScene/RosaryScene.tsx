@@ -47,7 +47,7 @@ export function RosaryScene({t}: {t: Dictionary}) {
   const fallback = <OriginalDisplay/>
   return <div className="scene-shell">
     <div className="cathedral-atmosphere" aria-hidden="true">
-      <span className="cathedral-light"/><span className="altar-candlelight"/>
+      <span className="cathedral-light"/><span className="stained-rays"><i/><i/><i/></span><span className="altar-candlelight"/>
     </div>
     {available ? <Canvas frameloop="demand"
       camera={initialCamera}

@@ -1,0 +1,1376 @@
+{
+  "widths": [
+    {
+      "width": 360,
+      "height": 800,
+      "readerHeight": 330.9375,
+      "stable": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "readerHeight": 340.046875,
+      "stable": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "readerHeight": 364.375,
+      "stable": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "readerHeight": 431.25,
+      "stable": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "readerHeight": 490.9375,
+      "stable": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "readerHeight": 384.59375,
+      "stable": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "readerHeight": 476.171875,
+      "stable": true
+    }
+  ],
+  "frames": {
+    "next": {
+      "old": "因父、及子、及圣神之名。 阿们。\n\n来源 · 周至教区 · 礼仪经文\n\n因父、及",
+      "current": "我信全能的天主父，天地万物的创造者。\n我信父的唯一子，我們的主耶穌基督，衪因聖神",
+      "frames": [
+        [
+          {
+            "time": 0,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, 6.781, 0)",
+            "opacity": "0.72",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "prayer-turn-shadow",
+            "transform": "none",
+            "opacity": "0",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 36.3333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 72.6667, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 109, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 145.333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 181.667, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 218, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 254.333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 290.667, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 327, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 363.333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 399.667, 0)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 105,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, 5.89123, 0)",
+            "opacity": "0.75674",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "prayer-turn-shadow",
+            "transform": "none",
+            "opacity": "0.143711",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.995367, 0, 0.0961446, 0, 0, 0.998166, 0, 0, -0.0961446, 0, 0.995367, 0, 0, -0.100045, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.99361, 0, 0.112866, 0, 0, 0.993306, 0, 0, -0.112866, 0, 0.99361, 0, 36.1586, -0.200091, 3.49256, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.99073, 0, 0.135846, 0, 0, 0.987933, 0, 0, -0.135846, 0, 0.99073, 0, 72.2518, -0.300136, 7.59234, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.986565, 0, 0.163369, 0, 0, 0.981852, 0, 0, -0.163369, 0, 0.986565, 0, 108.238, -0.400182, 12.5265, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.980891, 0, 0.194556, 0, 0, 0.974927, 0, 0, -0.194556, 0, 0.980891, 0, 144.069, -0.500227, 18.4596, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.97347, 0, 0.228816, 0, 0, 0.967049, 0, 0, -0.228816, 0, 0.97347, 0, 179.69, -0.600273, 25.5245, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.964058, 0, 0.265691, 0, 0, 0.958126, 0, 0, -0.265691, 0, 0.964058, 0, 215.036, -0.700318, 33.8319, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.95242, 0, 0.304789, 0, 0, 0.948086, 0, 0, -0.304789, 0, 0.95242, 0, 250.033, -0.800364, 43.4761, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.938325, 0, 0.345753, 0, 0, 0.936866, 0, 0, -0.345753, 0, 0.938325, 0, 284.599, -0.900409, 54.5364, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.921556, 0, 0.388245, 0, 0, 0.924416, 0, 0, -0.388245, 0, 0.921556, 0, 318.644, -1.00045, 67.0795, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.901908, 0, 0.431928, 0, 0, 0.910698, 0, 0, -0.431928, 0, 0.901908, 0, 352.069, -1.1005, 81.1587, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.879191, 0, 0.476469, 0, 0, 0.895685, 0, 0, -0.476469, 0, 0.879191, 0, 384.77, -1.20055, 96.8154, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 160,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, 4.69717, 0)",
+            "opacity": "0.806045",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "prayer-turn-shadow",
+            "transform": "none",
+            "opacity": "0.336572",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.927353, 0, 0.374188, 0, 0, 0.996239, 0, 0, -0.374188, 0, 0.927353, 0, 0, -0.205157, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.911152, 0, 0.412071, 0, 0, 0.980755, 0, 0, -0.412071, 0, 0.911152, 0, 33.6651, -0.410314, 13.5837, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.886309, 0, 0.463095, 0, 0, 0.964179, 0, 0, -0.463095, 0, 0.886309, 0, 66.7391, -0.615471, 28.5412, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.85268, 0, 0.522433, 0, 0, 0.946117, 0, 0, -0.522433, 0, 0.85268, 0, 98.9069, -0.820628, 45.3484, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.809564, 0, 0.587032, 0, 0, 0.926331, 0, 0, -0.587032, 0, 0.809564, 0, 129.849, -1.02578, 64.3059, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.756207, 0, 0.654332, 0, 0, 0.904682, 0, 0, -0.654332, 0, 0.756207, 0, 159.22, -1.23094, 85.6027, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.69198, 0, 0.721917, 0, 0, 0.88111, 0, 0, -0.721917, 0, 0.69198, 0, 186.648, -1.4361, 109.335, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.61647, 0, 0.787379, 0, 0, 0.855633, 0, 0, -0.787379, 0, 0.61647, 0, 211.739, -1.64126, 135.51, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.529556, 0, 0.848275, 0, 0, 0.828342, 0, 0, -0.848275, 0, 0.529556, 0, 234.084, -1.84641, 164.049, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.431469, 0, 0.902128, 0, 0, 0.799402, 0, 0, -0.902128, 0, 0.431469, 0, 253.271, -2.05157, 194.782, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.322837, 0, 0.946455, 0, 0, 0.769049, 0, 0, -0.946455, 0, 0.322837, 0, 268.898, -2.25673, 227.451, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.204726, 0, 0.978819, 0, 0, 0.737592, 0, 0, -0.978819, 0, 0.204726, 0, 280.585, -2.46188, 261.706, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 210,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, 3.36605, 0)",
+            "opacity": "0.86101",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "prayer-turn-shadow",
+            "transform": "none",
+            "opacity": "0.393692",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.656626, 0, 0.754217, 0, 0, 0.99542, 0, 0, -0.754217, 0, 0.656626, 0, 0, -0.249815, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.615992, 0, 0.787752, 0, 0, 0.967243, 0, 0, -0.787752, 0, 0.615992, 0, 23.845, -0.49963, 27.3879, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.557246, 0, 0.830347, 0, 0, 0.938239, 0, 0, -0.830347, 0, 0.557246, 0, 46.2145, -0.749445, 55.9938, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.482783, 0, 0.87574, 0, 0, 0.908142, 0, 0, -0.87574, 0, 0.482783, 0, 66.4509, -0.99926, 86.1468, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.393548, 0, 0.919304, 0, 0, 0.876885, 0, 0, -0.919304, 0, 0.393548, 0, 83.9834, -1.24907, 117.948, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.290383, 0, 0.956911, 0, 0, 0.844543, 0, 0, -0.956911, 0, 0.290383, 0, 98.2755, -1.49889, 151.333, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.17446, 0, 0.984664, 0, 0, 0.811317, 0, 0, -0.984664, 0, 0.17446, 0, 108.821, -1.7487, 186.083, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.0474925, 0, 0.998872, 0, 0, 0.777523, 0, 0, -0.998872, 0, 0.0474925, 0, 115.158, -1.99852, 221.841, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.0881463, 0, 0.996108, 0, 0, 0.743583, 0, 0, -0.996108, 0, -0.0881463, 0, 116.883, -2.24833, 258.116, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.229367, 0, 0.97334, 0, 0, 0.710015, 0, 0, -0.97334, 0, -0.229367, 0, 113.682, -2.49815, 294.291, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.372358, 0, 0.928089, 0, 0, 0.677418, 0, 0, -0.928089, 0, -0.372358, 0, 105.353, -2.74796, 329.64, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.512636, 0, 0.858606, 0, 0, 0.646452, 0, 0, -0.858606, 0, -0.512636, 0, 91.83, -2.99778, 363.346, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 325,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, 1.21098, 0)",
+            "opacity": "0.949996",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "prayer-turn-shadow",
+            "transform": "none",
+            "opacity": "0.141636",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.315143, 0, 0.949044, 0, 0, 0.997566, 0, 0, -0.949044, 0, -0.315143, 0, 0, -0.132778, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.337774, 0, 0.941227, 0, 0, 0.965367, 0, 0, -0.941227, 0, -0.337774, 0, -11.424, -0.265555, 34.3967, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.368628, 0, 0.929577, 0, 0, 0.933553, 0, 0, -0.929577, 0, -0.368628, 0, -23.6704, -0.398333, 68.5167, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.405178, 0, 0.914238, 0, 0, 0.902241, 0, 0, -0.914238, 0, -0.405178, 0, -37.0383, -0.53111, 102.223, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.446022, 0, 0.895022, 0, 0, 0.871541, 0, 0, -0.895022, 0, -0.446022, 0, -51.7354, -0.663888, 135.382, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.490129, 0, 0.87165, 0, 0, 0.84157, 0, 0, -0.87165, 0, -0.490129, 0, -67.9184, -0.796665, 167.855, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.536628, 0, 0.843819, 0, 0, 0.812455, 0, 0, -0.843819, 0, -0.536628, 0, -85.7067, -0.929443, 199.488, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.584717, 0, 0.811237, 0, 0, 0.784327, 0, 0, -0.811237, 0, -0.584717, 0, -105.188, -1.06222, 230.12, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.633623, 0, 0.773642, 0, 0, 0.757328, 0, 0, -0.773642, 0, -0.633623, 0, -126.42, -1.195, 259.578, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.682578, 0, 0.730813, 0, 0, 0.731607, 0, 0, -0.730813, 0, -0.682578, 0, -149.433, -1.32778, 287.676, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.730806, 0, 0.682586, 0, 0, 0.707317, 0, 0, -0.682586, 0, -0.730806, 0, -174.229, -1.46055, 314.224, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.777518, 0, 0.62886, 0, 0, 0.684616, 0, 0, -0.62886, 0, -0.777518, 0, -200.779, -1.59333, 339.023, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 465,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "0.213754",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, 0.188431, 0)",
+            "opacity": "0.992219",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "prayer-turn-shadow",
+            "transform": "none",
+            "opacity": "0.0220388",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.795299, 0, 0.606217, 0, 0, 0.999601, 0, 0, -0.606217, 0, -0.795299, 0, 0, -0.0217624, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.796969, 0, 0.60402, 0, 0, 0.98013, 0, 0, -0.60402, 0, -0.796969, 0, -28.7953, -0.0435248, 21.9523, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.799259, 0, 0.600986, 0, 0, 0.960741, 0, 0, -0.600986, 0, -0.799259, 0, -57.6558, -0.0652871, 43.8284, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.801997, 0, 0.597328, 0, 0, 0.941459, 0, 0, -0.597328, 0, -0.801997, 0, -86.6056, -0.0870495, 65.5992, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.805094, 0, 0.593148, 0, 0, 0.922305, 0, 0, -0.593148, 0, -0.805094, 0, -115.662, -0.108812, 87.2426, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.808493, 0, 0.588506, 0, 0, 0.903293, 0, 0, -0.588506, 0, -0.808493, 0, -144.838, -0.130574, 108.74, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.812153, 0, 0.583444, 0, 0, 0.884437, 0, 0, -0.583444, 0, -0.812153, 0, -174.147, -0.152337, 130.075, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.816041, 0, 0.577994, 0, 0, 0.865751, 0, 0, -0.577994, 0, -0.816041, 0, -203.596, -0.174099, 151.233, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.82013, 0, 0.572177, 0, 0, 0.847247, 0, 0, -0.572177, 0, -0.82013, 0, -233.195, -0.195861, 172.198, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.824397, 0, 0.566011, 0, 0, 0.828935, 0, 0, -0.566011, 0, -0.824397, 0, -262.951, -0.217624, 192.959, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.828822, 0, 0.559512, 0, 0, 0.810828, 0, 0, -0.559512, 0, -0.828822, 0, -292.869, -0.239386, 213.501, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.833386, 0, 0.552692, 0, 0, 0.792934, 0, 0, -0.552692, 0, -0.833386, 0, -322.956, -0.261149, 233.812, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ]
+      ]
+    },
+    "previous": {
+      "old": "我信全能的天主父，天地万物的创造者。\n我信父的唯一子，我們的主耶穌基督，衪因聖神",
+      "current": "因父、及子、及圣神之名。 阿们。\n\n来源 · 周至教区 · 礼仪经文",
+      "frames": [
+        [
+          {
+            "time": 0,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, -6.781, 0)",
+            "opacity": "0.72",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "prayer-turn-shadow",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+            "opacity": "0",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -36.3333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -72.6667, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -109, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -145.333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -181.667, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -218, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -254.333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -290.667, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -327, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -363.333, 0)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 0,
+            "layer": "paper-segment",
+            "transform": "matrix(1, 0, 0, 1, -399.667, 0)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 105,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, -5.89123, 0)",
+            "opacity": "0.75674",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "prayer-turn-shadow",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+            "opacity": "0.143711",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.995367, 0, -0.0961446, 0, 0, 0.998166, 0, 0, 0.0961446, 0, 0.995367, 0, 0, -0.100045, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.99361, 0, -0.112866, 0, 0, 0.993306, 0, 0, 0.112866, 0, 0.99361, 0, -36.1586, -0.200091, 3.49256, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.99073, 0, -0.135846, 0, 0, 0.987933, 0, 0, 0.135846, 0, 0.99073, 0, -72.2518, -0.300136, 7.59234, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.986565, 0, -0.163369, 0, 0, 0.981852, 0, 0, 0.163369, 0, 0.986565, 0, -108.238, -0.400182, 12.5265, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.980891, 0, -0.194556, 0, 0, 0.974927, 0, 0, 0.194556, 0, 0.980891, 0, -144.069, -0.500227, 18.4596, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.97347, 0, -0.228816, 0, 0, 0.967049, 0, 0, 0.228816, 0, 0.97347, 0, -179.69, -0.600273, 25.5245, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.964058, 0, -0.265691, 0, 0, 0.958126, 0, 0, 0.265691, 0, 0.964058, 0, -215.036, -0.700318, 33.8319, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.95242, 0, -0.304789, 0, 0, 0.948086, 0, 0, 0.304789, 0, 0.95242, 0, -250.033, -0.800364, 43.4761, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.938325, 0, -0.345753, 0, 0, 0.936866, 0, 0, 0.345753, 0, 0.938325, 0, -284.599, -0.900409, 54.5364, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.921556, 0, -0.388245, 0, 0, 0.924416, 0, 0, 0.388245, 0, 0.921556, 0, -318.644, -1.00045, 67.0795, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.901908, 0, -0.431928, 0, 0, 0.910698, 0, 0, 0.431928, 0, 0.901908, 0, -352.069, -1.1005, 81.1587, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 105,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.879191, 0, -0.476469, 0, 0, 0.895685, 0, 0, 0.476469, 0, 0.879191, 0, -384.77, -1.20055, 96.8154, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 160,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, -4.69717, 0)",
+            "opacity": "0.806045",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "prayer-turn-shadow",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+            "opacity": "0.336572",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.927353, 0, -0.374188, 0, 0, 0.996239, 0, 0, 0.374188, 0, 0.927353, 0, 0, -0.205157, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.911152, 0, -0.412071, 0, 0, 0.980755, 0, 0, 0.412071, 0, 0.911152, 0, -33.6651, -0.410314, 13.5837, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.886309, 0, -0.463095, 0, 0, 0.964179, 0, 0, 0.463095, 0, 0.886309, 0, -66.7391, -0.615471, 28.5412, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.85268, 0, -0.522433, 0, 0, 0.946117, 0, 0, 0.522433, 0, 0.85268, 0, -98.9069, -0.820628, 45.3484, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.809564, 0, -0.587032, 0, 0, 0.926331, 0, 0, 0.587032, 0, 0.809564, 0, -129.849, -1.02578, 64.3059, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.756207, 0, -0.654332, 0, 0, 0.904682, 0, 0, 0.654332, 0, 0.756207, 0, -159.22, -1.23094, 85.6027, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.69198, 0, -0.721917, 0, 0, 0.88111, 0, 0, 0.721917, 0, 0.69198, 0, -186.648, -1.4361, 109.335, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.61647, 0, -0.787379, 0, 0, 0.855633, 0, 0, 0.787379, 0, 0.61647, 0, -211.739, -1.64126, 135.51, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.529556, 0, -0.848275, 0, 0, 0.828342, 0, 0, 0.848275, 0, 0.529556, 0, -234.084, -1.84641, 164.049, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.431469, 0, -0.902128, 0, 0, 0.799402, 0, 0, 0.902128, 0, 0.431469, 0, -253.271, -2.05157, 194.782, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.322837, 0, -0.946455, 0, 0, 0.769049, 0, 0, 0.946455, 0, 0.322837, 0, -268.898, -2.25673, 227.451, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 160,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.204726, 0, -0.978819, 0, 0, 0.737592, 0, 0, 0.978819, 0, 0.204726, 0, -280.585, -2.46188, 261.706, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 210,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, -3.36605, 0)",
+            "opacity": "0.86101",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "prayer-turn-shadow",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+            "opacity": "0.393692",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.656626, 0, -0.754217, 0, 0, 0.99542, 0, 0, 0.754217, 0, 0.656626, 0, 0, -0.249815, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.615992, 0, -0.787752, 0, 0, 0.967243, 0, 0, 0.787752, 0, 0.615992, 0, -23.845, -0.49963, 27.3879, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.557246, 0, -0.830347, 0, 0, 0.938239, 0, 0, 0.830347, 0, 0.557246, 0, -46.2145, -0.749445, 55.9938, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.482783, 0, -0.87574, 0, 0, 0.908142, 0, 0, 0.87574, 0, 0.482783, 0, -66.4509, -0.99926, 86.1468, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.393548, 0, -0.919304, 0, 0, 0.876885, 0, 0, 0.919304, 0, 0.393548, 0, -83.9834, -1.24907, 117.948, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.290383, 0, -0.956911, 0, 0, 0.844543, 0, 0, 0.956911, 0, 0.290383, 0, -98.2755, -1.49889, 151.333, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.17446, 0, -0.984664, 0, 0, 0.811317, 0, 0, 0.984664, 0, 0.17446, 0, -108.821, -1.7487, 186.083, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(0.0474925, 0, -0.998872, 0, 0, 0.777523, 0, 0, 0.998872, 0, 0.0474925, 0, -115.158, -1.99852, 221.841, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.0881463, 0, -0.996108, 0, 0, 0.743583, 0, 0, 0.996108, 0, -0.0881463, 0, -116.883, -2.24833, 258.116, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.229367, 0, -0.97334, 0, 0, 0.710015, 0, 0, 0.97334, 0, -0.229367, 0, -113.682, -2.49815, 294.291, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.372358, 0, -0.928089, 0, 0, 0.677418, 0, 0, 0.928089, 0, -0.372358, 0, -105.353, -2.74796, 329.64, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 210,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.512636, 0, -0.858606, 0, 0, 0.646452, 0, 0, 0.858606, 0, -0.512636, 0, -91.83, -2.99778, 363.346, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 325,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, -1.21098, 0)",
+            "opacity": "0.949996",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "prayer-turn-shadow",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+            "opacity": "0.141636",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.315143, 0, -0.949044, 0, 0, 0.997566, 0, 0, 0.949044, 0, -0.315143, 0, 0, -0.132778, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.337774, 0, -0.941227, 0, 0, 0.965367, 0, 0, 0.941227, 0, -0.337774, 0, 11.424, -0.265555, 34.3967, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.368628, 0, -0.929577, 0, 0, 0.933553, 0, 0, 0.929577, 0, -0.368628, 0, 23.6704, -0.398333, 68.5167, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.405178, 0, -0.914238, 0, 0, 0.902241, 0, 0, 0.914238, 0, -0.405178, 0, 37.0383, -0.53111, 102.223, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.446022, 0, -0.895022, 0, 0, 0.871541, 0, 0, 0.895022, 0, -0.446022, 0, 51.7354, -0.663888, 135.382, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.490129, 0, -0.87165, 0, 0, 0.84157, 0, 0, 0.87165, 0, -0.490129, 0, 67.9184, -0.796665, 167.855, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.536628, 0, -0.843819, 0, 0, 0.812455, 0, 0, 0.843819, 0, -0.536628, 0, 85.7067, -0.929443, 199.488, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.584717, 0, -0.811237, 0, 0, 0.784327, 0, 0, 0.811237, 0, -0.584717, 0, 105.188, -1.06222, 230.12, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.633623, 0, -0.773642, 0, 0, 0.757328, 0, 0, 0.773642, 0, -0.633623, 0, 126.42, -1.195, 259.578, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.682578, 0, -0.730813, 0, 0, 0.731607, 0, 0, 0.730813, 0, -0.682578, 0, 149.433, -1.32778, 287.676, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.730806, 0, -0.682586, 0, 0, 0.707317, 0, 0, 0.682586, 0, -0.730806, 0, 174.229, -1.46055, 314.224, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 325,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.777518, 0, -0.62886, 0, 0, 0.684616, 0, 0, 0.62886, 0, -0.777518, 0, 200.779, -1.59333, 339.023, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ],
+        [
+          {
+            "time": 465,
+            "layer": "prayer-turn-leaf",
+            "transform": "none",
+            "opacity": "0.213754",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "prayer-page",
+            "transform": "matrix(1, 0, 0, 1, -0.188431, 0)",
+            "opacity": "0.992219",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "prayer-turn-shadow",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+            "opacity": "0.0220388",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.795299, 0, -0.606217, 0, 0, 0.999601, 0, 0, 0.606217, 0, -0.795299, 0, 0, -0.0217624, 0, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.796969, 0, -0.60402, 0, 0, 0.98013, 0, 0, 0.60402, 0, -0.796969, 0, 28.7953, -0.0435248, 21.9523, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.799259, 0, -0.600986, 0, 0, 0.960741, 0, 0, 0.600986, 0, -0.799259, 0, 57.6558, -0.0652871, 43.8284, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.801997, 0, -0.597328, 0, 0, 0.941459, 0, 0, 0.597328, 0, -0.801997, 0, 86.6056, -0.0870495, 65.5992, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.805094, 0, -0.593148, 0, 0, 0.922305, 0, 0, 0.593148, 0, -0.805094, 0, 115.662, -0.108812, 87.2426, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.808493, 0, -0.588506, 0, 0, 0.903293, 0, 0, 0.588506, 0, -0.808493, 0, 144.838, -0.130574, 108.74, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.812153, 0, -0.583444, 0, 0, 0.884437, 0, 0, 0.583444, 0, -0.812153, 0, 174.147, -0.152337, 130.075, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.816041, 0, -0.577994, 0, 0, 0.865751, 0, 0, 0.577994, 0, -0.816041, 0, 203.596, -0.174099, 151.233, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.82013, 0, -0.572177, 0, 0, 0.847247, 0, 0, 0.572177, 0, -0.82013, 0, 233.195, -0.195861, 172.198, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.824397, 0, -0.566011, 0, 0, 0.828935, 0, 0, 0.566011, 0, -0.824397, 0, 262.951, -0.217624, 192.959, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.828822, 0, -0.559512, 0, 0, 0.810828, 0, 0, 0.559512, 0, -0.828822, 0, 292.869, -0.239386, 213.501, 1)",
+            "opacity": "1",
+            "duration": 580
+          },
+          {
+            "time": 465,
+            "layer": "paper-segment",
+            "transform": "matrix3d(-0.833386, 0, -0.552692, 0, 0, 0.792934, 0, 0, 0.552692, 0, -0.833386, 0, 322.956, -0.261149, 233.812, 1)",
+            "opacity": "1",
+            "duration": 580
+          }
+        ]
+      ]
+    }
+  },
+  "errors": [],
+  "resources": [
+    {
+      "bytes": 281012,
+      "milliseconds": 8.799999982118607
+    },
+    {
+      "bytes": 2923728,
+      "milliseconds": 129
+    }
+  ],
+  "orbitZoomAndBead": true,
+  "automaticPauseResumeTakeover": true,
+  "reduced": {
+    "fadeOnly": true,
+    "keyframes": [
+      {
+        "offset": null,
+        "easing": "linear",
+        "composite": "auto",
+        "opacity": "0.45",
+        "computedOffset": 0
+      },
+      {
+        "offset": null,
+        "easing": "linear",
+        "composite": "auto",
+        "opacity": "1",
+        "computedOffset": 1
+      }
+    ]
+  }
+}

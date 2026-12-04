@@ -4,7 +4,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const out = process.argv[2]
-const url = 'http://localhost:5185/pray-the-rosary/'
+const url = process.env.SANCTUM_PREVIEW || 'http://localhost:5185/pray-the-rosary/'
+const curled = process.env.SANCTUM_CURL === '1'
 const data = { widths: [], frames: {}, errors: [] }
 const shot = (p, name, folder = 'screenshots') => p.screenshot({ path: path.join(out, folder, name + '.png') })
 const step = p => p.evaluate(() => JSON.parse(localStorage.getItem('sanctum-prayer-session')).currentStepIndex)
@@ -34,17 +35,20 @@ async function record(p, direction) {
   assert.equal(await leaf(p).getAttribute('aria-hidden'), 'true')
   const frames = []
   const clip = (await turn(p).boundingBox())
-  for (const time of [0, 105, 210, 325, 465]) {
+  for (const time of [0, 105, 160, 210, 325, 465]) {
     frames.push(await p.evaluate(async time => {
       const layers = ['.prayer-turn-leaf', '.prayer-scroll > .prayer-page'].map(selector => document.querySelector(selector))
+      layers.push(...document.querySelectorAll('.paper-segment,.prayer-turn-shadow'))
       for (const layer of layers) {
         const [animation] = layer.getAnimations()
+        if (!animation) continue
         animation.pause()
         animation.currentTime = time
       }
       await new Promise(requestAnimationFrame)
-      return layers.map(layer => ({
+      return layers.filter(layer=>layer.getAnimations().length).map(layer => ({
         time,
+        layer:layer.className,
         transform: getComputedStyle(layer).transform,
         opacity: getComputedStyle(layer).opacity,
         duration: layer.getAnimations()[0].effect.getTiming().duration,
@@ -52,8 +56,16 @@ async function record(p, direction) {
     }, time))
     await p.screenshot({ path: path.join(out, 'animation-recordings', direction + '-' + time + 'ms.png'), clip })
   }
-  assert.match(frames[2][0].transform, /matrix3d/)
-  assert.notEqual(frames[1][0].transform, frames[2][0].transform)
+  if (curled) {
+    assert.equal(await leaf(p).locator('.paper-segment').count(),12)
+    const section = frame => frame.filter(part=>part.layer==='paper-segment')
+    assert.match(section(frames[2])[0].transform, /matrix3d/)
+    assert.notEqual(section(frames[2])[0].transform, section(frames[2])[11].transform)
+    assert.notEqual(section(frames[1])[11].transform, section(frames[2])[11].transform)
+  } else {
+    assert.match(frames[2][0].transform, /matrix3d/)
+    assert.notEqual(frames[1][0].transform, frames[2][0].transform)
+  }
   await p.evaluate(() => document.querySelector('.prayer-turn-leaf').getAnimations()[0].play())
   await settled(p)
   data.frames[direction] = { old, current, frames }

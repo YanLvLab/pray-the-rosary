@@ -9,7 +9,7 @@ function releaseAssets():Plugin {
     apply:'build',
     generateBundle(_,bundle){
       // Only these reviewed candidates are part of the Pages artifact.
-      for(const fileName of ['.nojekyll','favicon.svg','images/cathedral/gothic-oratory.webp','models/sanctum-corpus-refined.glb']){
+      for(const fileName of ['.nojekyll','favicon.svg','images/cathedral/stained-oratory.webp','models/sanctum-corpus-refined.glb']){
         this.emitFile({type:'asset',fileName,source:readFileSync(resolve('public',fileName))})
       }
       const packages=new Set<string>()

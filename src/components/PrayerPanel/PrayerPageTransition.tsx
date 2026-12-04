@@ -14,8 +14,58 @@ type Props = {
 
 type Snapshot = { leaf: HTMLElement; direction: 1 | -1 }
 
-const duration = 490
-const easing = 'cubic-bezier(.36,.12,.32,1)'
+const duration = 580
+const easing = 'cubic-bezier(.38,.07,.28,1)'
+const stripCount = 12
+
+// Integrate the tangent across the sheet so each strip begins at its neighbor's edge.
+function bendPaper(leaf: HTMLElement, direction: 1 | -1, width: number, options: KeyframeAnimationOptions) {
+  const strips = Array.from({length:stripCount}, (_,i) => {
+    const strip = document.createElement('div')
+    strip.className = 'paper-segment'
+    const sourceOffset = direction === 1 ? i : stripCount - i - 1
+    const edge = direction === 1 ? 'left' : 'right'
+    strip.style[edge] = '0'
+    strip.style.transformOrigin = edge + ' center'
+    strip.style.setProperty('--paper-tone', String(i / (stripCount - 1)))
+    strip.style.width = (width / stripCount + .55) + 'px'
+    for (const side of ['front','back']) {
+      const face = leaf.querySelector('.prayer-turn-' + side)!.cloneNode(true) as HTMLElement
+      if (side === 'front') {
+        const inner = document.createElement('div')
+        inner.className = 'paper-print'
+        inner.style.width = width + 'px'
+        inner.style.left = (-sourceOffset * width / stripCount) + 'px'
+        inner.style.padding = face.style.padding
+        face.style.padding = ''
+        inner.append(...face.childNodes)
+        face.append(inner)
+      }
+      strip.append(face)
+    }
+    return strip
+  })
+  leaf.replaceChildren(...strips)
+  const frames = strips.map(():Keyframe[]=>[])
+  for (let sample = 0; sample <= 24; sample++) {
+    const t = sample / 24
+    const spine = Math.PI * .83 * t ** 1.65
+    const curl = 1.35 * Math.sin(Math.PI * t) ** 1.25
+    let x = 0, z = 0
+    for (let i = 0; i < strips.length; i++) {
+      const angle = spine + curl * ((i + .5) / stripCount) ** 1.45
+      const edgeLift = Math.sin(Math.PI * t) * (i + 1) / stripCount
+      const vertical = (1 - z / 1150) * (1 - .055 * edgeLift)
+      frames[i].push({
+        offset:t,
+        transform:`translate3d(${direction * x}px,${-3 * edgeLift}px,${z}px) rotateY(${-direction * angle}rad) scaleY(${vertical})`,
+      })
+      x += Math.cos(angle) * width / stripCount
+      z += Math.sin(angle) * width / stripCount
+    }
+  }
+  return strips.map((strip,i)=>strip.animate(frames[i],options))
+}
 
 export class PrayerPageTransition extends Component<Props> {
   private frame = createRef<HTMLDivElement>()
@@ -67,34 +117,25 @@ export class PrayerPageTransition extends Component<Props> {
     const { leaf, direction } = snapshot
     const { reduced, automatic } = this.props
     const now = performance.now()
-    const milliseconds = reduced ? 115 : automatic || now - this.lastTurn < duration ? 360 : duration
+    const milliseconds = reduced ? 115 : automatic || now - this.lastTurn < duration ? 410 : duration
     this.lastTurn = now
-    const pivot = direction === 1 ? '7px center' : 'calc(100% - 7px) center'
     frame.dataset.turn = direction === 1 ? 'next' : 'previous'
-    frame.dataset.motion = reduced ? 'fade' : 'leaf'
+    frame.dataset.motion = reduced ? 'fade' : 'curl'
     viewport.scrollTop = 0
     frame.append(leaf)
 
-    const outgoing = reduced
-      ? [{ opacity: 1 }, { opacity: 0 }]
-      : [
-          { transform: 'rotateY(0deg)', offset: 0 },
-          { transform: `rotateY(${-direction * 34}deg)`, offset: .37 },
-          { transform: `rotateY(${-direction * 91}deg)`, offset: .67 },
-          { transform: `rotateY(${-direction * 151}deg)` },
-        ]
+    const options: KeyframeAnimationOptions = { duration: milliseconds, easing }
+    const exit = leaf.animate(reduced
+      ? [{opacity:1},{opacity:0}]
+      : [{opacity:1},{opacity:1,offset:.87},{opacity:0}], options)
     const entering = reduced
       ? [{ opacity: .45 }, { opacity: 1 }]
-      : [
-          { transform: `translateX(${direction * 2.5}%)`, opacity: .82 },
-          { transform: 'translateX(0)', opacity: 1 },
-        ]
-    const options: KeyframeAnimationOptions = { duration: milliseconds, easing }
-    const exit = leaf.animate(outgoing.map(keyframe => ({ ...keyframe, transformOrigin: pivot })), options)
-    this.animations = [exit, incoming.animate(entering.map(keyframe => ({ ...keyframe, transformOrigin: pivot })), options)]
+      : [{ transform:`translateX(${direction * 1.6}%)`,opacity:.72 },{ transform:'none',opacity:1 }]
+    this.animations = [exit, incoming.animate(entering, options)]
     if (!reduced) {
+      this.animations.push(...bendPaper(leaf,direction,viewport.clientWidth,options))
       const shadow = frame.querySelector<HTMLElement>('.prayer-turn-shadow')
-      if (shadow) this.animations.push(shadow.animate([{opacity:0},{opacity:.62,offset:.48},{opacity:0}],options))
+      if (shadow) this.animations.push(shadow.animate([{opacity:0,translate:'0 0'},{opacity:.46,translate:`${-direction * 19}% 0`,offset:.42},{opacity:0,translate:`${-direction * 47}% 0`}],options))
     }
     exit.onfinish = () => this.clear()
   }
