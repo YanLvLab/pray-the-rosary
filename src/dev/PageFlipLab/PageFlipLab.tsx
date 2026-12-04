@@ -12,7 +12,7 @@ import {EngineSurface} from './EngineSurface'
 import './lab.css'
 
 export default function PageFlipLab() {
-  return <PrayerProvider><DevotionProvider><Comparison/></DevotionProvider></PrayerProvider>
+  return <PrayerProvider storagePrefix="pageflip-lab:"><DevotionProvider storagePrefix="pageflip-lab:"><Comparison/></DevotionProvider></PrayerProvider>
 }
 
 function Comparison() {

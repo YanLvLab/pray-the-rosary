@@ -25,6 +25,8 @@ jobs:
       - run: npm run test:data
       - uses: actions/configure-pages@v5
       - run: npm run build
+        env:
+          VITE_PAGEFLIP_LAB: '1'
       - run: npm run audit:release
       - uses: actions/upload-pages-artifact@v3
         with:

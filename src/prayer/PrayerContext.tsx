@@ -2,28 +2,28 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, ty
 import { newSession, restoreSession, sequenceFor, sessionReducer, sessionVisuals, storageKey } from './session'
 import {defaultLocale,languageFromPreference} from '../i18n/preference'
 
-function loadSession() {
+function loadSession(storagePrefix: string) {
   const fallback=newSession(defaultLocale)
   try {
-    const language=languageFromPreference(localStorage.getItem('sanctum-locale'))
-    const restored=restoreSession(localStorage.getItem(storageKey),fallback)
+    const language=languageFromPreference(localStorage.getItem(storagePrefix+'sanctum-locale'))
+    const restored=restoreSession(localStorage.getItem(storagePrefix+storageKey),fallback)
     return {...restored,language}
   } catch {return fallback}
 }
-function useSessionState(){
-  const [state,dispatch]=useReducer(sessionReducer,undefined,loadSession)
+function useSessionState(storagePrefix: string){
+  const [state,dispatch]=useReducer(sessionReducer,storagePrefix,loadSession)
   const [restoring,setRestoring]=useState(()=>state.sessionStatus==='praying')
   const steps=useMemo(()=>sequenceFor(state),[state.selectedMysteryId,state.fatimaPrayerEnabled])
   const visuals=useMemo(()=>sessionVisuals(state,steps),[state.currentStepId,state.completedStepIds,state.sessionStatus,steps])
   useEffect(()=>{
-    try {localStorage.setItem(storageKey,JSON.stringify(state));localStorage.setItem('sanctum-locale',state.language)} catch { /* storage unavailable */ }
+    try {localStorage.setItem(storagePrefix+storageKey,JSON.stringify(state));localStorage.setItem(storagePrefix+'sanctum-locale',state.language)} catch { /* storage unavailable */ }
     document.documentElement.lang=state.language
-  },[state])
+  },[state,storagePrefix])
   return {state,dispatch,steps,visuals,restoring,resume:()=>setRestoring(false)}
 }
 const PrayerContext=createContext<ReturnType<typeof useSessionState>|null>(null)
-export function PrayerProvider({children}:{children:ReactNode}){
-  const session=useSessionState()
+export function PrayerProvider({children,storagePrefix=""}:{children:ReactNode;storagePrefix?:string}){
+  const session=useSessionState(storagePrefix)
   return <PrayerContext.Provider value={session}>{children}</PrayerContext.Provider>
 }
 export function usePrayerSession(){

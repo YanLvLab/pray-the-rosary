@@ -5,9 +5,9 @@ import {ceremonyPhase,eligibleForCeremony,focusMs,illuminationMs,type Completion
 
 type Preferences={scriptural:boolean;seconds:0|30|60|120;focusDefault:boolean;showMystery:boolean;animate:boolean;motion:MotionPreference}
 const defaults:Preferences={scriptural:false,seconds:0,focusDefault:false,showMystery:true,animate:true,motion:'system'}
-function load(){
+function load(storagePrefix: string){
   try{
-    const saved=JSON.parse(localStorage.getItem('sanctum-devotion-v1')??'null')
+    const saved=JSON.parse(localStorage.getItem(storagePrefix+'sanctum-devotion-v1')??'null')
     const settings={...defaults}
     for(const key of ['scriptural','focusDefault','showMystery','animate'] as const)
       if(typeof saved?.[key]==='boolean')settings[key]=saved[key]
@@ -16,9 +16,9 @@ function load(){
     return settings
   }catch{return defaults}
 }
-function useDevotionState(){
+function useDevotionState(storagePrefix: string){
   const {state,steps,visuals}=usePrayerSession()
-  const [prefs,setPrefs]=useState(load)
+  const [prefs,setPrefs]=useState(()=>load(storagePrefix))
   const [focus,setFocus]=useState(()=>prefs.focusDefault)
   const reduced=resolveMotion(prefs.motion,useSystemReducedMotion())
   useEffect(()=>{document.documentElement.dataset.reducedMotion=String(reduced)},[reduced])
@@ -28,16 +28,16 @@ function useDevotionState(){
   const [stage,setStage]=useState<CompletionPhase>('idle')
   const [resultHidden,setResultHidden]=useState(false)
   const [completedAt,setCompletedAt]=useState(()=>{
-    try {const saved=JSON.parse(localStorage.getItem('sanctum-completion-v1')??'null');if(saved?.id===state.sessionId && Number.isFinite(Date.parse(saved.at)))return saved.at as string} catch {/* invalid data */}
+    try {const saved=JSON.parse(localStorage.getItem(storagePrefix+'sanctum-completion-v1')??'null');if(saved?.id===state.sessionId && Number.isFinite(Date.parse(saved.at)))return saved.at as string} catch {/* invalid data */}
     return state.updatedAt
   })
-  useEffect(()=>{try{localStorage.setItem('sanctum-devotion-v1',JSON.stringify(prefs))}catch{/* unavailable */}},[prefs])
+  useEffect(()=>{try{localStorage.setItem(storagePrefix+'sanctum-devotion-v1',JSON.stringify(prefs))}catch{/* unavailable */}},[prefs,storagePrefix])
   useEffect(()=>{
     if(!eligible){setStartedAt(null);setStage('idle');setResultHidden(false);seenCompletion.current=null;return}
     if(seenCompletion.current!==state.sessionId){
       seenCompletion.current=state.sessionId
       setCompletedAt(state.updatedAt)
-      try{localStorage.setItem('sanctum-completion-v1',JSON.stringify({id:state.sessionId,at:state.updatedAt}))}catch{/* unavailable */}
+      try{localStorage.setItem(storagePrefix+'sanctum-completion-v1',JSON.stringify({id:state.sessionId,at:state.updatedAt}))}catch{/* unavailable */}
       setResultHidden(false)
       if(prefs.animate&&!reduced){setStartedAt(performance.now());setStage('beads-illuminating')}
       else setStage('finished')
@@ -60,8 +60,8 @@ function useDevotionState(){
     returnToPrayer:()=>{setResultHidden(true);setStartedAt(null);setStage('finished')}}
 }
 const DevotionContext=createContext<ReturnType<typeof useDevotionState>|null>(null)
-export function DevotionProvider({children}:{children:ReactNode}){
-  const value=useDevotionState()
+export function DevotionProvider({children,storagePrefix=""}:{children:ReactNode;storagePrefix?:string}){
+  const value=useDevotionState(storagePrefix)
   return <DevotionContext.Provider value={value}><MotionContext.Provider value={value.reduced}>{children}</MotionContext.Provider></DevotionContext.Provider>
 }
 export function useDevotion(){
