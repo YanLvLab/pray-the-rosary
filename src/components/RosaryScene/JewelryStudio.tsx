@@ -61,8 +61,8 @@ export function JewelryStudio() {
   }, [scene, gl, invalidate])
   return <>
     <hemisphereLight args={['#ddddea', '#49323b', .68]} />
-    <directionalLight position={[-3.4, 4.8, 5]} color="#ffdfbf" intensity={2.15} />
-    <directionalLight position={[3.8, 1.2, -2.8]} color="#eed1a3" intensity={1.45} />
+    <directionalLight position={[-3.4, 4.8, 5]} color="#ffdfbf" intensity={2.05} />
+    <directionalLight position={[3.8, 1.2, -2.8]} color="#eed1a3" intensity={1.55} />
     <directionalLight position={[1, -2, 3]} color="#c6d5ef" intensity={.65} />
     <ContactShadows rotation={[Math.PI, 0, 0]} position={[.035, -.05, -.24]} scale={10.6}
       frames={1} resolution={256} opacity={.39} blur={1.25} far={.65} color="#1a0c11" />

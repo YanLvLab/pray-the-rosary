@@ -1,0 +1,93 @@
+{
+  "views": [
+    {
+      "w": 1440,
+      "h": 900,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 375,
+      "h": 812,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "overflow": false,
+      "extent": 0.895891734954926,
+      "count": 59
+    }
+  ],
+  "errors": [],
+  "resources": [
+    {
+      "file": "index-CcTNIhua.js",
+      "ms": 22.099999994039536,
+      "bytes": 335459
+    },
+    {
+      "file": "RosaryScene-5sguxRjd.js",
+      "ms": 37.70000000298023,
+      "bytes": 1006986
+    },
+    {
+      "file": "sanctum-corpus-refined.glb",
+      "ms": 663.1000000089407,
+      "bytes": 2923728
+    }
+  ],
+  "beadClickPause": true,
+  "settingsPause": true,
+  "manualAndCeremony": true,
+  "auto": {
+    "sequences": [
+      75,
+      80
+    ],
+    "reducedScroll": true,
+    "wheelPause": true,
+    "decadePause": true,
+    "resume": true,
+    "manualNextPause": true,
+    "reloadTraditional": true
+  }
+}

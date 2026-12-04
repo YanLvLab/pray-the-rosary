@@ -1,0 +1,81 @@
+.site {
+  --cathedral-edge:#95725355;
+  --book-paper:#f5efe4;
+  --book-ink:#33241e;
+}
+.site .scene-column .scene-shell,
+.site.is-focus .scene-column .scene-shell {
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 40%,#4a2930 0%,#29171d 54%,#140d13 100%);
+}
+.cathedral-atmosphere {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cathedral-atmosphere .vault {
+  position:absolute; inset:5% 15% -20%;
+  border:1px solid #b5976a40;border-radius:49% 49% 1% 1% / 44% 44% 0 0;
+  background:radial-gradient(ellipse at 50% 24%,#b6894b24,transparent 62%);
+  box-shadow:0 0 46px #110910,inset 0 0 45px #150e13;
+}
+.cathedral-atmosphere .vault:before,.cathedral-atmosphere .vault:after {
+  content:'';position:absolute; border:1px solid #be995d28;
+  border-radius:inherit;inset:4% 7% -3%;
+}
+.cathedral-atmosphere .vault:after {inset:10% 14% -3%;border-color:#d1a9772c}
+.cathedral-atmosphere .piers {
+  position:absolute;inset:13% 0 0;
+  background:linear-gradient(90deg,transparent 10%,#180f16bc 10% 13%,#a27a5633 13% 13.4%,transparent 13.4% 86.6%,#a27a5633 86.6% 87%,#180f16bc 87% 90%,transparent 90%);
+  mask-image:linear-gradient(transparent,black 28%,black 76%,transparent);
+}
+.cathedral-atmosphere .altar {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 53% 10% at 50% 84%,#b4854a38,transparent 90%);
+}
+.site.is-focus .cathedral-atmosphere {opacity:.36}
+.site .experience > .session-panel {
+  border:1px solid var(--cathedral-edge);
+  border-radius:1.1rem;
+  color:var(--book-ink);
+  background:var(--book-paper);
+  box-shadow:0 9px 28px #120a1240,inset 0 0 0 5px #fffaf18f,inset 0 0 0 6px #bc9d6838;
+}
+.site .experience > .prayer-panel {
+  padding:clamp(1.35rem,3vw,2.8rem);
+  gap:.75rem;
+}
+.experience {column-gap:clamp(.55rem,1vw,1rem)}
+.prayer-scroll {scroll-margin-top:8rem;padding-inline:.25rem}
+.experience .prayer-folio {border-color:#d2c1a6}
+.experience .prayer-reading h2 {letter-spacing:.035em}
+.experience .prayer-page {animation:leaf-enter 315ms cubic-bezier(.2,.7,.25,1) both}
+@keyframes leaf-enter {from {opacity:.57;transform:translateX(5px)} to {opacity:1;transform:none}}
+.experience .prayer-actions {margin-top:auto}
+.experience .prayer-actions button,.pilgrim-controls button,.pilgrim-settings select {border-radius:.65rem}
+.site-header .living-nav,.site-header .language-control {
+  padding:.18rem;gap:.2rem;border:1px solid #b7996b43;border-radius:.7rem;
+  background:#63445255;box-shadow:inset 0 1px 0 #ffedc21d;
+}
+.living-nav button,.language-control button {border-radius:.48rem}
+.living-nav button[aria-current],.language-control button.active {background:#82614c54;border-color:transparent}
+.pilgrim-controls {
+  flex:none;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;
+  gap:.55rem;font:400 .83rem var(--sanctum-ui);
+}
+.pilgrim-buttons {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.experience .pilgrim-buttons button {
+  min-height:42px;padding:.48rem .75rem;background:#efe4d2;border-color:#c9b598;color:#5d2635;
+  box-shadow:inset 0 1px 0 #ffffff9f;
+}
+.pilgrim-settings {flex:0 1 auto;padding:.4rem .55rem;background:#f1e7d7;border-radius:.55rem}
+.pilgrim-settings[open] {flex-basis:100%;display:grid;gap:.45rem}
+.pilgrim-settings summary {min-height:30px;cursor:pointer;align-content:center;color:#643445}
+.pilgrim-settings label {display:flex;gap:.45rem;align-items:center;padding:.25rem 0}
+.pilgrim-settings select {min-height:36px;padding-inline:.6rem}
+@media(max-width:850px) {
+  .site .experience > .prayer-panel {margin-top:.65rem;padding:1.35rem 1.15rem max(1.1rem,env(safe-area-inset-bottom))}
+  .site-header .living-nav {padding:.12rem .2rem}
+  .cathedral-atmosphere .vault {inset-inline:13%}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:570px) {
+  .site .experience > .prayer-panel {margin-top:0;padding:.85rem .8rem}
+  .experience .prayer-actions {padding-top:.4rem;margin-top:0}
+  .pilgrim-settings {max-height:100px;overflow-y:auto}
+}

@@ -8,6 +8,7 @@ import {devotionCopy} from '../i18n/devotion'
 import type {Locale,MysteryGroup} from '../types/content'
 import {recommendMysteries} from '../data/mysteries/mysterySchedule'
 import {useDevotion} from './DevotionContext'
+import {interruptPilgrim} from './pilgrimTiming'
 
 export function DevotionSettings(){
   const dialog=useRef<HTMLDialogElement>(null)
@@ -24,7 +25,7 @@ export function DevotionSettings(){
   const polish=polishCopy[state.language]
   const selection=state.mysterySelectionMode==='auto'?'auto':state.selectedMysteryId
   return <>
-    <button type="button" className="devotion-button" onClick={()=>dialog.current?.showModal()}>{t.settings}</button>
+    <button type="button" className="devotion-button" onClick={()=>{interruptPilgrim();dialog.current?.showModal()}}>{t.settings}</button>
     <dialog ref={dialog} className="devotion-settings" aria-label={t.settings}>
       <h2>{t.settings}</h2>
       <button type="button" aria-pressed={focus} onClick={()=>{setFocus(!focus);dialog.current?.close()}}>{focus?t.exit:t.focus}</button>

@@ -1,5 +1,21 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readingOffset,readingWindow } from '../src/devotion/pilgrimTiming'
+
+test('automatic reading fits scripture length and waits through the scrolling range',()=>{
+  const fast=readingWindow('standard',100,400,true)
+  const slow=readingWindow('slow',100,400,true)
+  assert.ok(fast.duration>400/fast.speed*1000)
+  assert.ok(slow.duration>fast.duration)
+  assert.equal(readingWindow('silent',100,400,true).duration,fast.duration+12000)
+  assert.equal(readingWindow('silent',100,400,false).duration,fast.duration)
+})
+
+test('reduced motion uses coarse reading jumps while still reaching the end',()=>{
+  assert.equal(readingOffset(999,20,100,true),0)
+  assert.ok(readingOffset(999,20,100,false)>0)
+  assert.equal(readingOffset(100000,20,100,true),100)
+})
 import { completedDecades,decadeGlowMs,fadeMs,glowLevel,lightLevel } from '../src/components/RosaryScene/lightPath'
 import { createRosarySequence } from '../src/data/rosary/sequence'
 

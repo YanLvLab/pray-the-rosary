@@ -6,6 +6,7 @@ import { ROSARY_BEADS } from '../../utils/rosaryGeometry'
 import { usePrayerSession } from '../../prayer/PrayerContext'
 import type { BeadVisualState } from '../../prayer/session'
 import {useDevotion} from '../../devotion/DevotionContext'
+import {interruptPilgrim} from '../../devotion/pilgrimTiming'
 import {beadGlowColor,completedDecades,decadeGlowMs,fadeMs,glowLevel,lightLevel} from './lightPath'
 
 type Lighting = {base:MeshStandardMaterial; lit:MeshStandardMaterial; state:Exclude<BeadVisualState,'inactive'>; from:number; start:number}
@@ -132,7 +133,10 @@ export function PrayerVisuals({children}:{children:ReactNode}){
       points.set((event.clientX-box.left)/box.width*2-1,1-(event.clientY-box.top)/box.height*2)
       raycaster.setFromCamera(points,camera)
       const hit=raycaster.intersectObjects([...beads.current.values()],false)[0]
-      if(hit) dispatch({type:'bead',id:hit.object.name})
+      if(hit){
+        interruptPilgrim()
+        dispatch({type:'bead',id:hit.object.name})
+      }
     }
     canvas.addEventListener('pointerdown',down)
     window.addEventListener('pointermove',move,true)

@@ -54,7 +54,7 @@ function Site(){
         {reading&&<div className="scene-column">
           <SceneBoundary locale={locale}><Suspense fallback={<ScenePlaceholder locale={locale}/>}><StableScene t={t}/></Suspense></SceneBoundary>
         </div>}
-        {showResult?<CompletionPanel/>:<PrayerPanel/>}
+        {showResult?<CompletionPanel/>:<PrayerPanel visible={reading}/>}
       </section>
       {reading&&!focus&&<div className="guide-section"><FirstVisitGuide/></div>}
       {!reading&&<RosaryKnowledge/>}
