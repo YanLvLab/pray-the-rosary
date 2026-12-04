@@ -10,6 +10,7 @@ import { getPrayer, prayerCatalogs } from '../../data/prayers'
 import { prayerCopy } from '../../i18n/prayer'
 import { cameraCopy } from '../../i18n/camera'
 import { usePrayerSession } from '../../prayer/PrayerContext'
+import { newSession } from '../../prayer/session'
 import { SoftPageFlip } from './SoftPageFlip'
 import './prayerPanel.css'
 
@@ -35,6 +36,19 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
   const prayerText=step.prayerId?(prayer?.status==='available'?prayer.prayer.text:t.pending):''
   const contentKey=JSON.stringify([prayerText,visibleMystery?.id])
   const reading=visibleMystery && <MysteryReading key={visibleMystery.id} mystery={visibleMystery} language={state.language} highlight={visuals.focus?.kind==='mystery-panel'}/>
+  function restart() {
+    if(!window.confirm(t.confirmReset))return
+    auto.stop()
+    const session=newSession(state.language)
+    dispatch({type:'reset',session:{
+      ...session,
+      selectedMysteryId:state.mysterySelectionMode==='manual'?state.selectedMysteryId:session.selectedMysteryId,
+      mysterySelectionMode:state.mysterySelectionMode,
+      fatimaPrayerEnabled:state.fatimaPrayerEnabled,
+      sessionStatus:'praying',
+    }})
+    resume()
+  }
   return <aside className="prayer-panel session-panel" aria-label={t.current}>
     <header className="prayer-reading book-heading" key={step.id+state.selectedMysteryId}>
         <div className="prayer-folio">
@@ -65,6 +79,7 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
         <button type="button" className="primary" disabled={!active} onClick={()=>{auto.pause();dispatch({type:'next'})}}>{t.next}</button>
         {state.sessionStatus==='completed'&&prefs.animate&&!reduced&&<button type="button" className="review-result" onClick={replay}>{d.replay}</button>}
         </>}
+        {(restoring||active)&&<button type="button" className="restart" onClick={restart}>{t.restart}</button>}
       </div>
       {auto.allowed&&<div className="pilgrim-controls">
         <div className="pilgrim-buttons">
