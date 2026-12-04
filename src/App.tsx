@@ -1,4 +1,4 @@
-import { FirstVisitGuide, HomeFooter } from './components/Home/Home'
+import { RosaryGuide, HomeFooter } from './components/Home/Home'
 import './styles/home.css'
 import { RosaryKnowledge } from './components/Home/RosaryKnowledge'
 import { devotionCopy } from './i18n/devotion'
@@ -47,6 +47,7 @@ function Site(){
         {languages.map(({code,label})=><button key={code} type="button" lang={code} aria-pressed={locale===code} className={locale===code?'active':''} onClick={()=>dispatch({type:'language',language:code})}>{label}</button>)}
       </div>
       {focus&&<button type="button" className="devotion-button" onClick={()=>{setFocus(false);open('prayer')}}>{devotionCopy[locale].exit}</button>}
+      {reading&&!focus&&<RosaryGuide/>}
       <DevotionSettings/>
     </header>
     <main id="top">
@@ -56,7 +57,6 @@ function Site(){
         </div>}
         {showResult?<CompletionPanel/>:<PrayerPanel visible={reading}/>}
       </section>
-      {reading&&!focus&&<div className="guide-section"><FirstVisitGuide/></div>}
       {!reading&&<RosaryKnowledge/>}
     </main>
     {!focus&&!reading&&<HomeFooter/>}

@@ -79,3 +79,17 @@
   .experience .prayer-actions {padding-top:.4rem;margin-top:0}
   .pilgrim-settings {max-height:100px;overflow-y:auto}
 }
+
+.rosary-guide summary {
+  display:grid;place-items:center;min-height:44px;padding-inline:.4rem;cursor:pointer;
+  list-style:none;color:var(--sanctum-ivory);font:.86rem var(--sanctum-ui);white-space:nowrap;
+}
+.rosary-guide summary::-webkit-details-marker {display:none}
+.rosary-guide[open] summary {color:var(--sanctum-muted-gold)}
+.rosary-guide-panel {
+  position:absolute;inset-block-start:100%;inset-inline-end:clamp(.7rem,4vw,3rem);
+  width:min(20rem,calc(100vw - 1.4rem));padding:1rem 1.25rem;
+  color:var(--book-ink);background:var(--book-paper);border:1px solid var(--sanctum-divider);
+  border-radius:.65rem;box-shadow:0 8px 24px #160b1255;font:.9rem/1.65 var(--sanctum-ui);
+}
+.rosary-guide-panel ul {margin:.5rem 0 0;padding-inline-start:1.2rem}

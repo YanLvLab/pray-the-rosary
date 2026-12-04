@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {languageFromPreference,showFirstVisitGuide} from '../src/i18n/preference'
+import {languageFromPreference} from '../src/i18n/preference'
 import {homeCopy} from '../src/i18n/home'
 import {newSession,sessionReducer} from '../src/prayer/session'
 
@@ -19,8 +19,6 @@ test('saved languages survive reload and changing language preserves identity an
   state=updated
  }
 })
-test('guide can be dismissed and each locale has the same welcome controls',()=>{
- assert.equal(showFirstVisitGuide(null),true)
- assert.equal(showFirstVisitGuide('1'),false)
+test('guide button and welcome labels exist in each locale',()=>{
  for(const copy of Object.values(homeCopy))assert.deepEqual(Object.keys(copy),Object.keys(homeCopy.en))
 })
