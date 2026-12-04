@@ -3,8 +3,9 @@
   background:radial-gradient(ellipse at 50% 41%,#402630,#170f17);
 }
 .cathedral-atmosphere {
-  background:linear-gradient(180deg,#1b121abe,transparent 45%,#170d15a3),
-    url('./sanctuary.svg') center 51% / cover no-repeat;
+  background:radial-gradient(ellipse at 50% 44%,#28152015 15%,#160c15a8 100%),
+    linear-gradient(180deg,#1b111b32,#3a1a2947 65%,#150b14ab),
+    url('/images/cathedral/gothic-oratory.webp') center 50% / cover no-repeat;
 }
 .site.is-focus .cathedral-atmosphere {opacity:.25}
 
@@ -53,10 +54,6 @@
 }
 .pilgrim-buttons button:hover,.living-nav button:hover,.language-control button:hover {box-shadow:inset 0 0 0 1px #b08c6260}
 .pilgrim-buttons button:active,.living-nav button:active,.language-control button:active {filter:brightness(.92)}
-.experience .prayer-page,.experience .book-heading {animation:sanctuary-fade 245ms ease-out both}
-.experience .prayer-page[data-mystery-page="true"] {animation:sanctuary-leaf 320ms cubic-bezier(.2,.7,.25,1) both}
-@keyframes sanctuary-fade {from{opacity:.35}to{opacity:1}}
-@keyframes sanctuary-leaf {from{opacity:.35;translate:7px 0;box-shadow:-5px 0 13px #76563a19}to{opacity:1;translate:0 0;box-shadow:none}}
 @media (max-width:850px) and (orientation:portrait) {
   .site .experience > .prayer-panel.session-panel:not(.completion-panel) {height:clamp(32rem,76svh,48rem);max-height:none}
 }
@@ -65,8 +62,37 @@
   .experience .prayer-folio {padding-bottom:.3rem;margin-bottom:.2rem}
   .experience .book-heading h2 {font-size:1.25rem}
 }
-@media (prefers-reduced-motion:reduce) {
-  .experience .prayer-page,.experience .prayer-page[data-mystery-page="true"],.experience .book-heading {animation:none}
-}
-
 .experience .mystery-reading .mystery-meditation {border:0;padding:0;margin-top:.35rem}
+/* Keep the leaves in the reading well; the header, controls and page never move. */
+.prayer-turn {
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  overflow:clip;
+  perspective:850px;
+  isolation:isolate;
+}
+.prayer-turn > .prayer-scroll {perspective:850px;overflow-x:hidden}
+.prayer-turn .prayer-page,.prayer-turn-leaf {
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+.prayer-turn .prayer-page {display:flow-root}
+.prayer-turn .mystery-reading[data-focus=true] {animation:none}
+.prayer-turn-leaf {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(90deg,#f5eddf,#fcf6eb 72%,#e4d4bc);
+  box-shadow:inset -2px 0 #e0ceb0, 7px 0 16px #63442c45;
+}
+.prayer-turn[data-turn="previous"] .prayer-turn-leaf {
+  background:linear-gradient(270deg,#f5eddf,#fcf6eb 72%,#e4d4bc);
+  box-shadow:inset 2px 0 #e0ceb0, -7px 0 16px #63442c45;
+}
+.prayer-turn[data-motion="fade"] .prayer-turn-leaf {background:#f8f0e3;box-shadow:none}

@@ -1,0 +1,27 @@
+{
+  "widths": [],
+  "frames": {},
+  "errors": [],
+  "automaticPauseResumeTakeover": true,
+  "reduced": {
+    "fadeOnly": true,
+    "keyframes": [
+      {
+        "offset": null,
+        "easing": "linear",
+        "composite": "auto",
+        "transformOrigin": "left center",
+        "opacity": "0.45",
+        "computedOffset": 0
+      },
+      {
+        "offset": null,
+        "easing": "linear",
+        "composite": "auto",
+        "transformOrigin": "left center",
+        "opacity": "1",
+        "computedOffset": 1
+      }
+    ]
+  }
+}

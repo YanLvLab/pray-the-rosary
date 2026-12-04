@@ -24,8 +24,6 @@
 .prayer-scroll {scroll-margin-top:8rem;padding-inline:.25rem}
 .experience .prayer-folio {border-color:#d2c1a6}
 .experience .prayer-reading h2 {letter-spacing:.035em}
-.experience .prayer-page {animation:leaf-enter 315ms cubic-bezier(.2,.7,.25,1) both}
-@keyframes leaf-enter {from {opacity:.57;transform:translateX(5px)} to {opacity:1;transform:none}}
 .experience .prayer-actions {margin-top:auto}
 .experience .prayer-actions button,.pilgrim-controls button,.pilgrim-settings select {border-radius:.65rem}
 .site-header .living-nav,.site-header .language-control {

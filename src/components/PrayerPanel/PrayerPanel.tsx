@@ -10,6 +10,7 @@ import { getPrayer, prayerCatalogs } from '../../data/prayers'
 import { prayerCopy } from '../../i18n/prayer'
 import { cameraCopy } from '../../i18n/camera'
 import { usePrayerSession } from '../../prayer/PrayerContext'
+import { PrayerPageTransition } from './PrayerPageTransition'
 import './prayerPanel.css'
 
 export function PrayerPanel({visible=true}:{visible?:boolean}){
@@ -41,15 +42,19 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         {state.sessionStatus==='completed'&&<small>{t.finished}</small>}
     </header>
-    <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
-      onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
-      <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={step.id+state.selectedMysteryId}>
-        {step.prayerId && <><p key={step.id} className="prayer-text">{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>
-          {entry?.sourceUrl && <small>{t.source} · {entry.sourceTitle}{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
-        {reading}
-        {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}
+    <PrayerPageTransition scroll={scroll} stepId={step.id} index={step.index}
+      sessionId={state.sessionId} edition={state.language + state.selectedMysteryId}
+      active={active && visible} reduced={reduced}>
+      <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
+        onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
+        <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={step.id+state.selectedMysteryId}>
+          {step.prayerId && <><p key={step.id} className="prayer-text">{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>
+            {entry?.sourceUrl && <small>{t.source} · {entry.sourceTitle}{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
+          {reading}
+          {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}
+        </div>
       </div>
-    </div>
+    </PrayerPageTransition>
     <div className="book-controls">
       <div className="prayer-actions">
         {waiting ? <button type="button" className="primary start" onClick={()=>{resume();dispatch({type:'start'})}}>{restoring?t.resume:t.start}</button> : <>
