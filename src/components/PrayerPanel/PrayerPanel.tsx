@@ -32,9 +32,7 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
   useLayoutEffect(()=>{if(scroll.current)scroll.current.scrollTop=0},[step.id,state.selectedMysteryId])
   const reading=mystery && (!focus||prefs.showMystery) && <MysteryReading key={mystery.id} mystery={mystery} language={state.language} highlight={visuals.focus?.kind==='mystery-panel'}/>
   return <aside className="prayer-panel session-panel" aria-label={t.current}>
-    <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
-      onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
-      <div className="prayer-reading prayer-page" aria-live="polite" key={step.id+'-'+state.selectedMysteryId}>
+    <header className="prayer-reading book-heading" key={step.id+state.selectedMysteryId}>
         <div className="prayer-folio">
           <small className="panel-kicker">{t.groups[state.selectedMysteryId]} · {waiting ? (prefs.scriptural?d.scriptural:d.normal) : step.decadeNumber ? cameraCopy[state.language].decade(step.decadeNumber) : t[step.phase]}</small>
           {!waiting&&<small className="step-caption">{t.step} {step.index+1} / {steps.length}</small>}
@@ -42,33 +40,42 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
         {mystery && <small>{(state.language==='zh-Hans'&&simplifiedMysteryReadings[mystery.id]?.title)||mystery.title[state.language]}</small>}
         <h2>{entry?.title??(step.prayerId?t.current:t.announce)}</h2>
         {state.sessionStatus==='completed'&&<small>{t.finished}</small>}
+    </header>
+    <div className="prayer-scroll" ref={scroll} onWheel={auto.pause} onTouchMove={auto.pause} onPointerDown={auto.pause}
+      onKeyDown={event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))auto.pause()}} tabIndex={0} role="region" aria-label={t.current}>
+      <div className="prayer-page" data-mystery-page={!step.prayerId} aria-live="polite" key={step.id+state.selectedMysteryId}>
         {step.prayerId && <><p key={step.id} className="prayer-text">{prayer?.status==='available'?prayer.prayer.text:t.pending}</p>
           {entry?.sourceUrl && <small>{t.source} · {entry.sourceTitle}{prayer?.status!=='available' && <> · {t.review}</>}</small>}</>}
+        {reading}
+        {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}
       </div>
-      {reading}
-      {restoring && <p className="prayer-saved">{t.saved} · {new Date(state.updatedAt).toLocaleString(state.language)}</p>}
     </div>
-    <div className="prayer-actions">
-      {waiting ? <button type="button" className="primary start" onClick={()=>{resume();dispatch({type:'start'})}}>{restoring?t.resume:t.start}</button> : <>
-      <button type="button" disabled={restoring||step.index===0} onClick={()=>{auto.pause();dispatch({type:'previous'})}}>{t.previous}</button>
-      <button type="button" className="primary" disabled={!active} onClick={()=>{auto.pause();dispatch({type:'next'})}}>{t.next}</button>
-      {state.sessionStatus==='completed'&&prefs.animate&&!reduced&&<button type="button" className="review-result" onClick={replay}>{d.replay}</button>}
-      </>}
-    </div>
-    {auto.allowed&&<div className="pilgrim-controls">
-      <div className="pilgrim-buttons">
-        <button type="button" onClick={auto.toggle}>{auto.status==='running'?words.pause:auto.status==='paused'?words.resume:words.auto}</button>
-        {auto.status!=='off'&&<button type="button" onClick={auto.stop}>{words.manual}</button>}
-        {auto.status!=='off'&&<small role="status">{auto.status==='running'?words.running:words.paused}</small>}
+    <div className="book-controls">
+      <div className="prayer-actions">
+        {waiting ? <button type="button" className="primary start" onClick={()=>{resume();dispatch({type:'start'})}}>{restoring?t.resume:t.start}</button> : <>
+        <button type="button" disabled={restoring||step.index===0} onClick={()=>{auto.pause();dispatch({type:'previous'})}}>{t.previous}</button>
+        <button type="button" className="primary" disabled={!active} onClick={()=>{auto.pause();dispatch({type:'next'})}}>{t.next}</button>
+        {state.sessionStatus==='completed'&&prefs.animate&&!reduced&&<button type="button" className="review-result" onClick={replay}>{d.replay}</button>}
+        </>}
       </div>
-      <details className="pilgrim-settings">
-        <summary>{words.pace}</summary>
-        <label>{words.mode}<select value={auto.mode} onChange={event=>auto.updateMode(event.target.value as PilgrimMode)}>
-          {(['standard','slow','silent','scroll'] as const).map(mode=><option key={mode} value={mode}>{words[mode]}</option>)}
-        </select></label>
-        <label><input type="checkbox" checked={auto.scroll||auto.mode==='scroll'} disabled={auto.mode==='scroll'} onChange={event=>auto.updateScroll(event.target.checked)}/>{words.autoScroll}</label>
-        <label><input type="checkbox" checked={auto.pauseAtEnd} disabled={auto.mode==='scroll'} onChange={event=>auto.updatePause(event.target.checked)}/>{words.decade}</label>
-      </details>
-    </div>}
+      {auto.allowed&&<div className="pilgrim-controls">
+        <div className="pilgrim-buttons">
+          <button type="button" onClick={auto.toggle}>{auto.status==='running'?words.pause:auto.status==='paused'?words.resume:words.auto}</button>
+          {auto.status!=='off'&&<button type="button" onClick={auto.stop}>{words.manual}</button>}
+          <small className="pilgrim-status" data-status={auto.status} role="status">
+            {auto.status==='off' ? (traditional?'手動祈禱':'手动祈祷') : auto.status==='paused' ? words.paused : auto.mode==='scroll' ? words.scroll : words.running}
+            {auto.status==='running' && auto.mode!=='scroll' && auto.scroll && <> · {words.autoScroll}</>}
+          </small>
+        </div>
+        <details className="pilgrim-settings">
+          <summary>{words.pace}</summary>
+          <label>{words.mode}<select value={auto.mode} onChange={event=>auto.updateMode(event.target.value as PilgrimMode)}>
+            {(['standard','slow','silent','scroll'] as const).map(mode=><option key={mode} value={mode}>{words[mode]}</option>)}
+          </select></label>
+          <label><input type="checkbox" checked={auto.scroll||auto.mode==='scroll'} disabled={auto.mode==='scroll'} onChange={event=>auto.updateScroll(event.target.checked)}/>{words.autoScroll}</label>
+          <label><input type="checkbox" checked={auto.pauseAtEnd} disabled={auto.mode==='scroll'} onChange={event=>auto.updatePause(event.target.checked)}/>{words.decade}</label>
+        </details>
+      </div>}
+    </div>
   </aside>
 }

@@ -9,27 +9,6 @@
   background:radial-gradient(ellipse at 50% 40%,#4a2930 0%,#29171d 54%,#140d13 100%);
 }
 .cathedral-atmosphere {position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.cathedral-atmosphere .vault {
-  position:absolute; inset:5% 15% -20%;
-  border:1px solid #b5976a40;border-radius:49% 49% 1% 1% / 44% 44% 0 0;
-  background:radial-gradient(ellipse at 50% 24%,#b6894b24,transparent 62%);
-  box-shadow:0 0 46px #110910,inset 0 0 45px #150e13;
-}
-.cathedral-atmosphere .vault:before,.cathedral-atmosphere .vault:after {
-  content:'';position:absolute; border:1px solid #be995d28;
-  border-radius:inherit;inset:4% 7% -3%;
-}
-.cathedral-atmosphere .vault:after {inset:10% 14% -3%;border-color:#d1a9772c}
-.cathedral-atmosphere .piers {
-  position:absolute;inset:13% 0 0;
-  background:linear-gradient(90deg,transparent 10%,#180f16bc 10% 13%,#a27a5633 13% 13.4%,transparent 13.4% 86.6%,#a27a5633 86.6% 87%,#180f16bc 87% 90%,transparent 90%);
-  mask-image:linear-gradient(transparent,black 28%,black 76%,transparent);
-}
-.cathedral-atmosphere .altar {
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 53% 10% at 50% 84%,#b4854a38,transparent 90%);
-}
-.site.is-focus .cathedral-atmosphere {opacity:.36}
 .site .experience > .session-panel {
   border:1px solid var(--cathedral-edge);
   border-radius:1.1rem;
@@ -72,7 +51,6 @@
 @media(max-width:850px) {
   .site .experience > .prayer-panel {margin-top:.65rem;padding:1.35rem 1.15rem max(1.1rem,env(safe-area-inset-bottom))}
   .site-header .living-nav {padding:.12rem .2rem}
-  .cathedral-atmosphere .vault {inset-inline:13%}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:570px) {
   .site .experience > .prayer-panel {margin-top:0;padding:.85rem .8rem}

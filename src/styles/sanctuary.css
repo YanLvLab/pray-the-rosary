@@ -1,0 +1,72 @@
+/* The architecture is a single static layer behind the interactive canvas. */
+.site .scene-column .scene-shell {
+  background:radial-gradient(ellipse at 50% 41%,#402630,#170f17);
+}
+.cathedral-atmosphere {
+  background:linear-gradient(180deg,#1b121abe,transparent 45%,#170d15a3),
+    url('./sanctuary.svg') center 51% / cover no-repeat;
+}
+.site.is-focus .cathedral-atmosphere {opacity:.25}
+
+.site .experience > .prayer-panel.session-panel:not(.completion-panel) {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  color:#33241e;
+  background:
+    repeating-linear-gradient(0deg,#6c483203 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,#d5c0a4 0,#f0e3cf 2%,#f9f3e7 8%,#f5eadd 98%,#e1cdb1 98.4%,#f5e7d0 99%,#d7bf9f 100%);
+  box-shadow:0 16px 35px #120a124d,inset 5px 0 15px #68473724;
+}
+.book-heading,.book-controls {flex:none;min-width:0}
+.experience .book-heading h2 {margin:.2rem 0 .1rem}
+.experience .prayer-scroll {
+  display:block;
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  padding:.45rem .6rem .85rem .15rem;
+  scrollbar-width:thin;
+  scrollbar-color:#a99172a3 transparent;
+}
+.experience .prayer-scroll:is(:hover,:focus-visible) {scrollbar-color:#a08561 transparent}
+.experience .prayer-page :is(.prayer-text,.scripture-text,.mystery-meditation) {
+  font:400 clamp(1.075rem,1.4vw,1.2rem)/1.88 var(--sanctum-reading);
+}
+.experience .prayer-page .mystery-reading {
+  padding:.8rem 0;
+  margin-top:1rem;
+  background:transparent;
+  border:0;
+  border-top:1px solid #b69a7359;
+}
+.experience .prayer-page .scripture-passage {background:transparent;padding:0;border:0}
+.reading-label {font:500 .84rem/1.55 var(--sanctum-ui);color:#754737;margin:.8rem 0 .35rem}
+.meditation-label {padding-top:.75rem;border-top:1px solid #b69a7359}
+.experience .book-controls .prayer-actions {padding-top:.6rem}
+.book-controls .pilgrim-controls {margin-top:.5rem}
+.pilgrim-status {white-space:normal}
+.pilgrim-status[data-status="running"]::before {
+  content:'';display:inline-block;width:.43rem;height:.43rem;margin-inline-end:.35rem;
+  border-radius:50%;background:#8a6539;
+}
+.pilgrim-buttons button:hover,.living-nav button:hover,.language-control button:hover {box-shadow:inset 0 0 0 1px #b08c6260}
+.pilgrim-buttons button:active,.living-nav button:active,.language-control button:active {filter:brightness(.92)}
+.experience .prayer-page,.experience .book-heading {animation:sanctuary-fade 245ms ease-out both}
+.experience .prayer-page[data-mystery-page="true"] {animation:sanctuary-leaf 320ms cubic-bezier(.2,.7,.25,1) both}
+@keyframes sanctuary-fade {from{opacity:.35}to{opacity:1}}
+@keyframes sanctuary-leaf {from{opacity:.35;translate:7px 0;box-shadow:-5px 0 13px #76563a19}to{opacity:1;translate:0 0;box-shadow:none}}
+@media (max-width:850px) and (orientation:portrait) {
+  .site .experience > .prayer-panel.session-panel:not(.completion-panel) {height:clamp(32rem,76svh,48rem);max-height:none}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .site .experience > .prayer-panel.session-panel:not(.completion-panel) {min-height:0}
+  .experience .prayer-folio {padding-bottom:.3rem;margin-bottom:.2rem}
+  .experience .book-heading h2 {font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  .experience .prayer-page,.experience .prayer-page[data-mystery-page="true"],.experience .book-heading {animation:none}
+}
+
+.experience .mystery-reading .mystery-meditation {border:0;padding:0;margin-top:.35rem}

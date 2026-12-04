@@ -11,9 +11,9 @@ function createReflectionCards() {
   const width = 256, height = 128
   const pixels = new Float32Array(width * height * 4)
   const cards = [
-    { direction: [-2.8, 3.5, 4], color: '#ffe2bf', power: 3.8, width: .58, height: .95 },
-    { direction: [3, .5, 2], color: '#d6e1ff', power: 2.5, width: .17, height: 1.12 },
-    { direction: [.4, 2, -3], color: '#ffdda5', power: 3, width: .8, height: .38 },
+    { direction: [-2.8, 3.5, 4], color: '#ffe2bf', power: 3.25, width: .68, height: .95 },
+    { direction: [3, .5, 2], color: '#d6e1ff', power: 1.85, width: .14, height: 1.12 },
+    { direction: [.4, 2, -3], color: '#ead0b1', power: 2.8, width: .8, height: .38 },
     { direction: [-2, -2.7, -1], color: '#dde1fb', power: 1.3, width: .32, height: .68 },
   ].map(card => {
     const n = new Vector3(...card.direction).normalize()
@@ -60,10 +60,11 @@ export function JewelryStudio() {
     return () => { scene.environment = previous; reflection.dispose() }
   }, [scene, gl, invalidate])
   return <>
-    <hemisphereLight args={['#ddddea', '#49323b', .68]} />
-    <directionalLight position={[-3.4, 4.8, 5]} color="#ffdfbf" intensity={2.05} />
-    <directionalLight position={[3.8, 1.2, -2.8]} color="#eed1a3" intensity={1.55} />
-    <directionalLight position={[1, -2, 3]} color="#c6d5ef" intensity={.65} />
+    <hemisphereLight args={['#d8d6df', '#50303c', .54]} />
+    <directionalLight position={[-3.4, 4.8, 5]} color="#ffdfbf" intensity={1.8} />
+    <directionalLight position={[3.8, 1.2, -2.8]} color="#eed1a3" intensity={1.32} />
+    <directionalLight position={[1, -2, 3]} color="#c6d5ef" intensity={.56} />
+    <pointLight position={[.05, -.65, 1.35]} color="#f5c995" intensity={.48} distance={3.7} decay={2} />
     <ContactShadows rotation={[Math.PI, 0, 0]} position={[.035, -.05, -.24]} scale={10.6}
       frames={1} resolution={256} opacity={.39} blur={1.25} far={.65} color="#1a0c11" />
   </>

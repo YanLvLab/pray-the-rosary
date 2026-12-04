@@ -47,13 +47,15 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
     {prefs.scriptural&&!curated&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
     <small>{mystery.referenceType==='thematic'?t.thematic:t.context}</small>
     {simplified ? <div className="scripture-passage">
-      <small className="reading-label">圣经经文 · {simplified.reference}</small>
+      <h4 className="reading-label">圣经经文 · {simplified.reference}</h4>
       <p className="scripture-text">{simplified.text}</p>
+      <h4 className="reading-label meditation-label">教理默想</h4>
       <p className="mystery-meditation">{simplified.meditation}</p>
-      <small>教理默想 · 《天主教教理》（1992）第 {simplified.article} 条</small>
+      <small>《天主教教理》（1992）第 {simplified.article} 条</small>
     </div> : booklet ? <div className="scripture-passage">
-      <strong>{booklet.reference}</strong>
+      <h4 className="reading-label">聖經經文 · {booklet.reference}</h4>
       <p className="scripture-text">{booklet.text}</p>
+      <h4 className="reading-label meditation-label">默想</h4>
       <p className="mystery-meditation">{booklet.meditation}</p>
       <small>來源 · 香港教區玫瑰經小冊 · 第 {booklet.page} 頁</small>
     </div> : passagesByMystery[mystery.id].map(p=>{
