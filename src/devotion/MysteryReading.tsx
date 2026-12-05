@@ -52,8 +52,11 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
       <h4 className="reading-label">{english.thematic?'Scripture for thematic meditation':'Scripture'} · {english.scriptureReference}</h4>
       <p className="scripture-text">{english.scriptureText}</p>
       <small>Douay–Rheims Bible (1899)</small>
-      <h4 className="reading-label meditation-label">Catechism · § {english.catechismParagraph}</h4>
-      <small>English Catechism text has not been supplied.</small>
+      <h4 className="reading-label meditation-label">Catechism excerpt · § {english.meditationParagraph}</h4>
+      <blockquote className="mystery-meditation">{english.catechismExtract}</blockquote>
+      <h4 className="reading-label meditation-label">SANCTUM Meditation</h4>
+      <p className="mystery-meditation">{english.meditation}</p>
+      <small>Original meditation based on Catechism § {english.meditationParagraph}</small>
     </div> : simplified ? <div className="scripture-passage">
       <h4 className="reading-label">圣经经文 · {simplified.reference}</h4>
       <p className="scripture-text">{simplified.text}</p>

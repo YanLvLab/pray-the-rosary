@@ -161,6 +161,9 @@ test('All twenty supplied DRA readings have complete numbered ranges and matchin
  for(const id of Object.keys(chinese) as (keyof typeof chinese)[]){
   const entry=chinese[id]
   assert.equal(english[id].catechismParagraph,entry.article,id)
+  assert.ok(english[id].catechismExtract.trim(),id)
+  assert.ok(english[id].meditation.trim(),id)
+  assert.ok(Number.isInteger(english[id].meditationParagraph),id)
   const reference=english[id].scriptureReference
   assert.equal(reference,id==='glorious-1'?'Luke 24:1-5':books[entry.reference[0]]+' '+entry.reference.slice(1),id)
   const [first,last=first]=reference.split(':')[1].split('-').map(Number)
