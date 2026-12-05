@@ -175,3 +175,8 @@
   .book-controls .pilgrim-controls {margin-top:.25rem;gap:.25rem}
   .pilgrim-settings[open] {max-height:4rem;overflow-y:auto}
 }
+
+html:lang(en) .prayer-panel {overflow-wrap:anywhere}
+html:lang(en) .prayer-scroll :is(.prayer-text,.scripture-passage) {line-height:1.65}
+html:lang(en) .site-header .language-control button {min-width:35px}
+html:lang(en) .scripture-passage a {color:var(--liturgical-ink)}

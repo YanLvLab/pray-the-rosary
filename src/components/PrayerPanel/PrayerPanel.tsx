@@ -28,7 +28,9 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
   const scroll=useRef<HTMLDivElement>(null)
   const auto=useAutoPilgrim(scroll,visible)
   const traditional=state.language==='zh-Hant'
-  const words=traditional
+  const words=state.language==='en'
+    ? {auto:'Auto prayer',pause:'Pause',resume:'Resume',manual:'Take over',pace:'Auto settings',mode:'Pace',standard:'Standard',slow:'Slow',silent:'Auto with silence',scroll:'Scroll only',autoScroll:'Auto-scroll text',decade:'Pause after each decade',running:'Auto prayer running',paused:'Auto prayer paused'}
+    : traditional
     ? {auto:'自動祈禱',pause:'暫停',resume:'繼續自動',manual:'手動接管',pace:'自動設定',mode:'節奏',standard:'標準',slow:'慢速',silent:'自動＋靜默',scroll:'只捲動正文',autoScroll:'自動捲動正文',decade:'每端完成時暫停',running:'自動祈禱中',paused:'自動祈禱已暫停'}
     : {auto:'自动祈祷',pause:'暂停',resume:'继续自动',manual:'手动接管',pace:'自动设置',mode:'节奏',standard:'标准',slow:'慢速',silent:'自动＋静默',scroll:'只滚动正文',autoScroll:'自动滚动正文',decade:'每端完成时暂停',running:'自动祈祷中',paused:'自动祈祷已暂停'}
   useLayoutEffect(()=>{if(scroll.current)scroll.current.scrollTop=0},[step.id,state.selectedMysteryId])
@@ -86,7 +88,7 @@ export function PrayerPanel({visible=true}:{visible?:boolean}){
           <button type="button" onClick={auto.toggle}>{auto.status==='running'?words.pause:auto.status==='paused'?words.resume:words.auto}</button>
           {auto.status!=='off'&&<button type="button" onClick={auto.stop}>{words.manual}</button>}
           <small className="pilgrim-status" data-status={auto.status} role="status">
-            {auto.status==='off' ? (traditional?'手動祈禱':'手动祈祷') : auto.status==='paused' ? words.paused : auto.mode==='scroll' ? words.scroll : words.running}
+            {auto.status==='off' ? (state.language==='en'?'Manual prayer':traditional?'手動祈禱':'手动祈祷') : auto.status==='paused' ? words.paused : auto.mode==='scroll' ? words.scroll : words.running}
             {auto.status==='running' && auto.mode!=='scroll' && auto.scroll && <> · {words.autoScroll}</>}
           </small>
         </div>

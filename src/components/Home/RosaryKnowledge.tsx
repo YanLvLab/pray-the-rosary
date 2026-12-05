@@ -34,6 +34,13 @@ const copy = {
 
 export function RosaryKnowledge(){
   const {state}=usePrayerSession()
+  if(state.language==='en')return <section id="about" className="rosary-knowledge">
+    <h2>About the Rosary</h2>
+    <p>The Rosary is a Catholic prayer that brings together spoken prayer and meditation on the life of Jesus Christ.</p>
+    <details><summary>How the beads work</summary><p>After the opening prayers, each decade begins with an Our Father, continues with ten Hail Marys, and ends with a Glory Be. The Fatima Prayer is optional in SANCTUM.</p></details>
+    <details><summary>The four sets of mysteries</summary><p>The Joyful Mysteries recall Christ’s birth and childhood. The Luminous Mysteries reflect on his public ministry, the Sorrowful Mysteries on his Passion, and the Glorious Mysteries on the Resurrection and its fruits.</p></details>
+    <p><a href={credits.church}>Rosarium Virginis Mariae</a></p>
+  </section>
   const t=copy[state.language==='zh-Hant'?'zh-Hant':'zh-Hans']
   return <section id="about" className="rosary-knowledge" aria-labelledby="knowledge-title">
     <h2 id="knowledge-title">{t.title}</h2>

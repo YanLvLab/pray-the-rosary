@@ -4,6 +4,7 @@ import {devotionCopy} from '../i18n/devotion'
 import {prayerCopy} from '../i18n/prayer'
 import {formatReference,meditationPrompts,passagesByMystery,scriptureText,simplifiedMysteryReadings,timerRemaining,timerToggle,visiblePrompt} from './model'
 import {useDevotion} from './DevotionContext'
+import englishReferences from './englishReferences.json'
 import backgrounds from './backgrounds.json'
 import hongKongReadings from './rosaryHongKong.json'
 
@@ -40,13 +41,20 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
   const booklet=language==='zh-Hant'?traditionalReadings[mystery.id]:undefined
   const simplified=language==='zh-Hans'?simplifiedMysteryReadings[mystery.id]:undefined
   const curated=booklet||simplified
+  const english=language==='en'?englishReferences[mystery.id as keyof typeof englishReferences]:undefined
   const extra=mystery.additionalMeditation?.[language]?.trim()
   return <section className="prayer-mystery mystery-reading" data-focus={highlight} data-mystery={mystery.id} aria-label={t.reading}>
     <small>{prayer.groups[mystery.groupId]} · {decade}</small>
     <h3>{simplified?.title??mystery.title[language]}</h3>
-    {prefs.scriptural&&!curated&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
+    {prefs.scriptural&&!curated&&!english&&<p>{backgrounds[mystery.id as keyof typeof backgrounds]?.[language]}</p>}
     <small>{mystery.referenceType==='thematic'?t.thematic:t.context}</small>
-    {simplified ? <div className="scripture-passage">
+    {english ? <div className="scripture-passage">
+      <h4 className="reading-label">{english.thematic?'Scripture for thematic meditation':'Scripture'} · {english.scriptureReference}</h4>
+      <p className="scripture-text">{english.scriptureText}</p>
+      <small>Douay–Rheims Bible (1899)</small>
+      <h4 className="reading-label meditation-label">Catechism · § {english.catechismParagraph}</h4>
+      <small>English Catechism text has not been supplied.</small>
+    </div> : simplified ? <div className="scripture-passage">
       <h4 className="reading-label">圣经经文 · {simplified.reference}</h4>
       <p className="scripture-text">{simplified.text}</p>
       <h4 className="reading-label meditation-label">教理默想</h4>
@@ -71,7 +79,7 @@ export function MysteryReading({mystery,language,highlight}:{mystery:MysteryCont
     })}
     {extra&&<section aria-label="延伸默想"><h4>延伸默想</h4><p>{extra}</p></section>}
     {prefs.scriptural&&<>
-      {!curated && <small>{prompt??t.pending}</small>}
+      {!curated && !english && <small>{prompt??t.pending}</small>}
       <label><input type="checkbox" checked={read} onChange={e=>setRead(e.target.checked)}/>{read?t.read:t.mark}</label>
       {prefs.seconds>0&&<SilentTimer key={prefs.seconds} seconds={prefs.seconds} language={language}/>}
     </>}

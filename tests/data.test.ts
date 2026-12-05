@@ -38,8 +38,9 @@ test('published prayer texts are complete and stay in the requested language',()
    assert.equal(result.prayer.language,locale)
    assert.equal(result.prayer.licenseStatus, 'permission-required')
    assert.ok(result.prayer.text?.trim())
-   if (id === 'final-prayer') {
-    const ending = locale === 'en' ? /Through Christ our Lord\. Amen\./g : /因我[们們]的主基督。阿[们們]。/g
+   if (id === 'final-prayer' && locale === 'en') assert.match(result.prayer.text!, /Through the same Christ our Lord\. Amen\./)
+   if (id === 'final-prayer' && locale !== 'en') {
+    const ending = /因我[们們]的主基督。阿[们們]。/g
     assert.equal(result.prayer.text?.match(ending)?.length, 2)
    }
   }
@@ -150,4 +151,20 @@ test('mystery group metadata and manual selection are independent of local weekd
  for(const group of groups)for(const mystery of mysteryGroups[group])assert.equal(mystery.groupId,group)
  assert.deepEqual(resolveMysterySelection({date:new Date(2026,10,23),manualOverride:'luminous'}),{automatic:'joyful',manualOverride:'luminous',selected:'luminous'})
  assert.deepEqual(resolveMysterySelection({date:new Date(2026,10,24),manualOverride:'luminous'}),{automatic:'sorrowful',manualOverride:'luminous',selected:'luminous'})
+})
+
+test('All twenty supplied DRA readings have complete numbered ranges and matching Catechism numbers', async()=>{
+ const {default:english}=await import('../src/devotion/englishReferences.json')
+ const {default:chinese}=await import('../src/devotion/rosarySimplified.json')
+ const books:Record<string,string>={'路':'Luke','玛':'Matthew','谷':'Mark','若':'John','宗':'Acts','默':'Revelation'}
+ assert.deepEqual(Object.keys(english).sort(),Object.keys(chinese).sort())
+ for(const id of Object.keys(chinese) as (keyof typeof chinese)[]){
+  const entry=chinese[id]
+  assert.equal(english[id].catechismParagraph,entry.article,id)
+  const reference=english[id].scriptureReference
+  assert.equal(reference,id==='glorious-1'?'Luke 24:1-5':books[entry.reference[0]]+' '+entry.reference.slice(1),id)
+  const [first,last=first]=reference.split(':')[1].split('-').map(Number)
+  assert.deepEqual(english[id].scriptureText.split('\n').map(line=>Number(line.split(' ')[0])),Array.from({length:last-first+1},(_,i)=>first+i),id)
+  assert.equal(english[id].thematic,id==='glorious-4'||id==='glorious-5',id)
+ }
 })

@@ -59,7 +59,8 @@ export function useAutoPilgrim(book:RefObject<HTMLDivElement|null>,visible:boole
     const travel=scroll||mode==='scroll'
       ? Math.max(0,element.scrollHeight-element.clientHeight-elementStart)
       : 0
-    const {duration,speed}=readingWindow(mode,element.innerText.length,travel,step.target.kind==='mystery-panel')
+    const {duration,speed}=readingWindow(mode,element.innerText.length,travel,step.target.kind==='mystery-panel',
+      state.language==='en'?(element.innerText.match(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g)?.length??0):undefined)
     const initial=cursor.current.elapsed
     const deadline=Math.max(duration,travel>0?initial+travel/speed*1000+1800:0)
     const start=performance.now()
@@ -80,7 +81,7 @@ export function useAutoPilgrim(book:RefObject<HTMLDivElement|null>,visible:boole
       dispatch({type:'next'})
     },100)
     return ()=>window.clearInterval(id)
-  },[allowed,status,mode,scroll,pauseAtEnd,step,steps,state.sessionId,book,reduced,dispatch])
+  },[allowed,status,mode,scroll,pauseAtEnd,step,steps,state.sessionId,state.language,book,reduced,dispatch])
 
   return {mode,status,scroll,pauseAtEnd,allowed,pause,stop,
     toggle:()=>{if(status==='running')pause();else if(allowed)set('running')},

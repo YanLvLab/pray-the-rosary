@@ -3,9 +3,14 @@ import { lightModes, liturgicalColors } from './calendar'
 
 import {timeZones} from './timeZone'
 
-export function AppearanceSettings({traditional}:{traditional:boolean}) {
+export function AppearanceSettings({locale}:{locale:'en'|'zh-Hans'|'zh-Hant'}) {
   const {prefs,setPrefs,today} = useAppearance()
-  const copy = traditional ? {
+  const copy = locale==='en' ? {
+    light:'Sanctuary lighting', theme:'Theme', auto:'Follow time zone', zone:'Sanctuary time zone', device:'Follow device',
+    roman:'General Roman Calendar (automatic)', classic:'SANCTUM classic',
+    dawn:'Dawn', day:'Day', dusk:'Dusk', night:'Night', white:'White', red:'Red', green:'Green', violet:'Violet', rose:'Rose',
+    advent:'Advent', christmas:'Christmas', ordinary:'Ordinary Time', lent:'Lent', triduum:'Paschal Triduum', easter:'Easter',
+  } : locale==='zh-Hant' ? {
     light:'聖堂光線', theme:'主題色', auto:'隨所選時區', zone:'聖堂時區', device:'跟隨裝置', roman:'通用羅馬禮（自動）', classic:'SANCTUM 經典色',
     dawn:'清晨', day:'白天', dusk:'黃昏', night:'夜間', white:'白色', red:'紅色', green:'綠色', violet:'紫色', rose:'玫瑰色',
     advent:'將臨期', christmas:'聖誕期', ordinary:'常年期', lent:'四旬期', triduum:'逾越三日慶典', easter:'復活期',
