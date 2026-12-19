@@ -21,6 +21,8 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
   const { reduced, startedAt } = useDevotion()
   const transition = useRef<Transition | null>(null)
   const interacting = useRef(false)
+  const manualZoom = useRef(false)
+  const gestureDistance = useRef(0)
   const retry = useRef<(() => void) | null>(null)
   const previous = useRef({ command: -1, width: 0, height: 0 })
   const name = restoring ? null : focusObjectName(visuals.focus)
@@ -30,11 +32,15 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
     const controls = controlsRef.current
     if (!controls) return
     const start = () => {
+      gestureDistance.current = camera.position.distanceTo(controls.target)
       interacting.current = true
       transition.current = null
       retry.current = null
     }
     const end = () => {
+      if (Math.abs(camera.position.distanceTo(controls.target) - gestureDistance.current) > .01) {
+        manualZoom.current = true
+      }
       interacting.current = false
       const pending = retry.current
       retry.current = null
@@ -48,7 +54,7 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
       transition.current = null
       retry.current = null
     }
-  }, [controlsRef])
+  }, [controlsRef,camera])
 
   useLayoutEffect(() => {
     const controls = controlsRef.current
@@ -56,6 +62,8 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
     const first = previous.current.command === -1
     const requested = previous.current.command !== command
     const resized = previous.current.width !== size.width || previous.current.height !== size.height
+    const compact = window.matchMedia('(max-width:850px), (orientation:landscape) and (max-height:540px)').matches
+    if (requested || !compact || !state.currentStepIndex) manualZoom.current = false
     previous.current = { command, width: size.width, height: size.height }
     transition.current = null
     retry.current = null
@@ -74,7 +82,7 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
         invalidate()
       }
       let to: Pose
-      if (mode === 'full' && (requested || resized)) {
+      if ((mode === 'full' && (requested || resized)) || (compact && state.sessionStatus === 'idle')) {
         to = overview()
       } else {
         if (mode === 'full' || !name) return
@@ -84,10 +92,20 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
         const world = object instanceof Mesh ? object.getWorldPosition(new Vector3()) : new Box3().setFromObject(object).getCenter(new Vector3())
         const radius = object instanceof Mesh && visuals.focus?.kind === 'bead' ? .19 : 0
         const explicit=mode==='focus'&&requested
-        if(!explicit&&visuals.focus?.kind!=='bead')return
-        const offset = cameraOffset(camera, world, explicit, radius)
-        if (!offset) return
-        to = { position: camera.position.clone().add(offset), target: controls.target.clone().add(offset) }
+        if (compact) {
+          // Translate along the chain without resetting the user's orbit or pinch distance.
+          const orbit = camera.position.clone().sub(controls.target)
+          if (!manualZoom.current) {
+            const span = visuals.focus?.kind === 'bead' ? 3.15 : 3.9
+            orbit.setLength(span / (2 * Math.tan(camera.fov * Math.PI / 360)))
+          }
+          to = {position: world.clone().add(orbit), target: world}
+        } else {
+          if(!explicit&&visuals.focus?.kind!=='bead')return
+          const offset = cameraOffset(camera, world, explicit, radius)
+          if (!offset) return
+          to = { position: camera.position.clone().add(offset), target: controls.target.clone().add(offset) }
+        }
       }
       if (reduced || first) {
         camera.position.copy(to.position)
@@ -100,7 +118,7 @@ export function RosaryCameraController({ controlsRef, mode, command }: {
     }
     if (interacting.current) retry.current = follow
     else follow()
-  }, [camera, scene, controlsRef, invalidate, mode, command, name, step, reduced, startedAt, size.width, size.height, visuals.focus?.kind])
+  }, [camera, scene, controlsRef, invalidate, mode, command, name, step, reduced, startedAt, size.width, size.height, visuals.focus?.kind, state.sessionStatus])
 
   useFrame(() => {
     const animation = transition.current

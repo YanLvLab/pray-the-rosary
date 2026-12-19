@@ -14,6 +14,7 @@ import { PrayerPanel } from './components/PrayerPanel/PrayerPanel'
 import { dictionaries } from './i18n/dictionaries'
 import {AppearanceProvider,useAppearance} from './appearance/Appearance'
 import { lazy,memo,Suspense,useState } from 'react'
+import { BookOpen } from 'lucide-react'
 
 const StableScene=memo(lazy(()=>import('./components/RosaryScene/RosaryScene').then(module=>({default:module.RosaryScene}))))
 const languages=[{code:'zh-Hans',label:'简'},{code:'zh-Hant',label:'繁'},{code:'en',label:'EN'}] as const
@@ -35,7 +36,7 @@ function Site(){
     setView(next)
     window.scrollTo({top:0,behavior:'instant'})
   }
-  return <div className={focus?'site is-focus':'site'} data-light={light} data-theme={theme}>
+  return <div className={focus?'site is-focus':'site'} data-light={light} data-theme={theme} data-reading={reading && !showResult}>
     <a className="skip-link" href={reading?'#rosary':'#about'}>{polishCopy[locale].skip}</a>
     <header className="site-header">
       <a className="wordmark" href="#top" onClick={()=>open('prayer')} aria-label={t.homeLabel}>
@@ -43,7 +44,7 @@ function Site(){
       </a>
       {!focus&&<nav className="living-nav" aria-label={locale==='en'?'Main navigation':traditional?'網站導覽':'网站导航'}>
         <button type="button" aria-current={view==='prayer'?'page':undefined} onClick={()=>open('prayer')}>{locale==='en'?'Prayer':traditional?'祈禱':'祈祷'}</button>
-        <button type="button" aria-current={view==='knowledge'?'page':undefined} onClick={()=>open('knowledge')}>{locale==='en'?'About the Rosary':traditional?'認識玫瑰經':'认识玫瑰经'}</button>
+        <button type="button" aria-current={view==='knowledge'?'page':undefined} onClick={()=>open('knowledge')}><BookOpen className="mobile-nav-icon" size={18} aria-hidden="true"/><span>{locale==='en'?'About the Rosary':traditional?'認識玫瑰經':'认识玫瑰经'}</span></button>
       </nav>}
       <div className="language-control" role="group" aria-label={t.language}>
         {languages.map(({code,label})=><button key={code} type="button" lang={code} aria-pressed={locale===code} className={locale===code?'active':''} onClick={()=>dispatch({type:'language',language:code})}>{label}</button>)}

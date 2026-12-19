@@ -1,11 +1,12 @@
 import {homeCopy} from '../../i18n/home'
+import { CircleHelp } from 'lucide-react'
 import {usePrayerSession} from '../../prayer/PrayerContext'
 
 export function RosaryGuide(){
   const {state}=usePrayerSession()
   const t=homeCopy[state.language]
   return <details className="rosary-guide">
-    <summary>{t.guideButton}</summary>
+    <summary><CircleHelp className="mobile-nav-icon" size={18} aria-hidden="true"/><span>{t.guideButton}</span></summary>
     <div className="rosary-guide-panel">
       <strong>{t.guide}</strong>
       <ul>{[t.turn,t.zoom,t.jump,t.step].map(line=><li key={line}>{line}</li>)}</ul>

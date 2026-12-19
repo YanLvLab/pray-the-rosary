@@ -1,8 +1,8 @@
 import {glow,useAppearance} from '../../appearance/Appearance'
 import {useReducedMotion} from '../../devotion/motion'
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useMemo, type ReactNode } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Group, Mesh, MeshStandardMaterial, Raycaster, Vector2 } from 'three'
+import { CanvasTexture, Group, Mesh, MeshStandardMaterial, Raycaster, Sprite, Vector2, Vector3 } from 'three'
 import { ROSARY_BEADS } from '../../utils/rosaryGeometry'
 import { usePrayerSession } from '../../prayer/PrayerContext'
 import type { BeadVisualState } from '../../prayer/session'
@@ -12,9 +12,28 @@ import {completedDecades,decadeGlowMs,fadeMs,glowLevel,lightLevel} from './light
 
 type Lighting = {base:MeshStandardMaterial; lit:MeshStandardMaterial; state:Exclude<BeadVisualState,'inactive'>; from:number; start:number}
 const beadDecades=new Map(ROSARY_BEADS.map(bead=>[bead.id,bead.decade]))
+
+function createHalo() {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 128
+  const ctx = canvas.getContext('2d')!
+  const gradient = ctx.createRadialGradient(64,64,0,64,64,64)
+  for (const [stop, alpha] of [[0,0],[.20,0],[.32,.4],[.39,.25],[.42,1],[.47,1],[.5,.35],[1,0]]) {
+    gradient.addColorStop(stop, `rgba(255,255,255,${alpha})`)
+  }
+  ctx.fillStyle = gradient
+  ctx.fillRect(0,0,128,128)
+  return new CanvasTexture(canvas)
+}
+
 export function PrayerVisuals({children}:{children:ReactNode}){
   const {theme}=useAppearance()
   const root=useRef<Group>(null)
+  const halo=useRef<Sprite>(null)
+  const haloMap=useMemo(createHalo,[])
+  const haloPoint=useMemo(()=>new Vector3(),[])
+  const haloSize=useRef(.76)
+  useEffect(()=>()=>haloMap.dispose(),[haloMap])
   const {state,steps,visuals,dispatch,restoring,resume}=usePrayerSession()
   const {startedAt}=useDevotion()
   const session=useRef({restoring,resume})
@@ -69,6 +88,16 @@ export function PrayerVisuals({children}:{children:ReactNode}){
       if(mesh && status!=='inactive') desired.set(mesh,status)
     }
     const focus=visuals.focus?.kind
+    const active = visuals.focus?.kind === 'bead' ? beads.current.get(visuals.focus.id) : undefined
+    if (halo.current) {
+      halo.current.visible = !!active && !restoring && state.sessionStatus === 'praying'
+      if (active) {
+        active.getWorldPosition(halo.current.position)
+        root.current!.worldToLocal(halo.current.position)
+        haloSize.current = active.name.endsWith('our-father') ? .94 : .76
+        halo.current.material.opacity = .95
+      }
+    }
     if(focus) for(const mesh of focusMeshes.current.get(focus)??[]) desired.set(mesh,state.sessionStatus==='completed'?'completed':'active')
     for(const [mesh,item] of lighting.current){
       if(!desired.has(mesh)){mesh.material=item.base;item.lit.dispose();lighting.current.delete(mesh)}
@@ -94,9 +123,17 @@ export function PrayerVisuals({children}:{children:ReactNode}){
     }
     invalidate()
   },[visuals,steps,state.sessionId,state.selectedMysteryId,state.completedStepIds,state.sessionStatus,startedAt,restoring,reduced,theme,invalidate])
-  useFrame(()=>{
+  useFrame(({size})=>{
+    // Even in full view the luminous ring needs a readable screen-space diameter.
+    if (halo.current?.visible && size.height > 0) {
+      halo.current.getWorldPosition(haloPoint)
+      const depth = -haloPoint.applyMatrix4(camera.matrixWorldInverse).z
+      const unitsPerPixel = 2 * depth / (size.height * camera.projectionMatrix.elements[5])
+      halo.current.scale.setScalar(Math.max(haloSize.current, 34 * unitsPerPixel))
+    }
     if(reduced||startedAt!==null)return
     const now=performance.now()
+    if (halo.current?.visible) halo.current.material.opacity = .9 + .1 * Math.sin(now / 550)
     for(const [decade,start] of decadePulse.current){
       if(now-start>=decadeGlowMs)decadePulse.current.delete(decade)
     }
@@ -152,5 +189,10 @@ export function PrayerVisuals({children}:{children:ReactNode}){
       window.removeEventListener('pointercancel',finish,true)
     }
   },[gl,camera,dispatch])
-  return <group ref={root}>{children}</group>
+  return <group ref={root}>
+    {children}
+    <sprite ref={halo} visible={false} renderOrder={3}>
+      <spriteMaterial map={haloMap} color="#ffe59d" transparent depthWrite={false} toneMapped={false}/>
+    </sprite>
+  </group>
 }

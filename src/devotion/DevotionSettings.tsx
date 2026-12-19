@@ -1,4 +1,5 @@
 import {polishCopy} from '../i18n/polish'
+import { Settings } from 'lucide-react'
 import type {MotionPreference} from './motion'
 import {useRef} from 'react'
 import {usePrayerSession} from '../prayer/PrayerContext'
@@ -27,7 +28,7 @@ export function DevotionSettings(){
   const polish=polishCopy[state.language]
   const selection=state.mysterySelectionMode==='auto'?'auto':state.selectedMysteryId
   return <>
-    <button type="button" className="devotion-button" onClick={()=>{interruptPilgrim();dialog.current?.showModal()}}>{t.settings}</button>
+    <button type="button" className="devotion-button settings-trigger" onClick={()=>{interruptPilgrim();dialog.current?.showModal()}}><Settings className="mobile-nav-icon" size={18} aria-hidden="true"/><span>{t.settings}</span></button>
     <dialog ref={dialog} className="devotion-settings" aria-label={t.settings}>
       <h2>{t.settings}</h2>
       <button type="button" aria-pressed={focus} onClick={()=>{setFocus(!focus);dialog.current?.close()}}>{focus?t.exit:t.focus}</button>
